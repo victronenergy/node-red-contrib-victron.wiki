@@ -2,6 +2,8 @@
 
 All example flows have a json snippet attached to them. The flows can be easily imported in Node-RED by opening the top-right corner menu and clicking Import > Clipboard.
 
+Please feel free to add your own Victron node examples here.
+
 ## Scheduled control
 
 ### Triggering a signal at specific timeframes
