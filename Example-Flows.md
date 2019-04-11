@@ -30,7 +30,7 @@ The same `inject` node can be used to trigger flows at a specific day of the wee
 
 ## Combining inputs
 
-#### "Charge batteries only using night time rates – unless the SoC is critically low"
+#### Charge batteries only using night time rates – unless the SoC is critically low
 
 The following flow tries to maximise the electricity cost savings by charging the batteries only during night time -- unless the battery level is critically low.
 
