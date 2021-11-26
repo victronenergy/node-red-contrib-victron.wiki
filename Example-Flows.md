@@ -104,3 +104,25 @@ defaults and adjusting them at a later moment.
 ```
 [{"id":"b4b0159d120cbd01","type":"tab","label":"Example UI temperature","disabled":false,"info":""},{"id":"f6c54460b03ab6d6","type":"victron-input-temperature","z":"b4b0159d120cbd01","service":"com.victronenergy.temperature.ruuvi_fa6f64b12935","path":"/Temperature","serviceObj":{"service":"com.victronenergy.temperature.ruuvi_fa6f64b12935","name":"Engine room","paths":[{"path":"/Temperature","type":"float","name":"Temperature (C)"},{"path":"/TemperatureType","type":"enum","name":"Sensor type","enum":{"0":"Battery","1":"Fridge","2":"Generic"}}]},"pathObj":{"path":"/Temperature","type":"float","name":"Temperature (C)"},"name":"","x":210,"y":120,"wires":[["3feab55ddec56979"]]},{"id":"9bd980691459f2da","type":"rbe","z":"b4b0159d120cbd01","name":"","func":"rbe","gap":"","start":"","inout":"out","septopics":true,"property":"payload","topi":"topic","x":610,"y":120,"wires":[["c74fe6af3165f216","f76f31edbeaf874c"]]},{"id":"c74fe6af3165f216","type":"ui_text","z":"b4b0159d120cbd01","group":"71198c916d6c728f","order":0,"width":0,"height":0,"name":"","label":"","format":"{{msg.payload | number:1}} &deg;","layout":"row-right","className":"","x":780,"y":120,"wires":[]},{"id":"f76f31edbeaf874c","type":"ui_chart","z":"b4b0159d120cbd01","name":"","group":"71198c916d6c728f","order":1,"width":"12","height":"5","label":"Temperature engine room","chartType":"line","legend":"false","xformat":"HH:mm:ss","interpolate":"linear","nodata":"","dot":false,"ymin":"0","ymax":"40","removeOlder":1,"removeOlderPoints":"","removeOlderUnit":"86400","cutout":0,"useOneColor":false,"useUTC":false,"colors":["#1f77b4","#aec7e8","#ff7f0e","#2ca02c","#98df8a","#d62728","#ff9896","#9467bd","#c5b0d5"],"outputs":1,"useDifferentColor":false,"className":"","x":840,"y":200,"wires":[[]]},{"id":"3feab55ddec56979","type":"function","z":"b4b0159d120cbd01","name":"","func":"msg.payload = +(msg.payload.toFixed(1));\n\nreturn msg;","outputs":1,"noerr":0,"initialize":"","finalize":"","libs":[],"x":440,"y":120,"wires":[["9bd980691459f2da"]]},{"id":"71198c916d6c728f","type":"ui_group","name":"Victron Energy","tab":"f3b567ee7aeff702","order":1,"disp":true,"width":"12","collapse":false,"className":""},{"id":"f3b567ee7aeff702","type":"ui_tab","name":"Home","icon":"fa-fire","disabled":false,"hidden":false}]
 ```
+
+## Location based scheduling
+
+![Location based scheduling flow](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-location-based-scheduling.png)
+
+When you use the Victron devices while traveling, your physical position changes and you might
+want to adjust your setup based on your current location. This example shows just that using an
+USB connected GPS to trigger the relay by dusk and dawn. We use the
+(context)[https://nodered.org/docs/user-guide/context] based storage of the location as input
+for (BigTimer)[https://flows.nodered.org/node/node-red-contrib-bigtimer] to set the `geo_override`,
+while defaulting to the home location on first startup until the first GPS fix. The default
+location is set in the function node:  
+
+```
+msg.payload = "geo_override "+ 
+  ( flow.get('longitude') || 52.35) +
+  " "+( flow.get('latitude') || 5.22 )
+
+return msg;
+```
+
+
