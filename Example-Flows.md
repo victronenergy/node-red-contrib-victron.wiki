@@ -111,7 +111,7 @@ defaults and adjusting them at a later moment.
 
 When you use the Victron devices while traveling, your physical position changes and you might
 want to adjust your setup based on your current location. This example shows just that using an
-USB connected GPS to trigger the relay by dusk and dawn. We use the
+USB connected GPS to trigger the relay at dusk and dawn. We use the
 [context](https://nodered.org/docs/user-guide/context) based storage of the location as input
 for [BigTimer](https://flows.nodered.org/node/node-red-contrib-bigtimer) to set the `geo_override`,
 while defaulting to the home location on first startup until the first GPS fix. The default
