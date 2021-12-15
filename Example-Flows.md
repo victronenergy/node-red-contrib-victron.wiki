@@ -2,7 +2,7 @@ All example flows have a json snippet attached to them. The flows can be easily 
 
 Do note that you might still need to add extra nodes to the palette (via _alt-shift-p -> Install_).
 
-Please feel free to add your own Victron node examples here.
+Please feel free to add your own Victron Energy (related) node examples here.
 
 ## Scheduled control
 
