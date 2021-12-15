@@ -1,5 +1,7 @@
 All example flows have a json snippet attached to them. The flows can be easily imported in Node-RED by opening the top-right corner menu and clicking _Import > Clipboard._
 
+Do note that you might still need to add extra nodes to the palette (via _alt-shift-p -> Install_).
+
 Please feel free to add your own Victron node examples here.
 
 ## Scheduled control
