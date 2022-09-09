@@ -1,3 +1,5 @@
+As the actual available paths differ per product, you might not see all of the options on your system. For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An EasySolar-II GX has only one relay and thus will only show one.
+
 # Input nodes
 
 ## AC Charger
