@@ -1,6 +1,7 @@
 ## AC Charger
 
 The AC charger can be read with this node.
+
 **AC Current limit (A)**  
 Dbus path: `/Ac/In/CurrentLimit`, type _float_  
 **AC Current (A)**  
@@ -92,6 +93,7 @@ Dbus path: `/State`, type _enum_
 ## AC Load
 
 This node allows for AC load monitoring. Measuring can be done by using an energy meter and assigning it the 'ac load' role.
+
 **L1 Current (A)**  
 Dbus path: `/Ac/L1/Current`, type _float_  
 **L1 Energy (kWh)**  
@@ -123,6 +125,7 @@ Dbus path: `/Serial`, type _string_
 ## Alternator
 
 This node allows for monitoring the state of BMVs configured in Monitor Mode and DC meter type is Alternator or an alternator controller which is interfaced to the Venus OS.
+
 **High auxiliary voltage alarm**  
 Dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
 * 0 - Ok
@@ -222,6 +225,7 @@ Dbus path: `/State`, type _enum_
 ## Battery Monitor
 
 This node allows for monitoring the state of the battery.
+
 **Alarm**  
 Dbus path: `/Alarms/Alarm`, type _enum_  
 * 0 - No alarm
@@ -617,6 +621,7 @@ Dbus path: `/TimeToGo`, type _float_
 ## DC Load
 
 This node allows for monitoring the state of BMVs configured in Monitor Mode and DC meter type is a load.
+
 **High starter-voltage alarm**  
 Dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
 * 0 - No alarm
@@ -674,6 +679,7 @@ Dbus path: `/Relay/0/State`, type _enum_
 ## DC Source
 
 This node allows for monitoring the state of Battery Monitor Victron devices (BMV's) configured in Monitor Mode and DC meter type is a source.
+
 **High starter-voltage alarm**  
 Dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
 * 0 - No alarm
@@ -731,6 +737,7 @@ Dbus path: `/Relay/0/State`, type _enum_
 ## DC System
 
 DC system input node is a DC measurement for loads in your system.
+
 **High auxiliary voltage alarm**  
 Dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
 * 0 - Ok
@@ -790,6 +797,7 @@ Dbus path: `/History/EnergyOut`, type _float_
 ## Digital Input
 
 With this node it is possible to read the digital inputs from the Venus device. The node only shows the enabled digital inputs, so first make sure to enable the input from the Venus OS GUI (_Settings -> I/O -> digital inputs_) for the desired readout.Depending on the selected type of input, different measurements become available.Also see the section on digital inputs in the Cerbo GX manual.
+
 **Pulse meter aggregate**  
 Dbus path: `/Aggregate`, type _float_  
 **Pulse meter count**  
@@ -838,6 +846,7 @@ Dbus path: `/Type`, type _enum_
 ## ESS
 
 This node gives information on the energy storage system (ESS).
+
 **Maximum battery cell temperature**  
 Dbus path: `/System/MaxCellTemperature`, type _integer_  
 **Maximum battery cell voltage**  
@@ -948,6 +957,7 @@ Dbus path: `/Settings/SystemSetup/MaxChargeVoltage`, type _float_
 ## EV Charger
 
 EV charger input node
+
 **Energy consumed by charger (kWh)**  
 Dbus path: `/Ac/Energy/Forward`, type _float_  
 **L1 Power (W)**  
@@ -1010,6 +1020,7 @@ Dbus path: `/Status`, type _enum_
 ## Fuel cell
 
 See https://github.com/victronenergy/venus/wiki/dbus#fuelcell for more information.
+
 **High voltage alarm**  
 Dbus path: `/Alarms/HighVoltage`, type _enum_  
 * 0 - Ok
@@ -1067,6 +1078,7 @@ Dbus path: `/History/EnergyOut`, type _float_
 ## Generator
 
 Generator input node for relay controlled and Fischer Panda generators.In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the Venos OS GUI first.Also see here for more information.
+
 **Auto start enabled/disabled**  
 Dbus path: `/AutoStartEnabled`, type _enum_  
 * 0 - Autostart disabled
@@ -1127,6 +1139,7 @@ Dbus path: `/Alarms/NoGeneratorAtAcIn`, type _enum_
 ## Energy Meter
 
 This node is essentially an energy meter showing volts, amps, power, energy etc. It is comparable with the input-gridmeter.
+
 **Phase 1 current (A AC)**  
 Dbus path: `/Ac/L1/Current`, type _float_  
 **Phase 1 frequency (Hz)**  
@@ -1302,6 +1315,7 @@ Dbus path: `/StatusCode`, type _enum_
 ## GPS
 
 GPS information can be obtained with this node. For an example usage see the location based scheduling example.
+
 **Altitude (m)**  
 Dbus path: `/Altitude`, type _float_  
 **Course (Deg)**  
@@ -1321,6 +1335,7 @@ Dbus path: `/Speed`, type _float_
 ## Grid Meter
 
 This node gives allows for monitoring the grid. See also energy meters accessoires.
+
 **Total Forward Energy (bought) (kWh)**  
 Dbus path: `/Ac/Energy/Forward`, type _float_  
 **Total Reverse Energy (sold) (kWh)**  
@@ -1362,6 +1377,7 @@ Dbus path: `/Serial`, type _string_
 ## Inverter
 
 This node is for reading from an inverter.
+
 **Output current (A)**  
 Dbus path: `/Ac/Out/L1/I`, type _float_  
 **Output power (W AC)**  
@@ -1523,6 +1539,7 @@ Dbus path: `/State`, type _enum_
 ## Meteo
 
 **input-meteo** node allows for Solar Irradiance, Temperature and Wind Speed Sensors measuring.More information and supported devices can be found in the manual.
+
 **Sensor cell temperature (C)**  
 Dbus path: `/CellTemperature`, type _float_  
 **External temperature (C)**  
@@ -1536,6 +1553,7 @@ Dbus path: `/WindSpeed`, type _float_
 ## Motordrive
 
 This is the motordrive input node. See https://bitbucket.org/oceanvolt/dbus_motordrive/src for more information.
+
 **Controller Temperature (Degrees celsius)**  
 Dbus path: `/Controller/Temperature`, type _float_  
 **Motor RPM (RPM)**  
@@ -1553,6 +1571,7 @@ Dbus path: `/Dc/0/Voltage`, type _float_
 ## Multi
 
 This is the Multi RS input node.
+
 **Active AC input**  
 Dbus path: `/Ac/ActiveIn/ActiveInput`, type _enum_  
 * 0 - AC Input 1
@@ -1848,6 +1867,7 @@ Dbus path: `/Yield/User`, type _float_
 ## Pulsemeter
 
 This node is for obtaining information from a pulsemeter. In order to use this, set a digital input to Pulse meter first via the GUI (Under _I/O -> Digital inputs_)
+
 **Count (number of pulses on meter)**  
 Dbus path: `/Count`, type _float_  
 **Aggregate (measured value) (m3)**  
@@ -1857,6 +1877,7 @@ Dbus path: `/Aggregate`, type _float_
 ## PV Inverter
 
 This node is for obtaining information from the PV inverter.
+
 **Total energy (kWh)**  
 Dbus path: `/Ac/Energy/Forward`, type _float_  
 **L1 Current (A)**  
@@ -1925,6 +1946,7 @@ Dbus path: `/StatusCode`, type _enum_
 ## Relay
 
 **input-relay** node reads the state of the relay(s) of the Venus device.
+
 **Venus relay 1 state**  
 Dbus path: `/Relay/0/State`, type _enum_  
 * 0 - Open
@@ -1990,6 +2012,7 @@ Dbus path: `/Relay/0/State`, type _enum_
 ## Settings
 
 With this node several settings can be read. Currently the focus is mainly on the Carlo Gavazzi Wired AC Sensors (cgwacs).
+
 **ESS active SoC (read only) (%)**  
 Dbus path: `/Settings/CGwacs/BatteryLife/SocLimit`, type _float_  
 **ESS max charge current (fractional) (%)**  
@@ -2009,6 +2032,7 @@ Dbus path: `/PvPowerLimiterActive`, type _enum_
 ## Solar Charger
 
 Information from the Solar charger can be read with this node.
+
 **Alarm**  
 Dbus path: `/Alarms/Alarm`, type _enum_  
 * 0 - No alarm
@@ -2228,6 +2252,7 @@ Dbus path: `/Yield/User`, type _string_
 ## System
 
 This input node takes is for retrieving information from the com.victronenergy.system dbus path.
+
 **AC-Input**  
 Dbus path: `/Ac/ActiveIn/Source`, type _enum_  
 * 0 - Not available
@@ -2341,6 +2366,7 @@ Dbus path: `/Settings/SystemSetup/SystemName`, type _string_
 ## Tank Sensor
 
 The input-tank node is for retrieving tank level sensor information.Also see the manual for more information.
+
 **Tank capacity (m3)**  
 Dbus path: `/Capacity`, type _float_  
 **Fluid type**  
@@ -2378,6 +2404,7 @@ Dbus path: `/Status`, type _enum_
 ## Temperature Sensor
 
 **input-temperature** node reads the temperate information from the dbus. This means that source of the temperature sensor can obtain its information from different sources (e.g. directly connected probe or Bluetooth connected Ruuvi tag).See the manual for information on connecting a temperature sensor.
+
 **Acceleration X (g)**  
 Dbus path: `/AccelX`, type _float_  
 **Acceleration Y (g)**  
@@ -2423,6 +2450,7 @@ Dbus path: `/Temperature`, type _float_
 ## VE.Bus System
 
 Information from VE.Bus connected devices can be obtained with this node.
+
 **Active input**  
 Dbus path: `/Ac/ActiveIn/ActiveInput`, type _enum_  
 * 0 - AC Input 1
@@ -2780,6 +2808,7 @@ Dbus path: `/VebusError`, type _enum_
 ## AC Charger Control
 
 This node is for controlling the AC charger.
+
 **AC Current limit (A)**  
 Dbus path: `/Ac/In/CurrentLimit`, type _float_  
 **Charger on/off**  
@@ -2799,6 +2828,7 @@ Dbus path: `/Relay/0/State`, type _enum_
 ## Charger Control
 
 This node allows for controlling a connected charger.
+
 **AC Current limit (A AC)**  
 Dbus path: `/Ac/In/CurrentLimit`, type _float_  
 **Charger on/off**  
@@ -2812,6 +2842,7 @@ Dbus path: `/Mode`, type _enum_
 ## ESS Control
 
 This node allows for controlling the Energy Storage System (ESS).
+
 **Disable charge**  
 Dbus path: `/Hub4/DisableCharge`, type _enum_  
 * 0 - No
@@ -2892,6 +2923,7 @@ Dbus path: `/Settings/SystemSetup/MaxChargeCurrent`, type _float_
 ## EV Charger Control
 
 With this node the ev charger can be controlled.
+
 **Maximum charge current (A)**  
 Dbus path: `/MaxCurrent`, type _float_  
 **Mode**  
@@ -2920,6 +2952,7 @@ Dbus path: `/StartStop`, type _enum_
 ## GX Generator Control
 
 This node can be used for controlling a generator via the relay. In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the Venos OS GUI first
+
 **Auto start enabled/disabled**  
 Dbus path: `/AutoStartEnabled`, type _enum_  
 * 0 - Autostart disabled
@@ -2937,6 +2970,7 @@ Dbus path: `/ManualStart`, type _enum_
 ## Inverter Control
 
 This node can be used for controlling the inverter.
+
 **Mode**  
 Dbus path: `/Mode`, type _enum_  
 * 2 - Inverter on
@@ -2949,6 +2983,7 @@ Dbus path: `/Mode`, type _enum_
 ## Multi Control
 
 Multi RS output node.
+
 **Ac input 1 current limit (A)**  
 Dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
 **Ac input 2 current limit (A)**  
@@ -2966,6 +3001,7 @@ Dbus path: `/Mode`, type _enum_
 ## PV Inverter Control
 
 This node is for setting information into the PV inverter.
+
 **Power limit (W)**  
 Dbus path: `/Ac/PowerLimit`, type _float_  
 
@@ -2973,6 +3009,7 @@ Dbus path: `/Ac/PowerLimit`, type _float_
 ## Relay Control
 
 The relays of the Venus device can be controled with this node. Make sure to set the relay(s) to **Manual** via the Venus OS GUI first. 
+
 **Venus relay 1 state**  
 Dbus path: `/Relay/0/State`, type _enum_  
 * 0 - Open
@@ -3026,6 +3063,7 @@ Dbus path: `/Relay/0/State`, type _enum_
 ## Settings Control
 
 With this node several settings can be adjusted. Currently the focus is mainly on the Carlo Gavazzi Wired AC Sensors (cgwacs).
+
 **ESS control loop setpoint (W)**  
 Dbus path: `/Settings/CGwacs/AcPowerSetPoint`, type _float_  
 **ESS Minimum SoC (unless grid fails) (%)**  
@@ -3083,6 +3121,7 @@ Dbus path: `/Settings/SystemSetup/MaxChargeVoltage`, type _float_
 ## Solar Charger Control
 
 With this node the solar charger can be switched on and off.
+
 **Charger on/off**  
 Dbus path: `/Mode`, type _enum_  
 * 1 - On
@@ -3094,6 +3133,7 @@ Dbus path: `/Mode`, type _enum_
 ## VE.Bus System Control
 
 This output node is for writing to VE.Bus connected devices.
+
 **Active input current limit (A)**  
 Dbus path: `/Ac/ActiveIn/CurrentLimit`, type _float_  
 **Input 1 current limit (A)**  
