@@ -1203,18 +1203,6 @@ This node is for reading from an inverter.
 **Wind speed (m/s)**, dbus path: `/WindSpeed`, type _float_  
 
 
-## Motordrive
-
-This is the motordrive input node. See https://bitbucket.org/oceanvolt/dbus_motordrive/src for more information.
-
-**Controller Temperature (Degrees celsius)**, dbus path: `/Controller/Temperature`, type _float_  
-**Motor RPM (RPM)**, dbus path: `/Motor/RPM`, type _float_  
-**Motor temperature (Degrees celsius)**, dbus path: `/Motor/Temperature`, type _float_  
-**Controller DC Current (A DC)**, dbus path: `/Dc/0/Current`, type _float_  
-**Controller DC Power (W)**, dbus path: `/Dc/0/Power`, type _float_  
-**Controller DC Voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
-
-
 ## Multi
 
 This is the Multi RS input node.
