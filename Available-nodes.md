@@ -1,31 +1,33 @@
+# Input nodes
+
 ## AC Charger
 
 The AC charger can be read with this node.
 
-- **AC Current limit (A)**, dbus path: `/Ac/In/CurrentLimit`, type _float_  
-- **AC Current (A)**, dbus path: `/Ac/In/L1/I`, type _float_  
-- **AC Power (W)**, dbus path: `/Ac/In/L1/P`, type _float_  
-- **High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
+**AC Current limit (A)**, dbus path: `/Ac/In/CurrentLimit`, type _float_  
+**AC Current (A)**, dbus path: `/Ac/In/L1/I`, type _float_  
+**AC Power (W)**, dbus path: `/Ac/In/L1/P`, type _float_  
+**High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
+**Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Output 1 - current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-- **Output 1 - temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
-- **Output 1 - voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
-- **Output 2 - current (A)**, dbus path: `/Dc/1/Current`, type _float_  
-- **Battery 1 temperature (C)**, dbus path: `/Dc/1/Temperature`, type _float_  
-- **Output 2 - voltage (V)**, dbus path: `/Dc/1/Voltage`, type _float_  
-- **Output 3 - current (A)**, dbus path: `/Dc/2/Current`, type _float_  
-- **Battery 2 temperature (C)**, dbus path: `/Dc/2/Temperature`, type _float_  
-- **Output 3 - voltage (V)**, dbus path: `/Dc/2/Voltage`, type _float_  
-- **Error**, dbus path: `/ErrorCode`, type _enum_  
+**Output 1 - current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Output 1 - temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Output 1 - voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Output 2 - current (A)**, dbus path: `/Dc/1/Current`, type _float_  
+**Battery 1 temperature (C)**, dbus path: `/Dc/1/Temperature`, type _float_  
+**Output 2 - voltage (V)**, dbus path: `/Dc/1/Voltage`, type _float_  
+**Output 3 - current (A)**, dbus path: `/Dc/2/Current`, type _float_  
+**Battery 2 temperature (C)**, dbus path: `/Dc/2/Temperature`, type _float_  
+**Output 3 - voltage (V)**, dbus path: `/Dc/2/Voltage`, type _float_  
+**Error**, dbus path: `/ErrorCode`, type _enum_  
   - 0 - No error
   - 1 - Err 1: Battery temperature too high
   - 2 - Err 2: Battery voltage too high
@@ -46,17 +48,17 @@ The AC charger can be read with this node.
   - 67 - Err 67: No BMS
 
 
-- **Charger on/off**, dbus path: `/Mode`, type _enum_  
+**Charger on/off**, dbus path: `/Mode`, type _enum_  
   - 1 - On
   - 4 - Off
 
 
-- **Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Charge state**, dbus path: `/State`, type _enum_  
+**Charge state**, dbus path: `/State`, type _enum_  
   - 0 - Off
   - 2 - Fault
   - 3 - Bulk
@@ -76,66 +78,66 @@ The AC charger can be read with this node.
 
 This node allows for AC load monitoring. Measuring can be done by using an energy meter and assigning it the 'ac load' role.
 
-- **L1 Current (A)**, dbus path: `/Ac/L1/Current`, type _float_  
-- **L1 Energy (kWh)**, dbus path: `/Ac/L1/Energy/Forward`, type _float_  
-- **L1 Power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
-- **L1 Voltage (V AC)**, dbus path: `/Ac/L1/Voltage`, type _float_  
-- **L2 Current (A)**, dbus path: `/Ac/L2/Current`, type _float_  
-- **L2 Energy (kWh)**, dbus path: `/Ac/L2/Energy/Forward`, type _float_  
-- **L2 Power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
-- **L2 Voltage (V AC)**, dbus path: `/Ac/L2/Voltage`, type _float_  
-- **L3 Current (A)**, dbus path: `/Ac/L3/Current`, type _float_  
-- **L3 Energy (kWh)**, dbus path: `/Ac/L3/Energy/Forward`, type _float_  
-- **L3 Power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
-- **L3 Voltage (V AC)**, dbus path: `/Ac/L3/Voltage`, type _float_  
-- **Serial number**, dbus path: `/Serial`, type _string_  
+**L1 Current (A)**, dbus path: `/Ac/L1/Current`, type _float_  
+**L1 Energy (kWh)**, dbus path: `/Ac/L1/Energy/Forward`, type _float_  
+**L1 Power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
+**L1 Voltage (V AC)**, dbus path: `/Ac/L1/Voltage`, type _float_  
+**L2 Current (A)**, dbus path: `/Ac/L2/Current`, type _float_  
+**L2 Energy (kWh)**, dbus path: `/Ac/L2/Energy/Forward`, type _float_  
+**L2 Power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
+**L2 Voltage (V AC)**, dbus path: `/Ac/L2/Voltage`, type _float_  
+**L3 Current (A)**, dbus path: `/Ac/L3/Current`, type _float_  
+**L3 Energy (kWh)**, dbus path: `/Ac/L3/Energy/Forward`, type _float_  
+**L3 Power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
+**L3 Voltage (V AC)**, dbus path: `/Ac/L3/Voltage`, type _float_  
+**Serial number**, dbus path: `/Serial`, type _string_  
 
 
 ## Alternator
 
 This node allows for monitoring the state of BMVs configured in Monitor Mode and DC meter type is Alternator or an alternator controller which is interfaced to the Venus OS.
 
-- **High auxiliary voltage alarm**, dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
+**High auxiliary voltage alarm**, dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
+**High temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
+**High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low auxiliary voltage alarm**, dbus path: `/Alarms/LowStarterVoltage`, type _enum_  
+**Low auxiliary voltage alarm**, dbus path: `/Alarms/LowStarterVoltage`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
+**Low temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
+**Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-- **Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
-- **Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
-- **Auxiliary voltage (V DC)**, dbus path: `/Dc/1/Voltage`, type _float_  
-- **Engine speed (RPM)**, dbus path: `/Engine/Speed`, type _float_  
-- **Alternator error code**, dbus path: `/ErrorCode`, type _enum_  
+**Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Auxiliary voltage (V DC)**, dbus path: `/Dc/1/Voltage`, type _float_  
+**Engine speed (RPM)**, dbus path: `/Engine/Speed`, type _float_  
+**Alternator error code**, dbus path: `/ErrorCode`, type _enum_  
   - 12 - High battery temperature
   - 13 - High battery voltage
   - 14 - Low battery voltage
@@ -160,10 +162,10 @@ This node allows for monitoring the state of BMVs configured in Monitor Mode and
   - 201-207 - DCDC error
 
 
-- **Alternator Field Drive %**, dbus path: `/FieldDrive`, type _float_  
-- **Total energy produced (kWh)**, dbus path: `/History/EnergyOut`, type _float_  
-- **Alternator speed (RPM)**, dbus path: `/Speed`, type _float_  
-- **Charger State**, dbus path: `/State`, type _enum_  
+**Alternator Field Drive %**, dbus path: `/FieldDrive`, type _float_  
+**Total energy produced (kWh)**, dbus path: `/History/EnergyOut`, type _float_  
+**Alternator speed (RPM)**, dbus path: `/Speed`, type _float_  
+**Charger State**, dbus path: `/State`, type _enum_  
   - 0 - Off
   - 1 - Bulk
   - 2 - Absorbtion
@@ -179,127 +181,127 @@ This node allows for monitoring the state of BMVs configured in Monitor Mode and
 
 This node allows for monitoring the state of the battery.
 
-- **Alarm**, dbus path: `/Alarms/Alarm`, type _enum_  
+**Alarm**, dbus path: `/Alarms/Alarm`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Cell Imbalance alarm**, dbus path: `/Alarms/CellImbalance`, type _enum_  
-  - 0 - No alarm
-  - 1 - Warning
-  - 2 - Alarm
-
-
-- **Fuse blown alarm**, dbus path: `/Alarms/FuseBlown`, type _enum_  
-  - 0 - No alarm
-  - 2 - Alarm
-
-
-- **High charge current alarm**, dbus path: `/Alarms/HighChargeCurrent`, type _enum_  
+**Cell Imbalance alarm**, dbus path: `/Alarms/CellImbalance`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High charge temperature alarm**, dbus path: `/Alarms/HighChargeTemperature`, type _enum_  
+**Fuse blown alarm**, dbus path: `/Alarms/FuseBlown`, type _enum_  
+  - 0 - No alarm
+  - 2 - Alarm
+
+
+**High charge current alarm**, dbus path: `/Alarms/HighChargeCurrent`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High discharge current alarm**, dbus path: `/Alarms/HighDischargeCurrent`, type _enum_  
+**High charge temperature alarm**, dbus path: `/Alarms/HighChargeTemperature`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High fused-voltage alarm**, dbus path: `/Alarms/HighFusedVoltage`, type _enum_  
-  - 0 - No alarm
-  - 2 - Alarm
-
-
-- **High internal-temperature alarm**, dbus path: `/Alarms/HighInternalTemperature`, type _enum_  
-  - 0 - No alarm
-  - 2 - Alarm
-
-
-- **High starter-voltage alarm**, dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
-  - 0 - No alarm
-  - 2 - Alarm
-
-
-- **High battery temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
-  - 0 - No alarm
-  - 2 - Alarm
-
-
-- **High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
-  - 0 - No alarm
-  - 2 - Alarm
-
-
-- **Internal error alarm**, dbus path: `/Alarms/InternalFailure`, type _enum_  
+**High discharge current alarm**, dbus path: `/Alarms/HighDischargeCurrent`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low cell voltage alarm**, dbus path: `/Alarms/LowCellVoltage`, type _enum_  
+**High fused-voltage alarm**, dbus path: `/Alarms/HighFusedVoltage`, type _enum_  
+  - 0 - No alarm
+  - 2 - Alarm
+
+
+**High internal-temperature alarm**, dbus path: `/Alarms/HighInternalTemperature`, type _enum_  
+  - 0 - No alarm
+  - 2 - Alarm
+
+
+**High starter-voltage alarm**, dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
+  - 0 - No alarm
+  - 2 - Alarm
+
+
+**High battery temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
+  - 0 - No alarm
+  - 2 - Alarm
+
+
+**High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
+  - 0 - No alarm
+  - 2 - Alarm
+
+
+**Internal error alarm**, dbus path: `/Alarms/InternalFailure`, type _enum_  
+  - 0 - No alarm
+  - 1 - Warning
+  - 2 - Alarm
+
+
+**Low cell voltage alarm**, dbus path: `/Alarms/LowCellVoltage`, type _enum_  
   - 0 - No alarm
   - 1 - Almost discharged
   - 2 - Alarm
 
 
-- **Low charge temperature alarm**, dbus path: `/Alarms/LowChargeTemperature`, type _enum_  
+**Low charge temperature alarm**, dbus path: `/Alarms/LowChargeTemperature`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low fused-voltage alarm**, dbus path: `/Alarms/LowFusedVoltage`, type _enum_  
+**Low fused-voltage alarm**, dbus path: `/Alarms/LowFusedVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Low state-of-charge alarm**, dbus path: `/Alarms/LowSoc`, type _enum_  
+**Low state-of-charge alarm**, dbus path: `/Alarms/LowSoc`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Low starter-voltage alarm**, dbus path: `/Alarms/LowStarterVoltage`, type _enum_  
+**Low starter-voltage alarm**, dbus path: `/Alarms/LowStarterVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Low battery temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
+**Low battery temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
+**Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Mid-voltage alarm**, dbus path: `/Alarms/MidVoltage`, type _enum_  
+**Mid-voltage alarm**, dbus path: `/Alarms/MidVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Balancing**, dbus path: `/Balancing`, type _enum_  
+**Balancing**, dbus path: `/Balancing`, type _enum_  
   - 0 - Inactive
   - 1 - Active
 
 
-- **Capacity (Ah)**, dbus path: `/Capacity`, type _float_  
-- **Consumed Amphours (Ah)**, dbus path: `/ConsumedAmphours`, type _float_  
-- **Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-- **Mid-point voltage of the battery bank (V)**, dbus path: `/Dc/0/MidVoltage`, type _float_  
-- **Mid-point deviation of the battery bank (%)**, dbus path: `/Dc/0/MidVoltageDeviation`, type _float_  
-- **Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
-- **Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
-- **Starter battery voltage (V)**, dbus path: `/Dc/1/Voltage`, type _float_  
-- **Diagnostics; 1st last error**, dbus path: `/Diagnostics/LastErrors/1/Error`, type _enum_  
+**Capacity (Ah)**, dbus path: `/Capacity`, type _float_  
+**Consumed Amphours (Ah)**, dbus path: `/ConsumedAmphours`, type _float_  
+**Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Mid-point voltage of the battery bank (V)**, dbus path: `/Dc/0/MidVoltage`, type _float_  
+**Mid-point deviation of the battery bank (%)**, dbus path: `/Dc/0/MidVoltageDeviation`, type _float_  
+**Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Starter battery voltage (V)**, dbus path: `/Dc/1/Voltage`, type _float_  
+**Diagnostics; 1st last error**, dbus path: `/Diagnostics/LastErrors/1/Error`, type _enum_  
   - 0 - No error
   - 1 - Battery initialization error
   - 2 - No batteries connected
@@ -338,15 +340,15 @@ This node allows for monitoring the state of the battery.
   - 35 - Pre-charge timeout
 
 
-- **Diagnostics; 1st last error timestamp**, dbus path: `/Diagnostics/LastErrors/1/Time`, type _float_  
-- **Diagnostics; 2nd last error**, dbus path: `/Diagnostics/LastErrors/2/Error`, type _float_  
-- **Diagnostics; 2nd last error timestamp**, dbus path: `/Diagnostics/LastErrors/2/Time`, type _float_  
-- **Diagnostics; 3rd last error**, dbus path: `/Diagnostics/LastErrors/3/Error`, type _float_  
-- **Diagnostics; 3rd last error timestamp**, dbus path: `/Diagnostics/LastErrors/3/Time`, type _float_  
-- **Diagnostics; 4th last error**, dbus path: `/Diagnostics/LastErrors/4/Error`, type _float_  
-- **Diagnostics; 4th last error timestamp**, dbus path: `/Diagnostics/LastErrors/4/Time`, type _float_  
-- **Diagnostics; shutdowns due to error (count)**, dbus path: `/Diagnostics/ShutDownsDueError`, type _float_  
-- **Error**, dbus path: `/ErrorCode`, type _enum_  
+**Diagnostics; 1st last error timestamp**, dbus path: `/Diagnostics/LastErrors/1/Time`, type _float_  
+**Diagnostics; 2nd last error**, dbus path: `/Diagnostics/LastErrors/2/Error`, type _float_  
+**Diagnostics; 2nd last error timestamp**, dbus path: `/Diagnostics/LastErrors/2/Time`, type _float_  
+**Diagnostics; 3rd last error**, dbus path: `/Diagnostics/LastErrors/3/Error`, type _float_  
+**Diagnostics; 3rd last error timestamp**, dbus path: `/Diagnostics/LastErrors/3/Time`, type _float_  
+**Diagnostics; 4th last error**, dbus path: `/Diagnostics/LastErrors/4/Error`, type _float_  
+**Diagnostics; 4th last error timestamp**, dbus path: `/Diagnostics/LastErrors/4/Time`, type _float_  
+**Diagnostics; shutdowns due to error (count)**, dbus path: `/Diagnostics/ShutDownsDueError`, type _float_  
+**Error**, dbus path: `/ErrorCode`, type _enum_  
   - 0 - No error
   - 1 - Battery initialization error
   - 2 - No batteries connected
@@ -385,57 +387,57 @@ This node allows for monitoring the state of the battery.
   - 35 - Pre-charge timeout
 
 
-- **Automatic syncs (count)**, dbus path: `/History/AutomaticSyncs`, type _float_  
-- **Average discharge (Ah)**, dbus path: `/History/AverageDischarge`, type _float_  
-- **Charge cycles (count)**, dbus path: `/History/ChargeCycles`, type _float_  
-- **Charged Energy (kWh)**, dbus path: `/History/ChargedEnergy`, type _float_  
-- **Deepest discharge (Ah)**, dbus path: `/History/DeepestDischarge`, type _float_  
-- **Discharged Energy (kWh)**, dbus path: `/History/DischargedEnergy`, type _float_  
-- **Full discharges (count)**, dbus path: `/History/FullDischarges`, type _float_  
-- **High fused-voltage alarms (count)**, dbus path: `/History/HighFusedVoltageAlarms`, type _float_  
-- **High starter voltage alarms (count)**, dbus path: `/History/HighStarterVoltageAlarms`, type _float_  
-- **High voltage alarms (count)**, dbus path: `/History/HighVoltageAlarms`, type _float_  
-- **Last discharge (Ah)**, dbus path: `/History/LastDischarge`, type _float_  
-- **Low fused-voltage alarms (count)**, dbus path: `/History/LowFusedVoltageAlarms`, type _float_  
-- **Low starter voltage alarms (count)**, dbus path: `/History/LowStarterVoltageAlarms`, type _float_  
-- **Low voltage alarms (count)**, dbus path: `/History/LowVoltageAlarms`, type _float_  
-- **History; Max cell-voltage (V DC)**, dbus path: `/History/MaximumCellVoltage`, type _float_  
-- **Maximum fused voltage (V DC)**, dbus path: `/History/MaximumFusedVoltage`, type _float_  
-- **Maximum starter voltage (V DC)**, dbus path: `/History/MaximumStarterVoltage`, type _float_  
-- **Maximum voltage (V DC)**, dbus path: `/History/MaximumVoltage`, type _float_  
-- **History; Min cell-voltage (V DC)**, dbus path: `/History/MinimumCellVoltage`, type _float_  
-- **Minimum fused voltage (V DC)**, dbus path: `/History/MinimumFusedVoltage`, type _float_  
-- **Minimum starter voltage (V DC)**, dbus path: `/History/MinimumStarterVoltage`, type _float_  
-- **Minimum voltage (V DC)**, dbus path: `/History/MinimumVoltage`, type _float_  
-- **Time since last full charge (seconds)**, dbus path: `/History/TimeSinceLastFullCharge`, type _float_  
-- **Total Ah drawn (Ah)**, dbus path: `/History/TotalAhDrawn`, type _float_  
-- **Min discharge voltage (V DC)**, dbus path: `/Info/BatteryLowVoltage`, type _float_  
-- **CCL - Charge Current Limit (A)**, dbus path: `/Info/MaxChargeCurrent`, type _float_  
-- **CVL - Charge Voltage Limit (V)**, dbus path: `/Info/MaxChargeVoltage`, type _float_  
-- **DCL - Discharge Current Limit (A)**, dbus path: `/Info/MaxDischargeCurrent`, type _float_  
-- **ATC (Allow to Charge)**, dbus path: `/Io/AllowToCharge`, type _enum_  
+**Automatic syncs (count)**, dbus path: `/History/AutomaticSyncs`, type _float_  
+**Average discharge (Ah)**, dbus path: `/History/AverageDischarge`, type _float_  
+**Charge cycles (count)**, dbus path: `/History/ChargeCycles`, type _float_  
+**Charged Energy (kWh)**, dbus path: `/History/ChargedEnergy`, type _float_  
+**Deepest discharge (Ah)**, dbus path: `/History/DeepestDischarge`, type _float_  
+**Discharged Energy (kWh)**, dbus path: `/History/DischargedEnergy`, type _float_  
+**Full discharges (count)**, dbus path: `/History/FullDischarges`, type _float_  
+**High fused-voltage alarms (count)**, dbus path: `/History/HighFusedVoltageAlarms`, type _float_  
+**High starter voltage alarms (count)**, dbus path: `/History/HighStarterVoltageAlarms`, type _float_  
+**High voltage alarms (count)**, dbus path: `/History/HighVoltageAlarms`, type _float_  
+**Last discharge (Ah)**, dbus path: `/History/LastDischarge`, type _float_  
+**Low fused-voltage alarms (count)**, dbus path: `/History/LowFusedVoltageAlarms`, type _float_  
+**Low starter voltage alarms (count)**, dbus path: `/History/LowStarterVoltageAlarms`, type _float_  
+**Low voltage alarms (count)**, dbus path: `/History/LowVoltageAlarms`, type _float_  
+**History; Max cell-voltage (V DC)**, dbus path: `/History/MaximumCellVoltage`, type _float_  
+**Maximum fused voltage (V DC)**, dbus path: `/History/MaximumFusedVoltage`, type _float_  
+**Maximum starter voltage (V DC)**, dbus path: `/History/MaximumStarterVoltage`, type _float_  
+**Maximum voltage (V DC)**, dbus path: `/History/MaximumVoltage`, type _float_  
+**History; Min cell-voltage (V DC)**, dbus path: `/History/MinimumCellVoltage`, type _float_  
+**Minimum fused voltage (V DC)**, dbus path: `/History/MinimumFusedVoltage`, type _float_  
+**Minimum starter voltage (V DC)**, dbus path: `/History/MinimumStarterVoltage`, type _float_  
+**Minimum voltage (V DC)**, dbus path: `/History/MinimumVoltage`, type _float_  
+**Time since last full charge (seconds)**, dbus path: `/History/TimeSinceLastFullCharge`, type _float_  
+**Total Ah drawn (Ah)**, dbus path: `/History/TotalAhDrawn`, type _float_  
+**Min discharge voltage (V DC)**, dbus path: `/Info/BatteryLowVoltage`, type _float_  
+**CCL - Charge Current Limit (A)**, dbus path: `/Info/MaxChargeCurrent`, type _float_  
+**CVL - Charge Voltage Limit (V)**, dbus path: `/Info/MaxChargeVoltage`, type _float_  
+**DCL - Discharge Current Limit (A)**, dbus path: `/Info/MaxDischargeCurrent`, type _float_  
+**ATC (Allow to Charge)**, dbus path: `/Io/AllowToCharge`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **ATD (Allow to Discharge)**, dbus path: `/Io/AllowToDischarge`, type _enum_  
+**ATD (Allow to Discharge)**, dbus path: `/Io/AllowToDischarge`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **IO; external relay**, dbus path: `/Io/ExternalRelay`, type _enum_  
+**IO; external relay**, dbus path: `/Io/ExternalRelay`, type _enum_  
   - 0 - Inactive
   - 1 - Active
 
 
-- **Relay status**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay status**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **State of charge (%)**, dbus path: `/Soc`, type _float_  
-- **State of health (%)**, dbus path: `/Soh`, type _float_  
-- **State**, dbus path: `/State`, type _enum_  
+**State of charge (%)**, dbus path: `/Soc`, type _float_  
+**State of health (%)**, dbus path: `/Soh`, type _float_  
+**State**, dbus path: `/State`, type _enum_  
   - 0 - Initializing (Wait start)
   - 1 - Initializing (before boot)
   - 2 - Initializing (Before boot delay)
@@ -455,70 +457,70 @@ This node allows for monitoring the state of the battery.
   - 16 - Pre-charging
 
 
-- **System; batteries parallel (count)**, dbus path: `/System/BatteriesParallel`, type _float_  
-- **System; batteries series (count)**, dbus path: `/System/BatteriesSeries`, type _float_  
-- **System; ID of module with highest cell voltage**, dbus path: `/System/MaxVoltageCellId`, type _string_  
-- **Maximum cell temperature (Degrees celsius)**, dbus path: `/System/MaxCellTemperature`, type _float_  
-- **System; maximum cell voltage (V DC)**, dbus path: `/System/MaxCellVoltage`, type _float_  
-- **System; ID of module with highest cell temperature**, dbus path: `/System/MaxTemperatureCellId`, type _string_  
-- **System; ID of module with lowest cell voltage**, dbus path: `/System/MinVoltageCellId`, type _string_  
-- **Minimum cell temperature (Degrees celsius)**, dbus path: `/System/MinCellTemperature`, type _float_  
-- **System; minimum cell voltage (V DC)**, dbus path: `/System/MinCellVoltage`, type _float_  
-- **System; ID of module with lowest cell temperature**, dbus path: `/System/MinTemperatureCellId`, type _string_  
-- **System; number of batteries (count)**, dbus path: `/System/NrOfBatteries`, type _float_  
-- **System; number of cells per battery (count)**, dbus path: `/System/NrOfCellsPerBattery`, type _float_  
-- **Number of modules blocking charge**, dbus path: `/System/NrOfModulesBlockingCharge`, type _integer_  
-- **Number of modules blocking discharge**, dbus path: `/System/NrOfModulesBlockingDischarge`, type _integer_  
-- **Number of offline modules**, dbus path: `/System/NrOfModulesOffline`, type _integer_  
-- **Number of online modules**, dbus path: `/System/NrOfModulesOnline`, type _integer_  
-- **System-switch**, dbus path: `/SystemSwitch`, type _enum_  
+**System; batteries parallel (count)**, dbus path: `/System/BatteriesParallel`, type _float_  
+**System; batteries series (count)**, dbus path: `/System/BatteriesSeries`, type _float_  
+**System; ID of module with highest cell voltage**, dbus path: `/System/MaxVoltageCellId`, type _string_  
+**Maximum cell temperature (Degrees celsius)**, dbus path: `/System/MaxCellTemperature`, type _float_  
+**System; maximum cell voltage (V DC)**, dbus path: `/System/MaxCellVoltage`, type _float_  
+**System; ID of module with highest cell temperature**, dbus path: `/System/MaxTemperatureCellId`, type _string_  
+**System; ID of module with lowest cell voltage**, dbus path: `/System/MinVoltageCellId`, type _string_  
+**Minimum cell temperature (Degrees celsius)**, dbus path: `/System/MinCellTemperature`, type _float_  
+**System; minimum cell voltage (V DC)**, dbus path: `/System/MinCellVoltage`, type _float_  
+**System; ID of module with lowest cell temperature**, dbus path: `/System/MinTemperatureCellId`, type _string_  
+**System; number of batteries (count)**, dbus path: `/System/NrOfBatteries`, type _float_  
+**System; number of cells per battery (count)**, dbus path: `/System/NrOfCellsPerBattery`, type _float_  
+**Number of modules blocking charge**, dbus path: `/System/NrOfModulesBlockingCharge`, type _integer_  
+**Number of modules blocking discharge**, dbus path: `/System/NrOfModulesBlockingDischarge`, type _integer_  
+**Number of offline modules**, dbus path: `/System/NrOfModulesOffline`, type _integer_  
+**Number of online modules**, dbus path: `/System/NrOfModulesOnline`, type _integer_  
+**System-switch**, dbus path: `/SystemSwitch`, type _enum_  
   - 0 - Disabled
   - 1 - Enabled
 
 
-- **Time to go (h)**, dbus path: `/TimeToGo`, type _float_  
+**Time to go (h)**, dbus path: `/TimeToGo`, type _float_  
 
 
 ## DC Load
 
 This node allows for monitoring the state of BMVs configured in Monitor Mode and DC meter type is a load.
 
-- **High starter-voltage alarm**, dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
+**High starter-voltage alarm**, dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **High battery temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
+**High battery temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
+**High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Low starter-voltage alarm**, dbus path: `/Alarms/LowStarterVoltage`, type _enum_  
+**Low starter-voltage alarm**, dbus path: `/Alarms/LowStarterVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Low battery temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
+**Low battery temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
+**Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-- **Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
-- **Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
-- **Starter battery voltage (V)**, dbus path: `/Dc/1/Voltage`, type _float_  
-- **Total energy consumed (kWh)**, dbus path: `/History/EnergyIn`, type _float_  
-- **Relay status**, dbus path: `/Relay/0/State`, type _enum_  
+**Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Starter battery voltage (V)**, dbus path: `/Dc/1/Voltage`, type _float_  
+**Total energy consumed (kWh)**, dbus path: `/History/EnergyIn`, type _float_  
+**Relay status**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
@@ -529,42 +531,42 @@ This node allows for monitoring the state of BMVs configured in Monitor Mode and
 
 This node allows for monitoring the state of Battery Monitor Victron devices (BMV's) configured in Monitor Mode and DC meter type is a source.
 
-- **High starter-voltage alarm**, dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
+**High starter-voltage alarm**, dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **High battery temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
+**High battery temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
+**High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Low starter-voltage alarm**, dbus path: `/Alarms/LowStarterVoltage`, type _enum_  
+**Low starter-voltage alarm**, dbus path: `/Alarms/LowStarterVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Low battery temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
+**Low battery temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
+**Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-- **Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
-- **Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
-- **Starter battery voltage (V)**, dbus path: `/Dc/1/Voltage`, type _float_  
-- **Total energy produced (kWh)**, dbus path: `/History/EnergyOut`, type _float_  
-- **Relay status**, dbus path: `/Relay/0/State`, type _enum_  
+**Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Starter battery voltage (V)**, dbus path: `/Dc/1/Voltage`, type _float_  
+**Total energy produced (kWh)**, dbus path: `/History/EnergyOut`, type _float_  
+**Relay status**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
@@ -575,64 +577,64 @@ This node allows for monitoring the state of Battery Monitor Victron devices (BM
 
 DC system input node is a DC measurement for loads in your system.
 
-- **High auxiliary voltage alarm**, dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
+**High auxiliary voltage alarm**, dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
+**High temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
+**High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low auxiliary voltage alarm**, dbus path: `/Alarms/LowStarterVoltage`, type _enum_  
+**Low auxiliary voltage alarm**, dbus path: `/Alarms/LowStarterVoltage`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
+**Low temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
+**Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-- **Temperature (Degrees celsius)**, dbus path: `/Dc/0/Temperature`, type _float_  
-- **Battery voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
-- **Auxiliary voltage (V DC)**, dbus path: `/Dc/1/Voltage`, type _float_  
-- **Total energy consumed (kWh)**, dbus path: `/History/EnergyIn`, type _float_  
-- **Total energy produced (kWh)**, dbus path: `/History/EnergyOut`, type _float_  
+**Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Temperature (Degrees celsius)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Battery voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Auxiliary voltage (V DC)**, dbus path: `/Dc/1/Voltage`, type _float_  
+**Total energy consumed (kWh)**, dbus path: `/History/EnergyIn`, type _float_  
+**Total energy produced (kWh)**, dbus path: `/History/EnergyOut`, type _float_  
 
 
 ## Digital Input
 
 With this node it is possible to read the digital inputs from the Venus device. The node only shows the enabled digital inputs, so first make sure to enable the input from the Venus OS GUI (_Settings -> I/O -> digital inputs_) for the desired readout.Depending on the selected type of input, different measurements become available.Also see the section on digital inputs in the Cerbo GX manual.
 
-- **Pulse meter aggregate**, dbus path: `/Aggregate`, type _float_  
-- **Pulse meter count**, dbus path: `/Count`, type _float_  
-- **Digital input alarm**, dbus path: `/Alarm`, type _enum_  
+**Pulse meter aggregate**, dbus path: `/Aggregate`, type _float_  
+**Pulse meter count**, dbus path: `/Count`, type _float_  
+**Digital input alarm**, dbus path: `/Alarm`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Digital input count**, dbus path: `/Count`, type _float_  
-- **Digital input state**, dbus path: `/State`, type _enum_  
+**Digital input count**, dbus path: `/Count`, type _float_  
+**Digital input state**, dbus path: `/State`, type _enum_  
   - 0 - low
   - 1 - high
   - 2 - off
@@ -647,7 +649,7 @@ With this node it is possible to read the digital inputs from the Venus device. 
   - 11 - stopped
 
 
-- **Digital input type**, dbus path: `/Type`, type _enum_  
+**Digital input type**, dbus path: `/Type`, type _enum_  
   - 0 - Disabled
   - 1 - Pulse meter
   - 2 - Door sensor
@@ -666,49 +668,49 @@ With this node it is possible to read the digital inputs from the Venus device. 
 
 This node gives information on the energy storage system (ESS).
 
-- **Maximum battery cell temperature**, dbus path: `/System/MaxCellTemperature`, type _integer_  
-- **Maximum battery cell voltage**, dbus path: `/System/MaxCellVoltage`, type _integer_  
-- **Minimum battery cell temperature**, dbus path: `/System/MinCellTemperature`, type _integer_  
-- **Minimum battery cell voltage**, dbus path: `/System/MinCellVoltage`, type _integer_  
-- **Number of modules blocking charge**, dbus path: `/System/NrOfModulesBlockingCharge`, type _integer_  
-- **Number of modules blocking discharge**, dbus path: `/System/NrOfModulesBlockingDischarge`, type _integer_  
-- **Number of offline modules**, dbus path: `/System/NrOfModulesOffline`, type _integer_  
-- **Number of online modules**, dbus path: `/System/NrOfModulesOnline`, type _integer_  
-- **Disable charge**, dbus path: `/Hub4/DisableCharge`, type _enum_  
+**Maximum battery cell temperature**, dbus path: `/System/MaxCellTemperature`, type _integer_  
+**Maximum battery cell voltage**, dbus path: `/System/MaxCellVoltage`, type _integer_  
+**Minimum battery cell temperature**, dbus path: `/System/MinCellTemperature`, type _integer_  
+**Minimum battery cell voltage**, dbus path: `/System/MinCellVoltage`, type _integer_  
+**Number of modules blocking charge**, dbus path: `/System/NrOfModulesBlockingCharge`, type _integer_  
+**Number of modules blocking discharge**, dbus path: `/System/NrOfModulesBlockingDischarge`, type _integer_  
+**Number of offline modules**, dbus path: `/System/NrOfModulesOffline`, type _integer_  
+**Number of online modules**, dbus path: `/System/NrOfModulesOnline`, type _integer_  
+**Disable charge**, dbus path: `/Hub4/DisableCharge`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **Disable feed-in**, dbus path: `/Hub4/DisableFeedIn`, type _enum_  
+**Disable feed-in**, dbus path: `/Hub4/DisableFeedIn`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **Feed in overvoltage**, dbus path: `/Hub4/DoNotFeedInOvervoltage`, type _enum_  
+**Feed in overvoltage**, dbus path: `/Hub4/DoNotFeedInOvervoltage`, type _enum_  
   - 0 - Yes
   - 1 - No
 
 
-- **AC Power L1 setpoint (W)**, dbus path: `/Hub4/L1/AcPowerSetpoint`, type _integer_  
-- **Maximum overvoltage feed-in power L1 (W)**, dbus path: `/Hub4/L1/MaxFeedInPower`, type _integer_  
-- **AC Power L2 setpoint (W)**, dbus path: `/Hub4/L2/AcPowerSetpoint`, type _integer_  
-- **Maximum overvoltage feed-in power L2 (W)**, dbus path: `/Hub4/L2/MaxFeedInPower`, type _integer_  
-- **Maximum overvoltage feed-in power L3 (W)**, dbus path: `/Hub4/L3/MaxFeedInPower`, type _integer_  
-- **AC Power L3 setpoint (W)**, dbus path: `/Hub4/L3/AcPowerSetpoint`, type _integer_  
-- **Disable PV inverter**, dbus path: `/PvInverter/Disable`, type _enum_  
+**AC Power L1 setpoint (W)**, dbus path: `/Hub4/L1/AcPowerSetpoint`, type _integer_  
+**Maximum overvoltage feed-in power L1 (W)**, dbus path: `/Hub4/L1/MaxFeedInPower`, type _integer_  
+**AC Power L2 setpoint (W)**, dbus path: `/Hub4/L2/AcPowerSetpoint`, type _integer_  
+**Maximum overvoltage feed-in power L2 (W)**, dbus path: `/Hub4/L2/MaxFeedInPower`, type _integer_  
+**Maximum overvoltage feed-in power L3 (W)**, dbus path: `/Hub4/L3/MaxFeedInPower`, type _integer_  
+**AC Power L3 setpoint (W)**, dbus path: `/Hub4/L3/AcPowerSetpoint`, type _integer_  
+**Disable PV inverter**, dbus path: `/PvInverter/Disable`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **VE.Bus Reset**, dbus path: `/SystemReset`, type _enum_  
+**VE.Bus Reset**, dbus path: `/SystemReset`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **Grid set-point (W)**, dbus path: `/Settings/CGwacs/AcPowerSetPoint`, type _integer_  
-- **Minimum Discharge SOC (%)**, dbus path: `/Settings/CGwacs/BatteryLife/MinimumSocLimit`, type _integer_  
-- **Active SOC limit (%)**, dbus path: `/Settings/CGwacs/BatteryLife/SocLimit`, type _integer_  
-- **ESS state**, dbus path: `/Settings/CGwacs/BatteryLife/State`, type _enum_  
+**Grid set-point (W)**, dbus path: `/Settings/CGwacs/AcPowerSetPoint`, type _integer_  
+**Minimum Discharge SOC (%)**, dbus path: `/Settings/CGwacs/BatteryLife/MinimumSocLimit`, type _integer_  
+**Active SOC limit (%)**, dbus path: `/Settings/CGwacs/BatteryLife/SocLimit`, type _integer_  
+**ESS state**, dbus path: `/Settings/CGwacs/BatteryLife/State`, type _enum_  
   - 1 - BatteryLife enabled (GUI controlled)
   - 2 - Optimized Mode /w BatteryLife: self consumption
   - 3 - Optimized Mode /w BatteryLife: self consumption, SoC exceeds 85%
@@ -723,55 +725,55 @@ This node gives information on the energy storage system (ESS).
   - 12 - Optimized mode w/o BatteryLife: recharging, SoC dropped by 5% or more below minimum SoC
 
 
-- **ESS mode**, dbus path: `/Settings/CGwacs/Hub4Mode`, type _enum_  
+**ESS mode**, dbus path: `/Settings/CGwacs/Hub4Mode`, type _enum_  
   - 1 - Optimized mode or 'keep batteries charged' and phase compensation enabled
   - 2 - Optimized mode or 'keep batteries charged' and phase compensation disabled
   - 3 - External control
 
 
-- **Max inverter power (W)**, dbus path: `/Settings/CGwacs/MaxDischargePower`, type _integer_  
-- **Feed excess DC-coupled PV into grid**, dbus path: `/Settings/CGwacs/OvervoltageFeedIn`, type _enum_  
+**Max inverter power (W)**, dbus path: `/Settings/CGwacs/MaxDischargePower`, type _integer_  
+**Feed excess DC-coupled PV into grid**, dbus path: `/Settings/CGwacs/OvervoltageFeedIn`, type _enum_  
   - 0 - Don’t feed excess DC-tied PV into grid
   - 1 - Feed excess DC-tied PV into the grid
 
 
-- **Don’t feed excess AC-coupled PV into grid**, dbus path: `/Settings/CGwacs/PreventFeedback`, type _enum_  
+**Don’t feed excess AC-coupled PV into grid**, dbus path: `/Settings/CGwacs/PreventFeedback`, type _enum_  
   - 0 - Feed excess AC-tied PV into grid
   - 1 - Don’t feed excess AC-tied PV into the grid
 
 
-- **DVCC Charge current limit (A)**, dbus path: `/Settings/SystemSetup/MaxChargeCurrent`, type _float_  
-- **DVCC Maximum charge voltage (V)**, dbus path: `/Settings/SystemSetup/MaxChargeVoltage`, type _float_  
+**DVCC Charge current limit (A)**, dbus path: `/Settings/SystemSetup/MaxChargeCurrent`, type _float_  
+**DVCC Maximum charge voltage (V)**, dbus path: `/Settings/SystemSetup/MaxChargeVoltage`, type _float_  
 
 
 ## EV Charger
 
 EV charger input node
 
-- **Energy consumed by charger (kWh)**, dbus path: `/Ac/Energy/Forward`, type _float_  
-- **L1 Power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
-- **L2 Power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
-- **L3 Power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
-- **Total power (W)**, dbus path: `/Ac/Power`, type _float_  
-- **Charging time (seconds)**, dbus path: `/ChargingTime`, type _float_  
-- **Charge current (A)**, dbus path: `/Current`, type _float_  
-- **Firmware version**, dbus path: `/FirmwareVersion`, type _float_  
-- **Maximum charge current (A)**, dbus path: `/MaxCurrent`, type _float_  
-- **Mode**, dbus path: `/Mode`, type _enum_  
+**Energy consumed by charger (kWh)**, dbus path: `/Ac/Energy/Forward`, type _float_  
+**L1 Power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
+**L2 Power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
+**L3 Power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
+**Total power (W)**, dbus path: `/Ac/Power`, type _float_  
+**Charging time (seconds)**, dbus path: `/ChargingTime`, type _float_  
+**Charge current (A)**, dbus path: `/Current`, type _float_  
+**Firmware version**, dbus path: `/FirmwareVersion`, type _float_  
+**Maximum charge current (A)**, dbus path: `/MaxCurrent`, type _float_  
+**Mode**, dbus path: `/Mode`, type _enum_  
   - 0 - Manual
   - 1 - Auto
 
 
-- **Model**, dbus path: `/Model`, type _float_  
-- **Product ID**, dbus path: `/ProductId`, type _float_  
-- **Serial**, dbus path: `/Serial`, type _string_  
-- **Set charge current (manual mode) (A)**, dbus path: `/SetCurrent`, type _float_  
-- **Start/stop charging (manual mode)**, dbus path: `/StartStop`, type _enum_  
+**Model**, dbus path: `/Model`, type _float_  
+**Product ID**, dbus path: `/ProductId`, type _float_  
+**Serial**, dbus path: `/Serial`, type _string_  
+**Set charge current (manual mode) (A)**, dbus path: `/SetCurrent`, type _float_  
+**Start/stop charging (manual mode)**, dbus path: `/StartStop`, type _enum_  
   - 0 - Stop
   - 1 - Start
 
 
-- **Status**, dbus path: `/Status`, type _enum_  
+**Status**, dbus path: `/Status`, type _enum_  
   - 0 - Disconnected
   - 1 - Connected
   - 2 - Charging
@@ -795,64 +797,64 @@ EV charger input node
 
 See https://github.com/victronenergy/venus/wiki/dbus#fuelcell for more information.
 
-- **High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
+**High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High auxiliary voltage alarm**, dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
+**High auxiliary voltage alarm**, dbus path: `/Alarms/HighStarterVoltage`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
+**High temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low auxiliary voltage alarm**, dbus path: `/Alarms/LowStarterVoltage`, type _enum_  
+**Low auxiliary voltage alarm**, dbus path: `/Alarms/LowStarterVoltage`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
+**Low temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
+**Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-- **Temperature (Degrees celsius)**, dbus path: `/Dc/0/Temperature`, type _float_  
-- **Battery voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
-- **Auxiliary voltage (V DC)**, dbus path: `/Dc/1/Voltage`, type _float_  
-- **Total energy produced (kWh)**, dbus path: `/History/EnergyOut`, type _float_  
+**Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Temperature (Degrees celsius)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Battery voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Auxiliary voltage (V DC)**, dbus path: `/Dc/1/Voltage`, type _float_  
+**Total energy produced (kWh)**, dbus path: `/History/EnergyOut`, type _float_  
 
 
 ## Generator
 
 Generator input node for relay controlled and Fischer Panda generators.In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the Venos OS GUI first.Also see here for more information.
 
-- **Auto start enabled/disabled**, dbus path: `/AutoStartEnabled`, type _enum_  
+**Auto start enabled/disabled**, dbus path: `/AutoStartEnabled`, type _enum_  
   - 0 - Autostart disabled
   - 1 - Autostart enabled
 
 
-- **Manual Start**, dbus path: `/ManualStart`, type _enum_  
+**Manual Start**, dbus path: `/ManualStart`, type _enum_  
   - 0 - Stop generator
   - 1 - Start generator
 
 
-- **Condition that started the generator**, dbus path: `/RunningByConditionCode`, type _enum_  
+**Condition that started the generator**, dbus path: `/RunningByConditionCode`, type _enum_  
   - 0 - Stopped
   - 1 - Manual
   - 2 - TestRun
@@ -866,25 +868,25 @@ Generator input node for relay controlled and Fischer Panda generators.In order 
   - 10 - StopOnAc1
 
 
-- **Runtime in seconds (seconds)**, dbus path: `/Runtime`, type _float_  
-- **Quiet hours active**, dbus path: `/QuietHours`, type _enum_  
+**Runtime in seconds (seconds)**, dbus path: `/Runtime`, type _float_  
+**Quiet hours active**, dbus path: `/QuietHours`, type _enum_  
   - 0 - Quiet hours inactive
   - 1 - Quiet hours active
 
 
-- **Generator start/stop state**, dbus path: `/State`, type _enum_  
+**Generator start/stop state**, dbus path: `/State`, type _enum_  
   - 0 - Stopped
   - 1 - Running
   - 10 - Error
 
 
-- **Generator remote error**, dbus path: `/Error`, type _enum_  
+**Generator remote error**, dbus path: `/Error`, type _enum_  
   - 0 - No Error
   - 1 - Remote disabled
   - 2 - Remote fault
 
 
-- **Generator not detected at AC input alarm**, dbus path: `/Alarms/NoGeneratorAtAcIn`, type _enum_  
+**Generator not detected at AC input alarm**, dbus path: `/Alarms/NoGeneratorAtAcIn`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
@@ -895,33 +897,33 @@ Generator input node for relay controlled and Fischer Panda generators.In order 
 
 This node is essentially an energy meter showing volts, amps, power, energy etc. It is comparable with the input-gridmeter.
 
-- **Phase 1 current (A AC)**, dbus path: `/Ac/L1/Current`, type _float_  
-- **Phase 1 frequency (Hz)**, dbus path: `/Ac/L1/Frequency`, type _float_  
-- **Phase 1 power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
-- **Phase 1 voltage (V AC)**, dbus path: `/Ac/L1/Voltage`, type _float_  
-- **Phase 2 current (A AC)**, dbus path: `/Ac/L2/Current`, type _float_  
-- **Phase 2 frequency (Hz)**, dbus path: `/Ac/L2/Frequency`, type _float_  
-- **Phase 2 power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
-- **Phase 2 voltage (V AC)**, dbus path: `/Ac/L2/Voltage`, type _float_  
-- **Phase 3 current (A AC)**, dbus path: `/Ac/L3/Current`, type _float_  
-- **Phase 3 frequency (Hz)**, dbus path: `/Ac/L3/Frequency`, type _float_  
-- **Phase 3 power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
-- **Phase 3 voltage (V AC)**, dbus path: `/Ac/L3/Voltage`, type _float_  
-- **Auto start**, dbus path: `/AutoStart`, type _enum_  
+**Phase 1 current (A AC)**, dbus path: `/Ac/L1/Current`, type _float_  
+**Phase 1 frequency (Hz)**, dbus path: `/Ac/L1/Frequency`, type _float_  
+**Phase 1 power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
+**Phase 1 voltage (V AC)**, dbus path: `/Ac/L1/Voltage`, type _float_  
+**Phase 2 current (A AC)**, dbus path: `/Ac/L2/Current`, type _float_  
+**Phase 2 frequency (Hz)**, dbus path: `/Ac/L2/Frequency`, type _float_  
+**Phase 2 power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
+**Phase 2 voltage (V AC)**, dbus path: `/Ac/L2/Voltage`, type _float_  
+**Phase 3 current (A AC)**, dbus path: `/Ac/L3/Current`, type _float_  
+**Phase 3 frequency (Hz)**, dbus path: `/Ac/L3/Frequency`, type _float_  
+**Phase 3 power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
+**Phase 3 voltage (V AC)**, dbus path: `/Ac/L3/Voltage`, type _float_  
+**Auto start**, dbus path: `/AutoStart`, type _enum_  
   - 0 - Disabled
   - 1 - Enabled
 
 
-- **DC output 1 - Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-- **DC output 1 - Power (W)**, dbus path: `/Dc/0/Power`, type _float_  
-- **DC output 1 - Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
-- **Engine coolant temperature (Degrees celsius)**, dbus path: `/Engine/CoolantTemperature`, type _float_  
-- **Engine exhaust temperature (Degrees celsius)**, dbus path: `/Engine/ExaustTemperature`, type _float_  
-- **Engine load (%)**, dbus path: `/Engine/Load`, type _float_  
-- **Engine operating hours (s)**, dbus path: `/Engine/OperatingHours`, type _float_  
-- **Engine speed (RPM)**, dbus path: `/Engine/Speed`, type _float_  
-- **Engine winding temperature (Degrees celsius)**, dbus path: `/Engine/WindingTemperature`, type _float_  
-- **Error**, dbus path: `/ErrorCode`, type _enum_  
+**DC output 1 - Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**DC output 1 - Power (W)**, dbus path: `/Dc/0/Power`, type _float_  
+**DC output 1 - Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Engine coolant temperature (Degrees celsius)**, dbus path: `/Engine/CoolantTemperature`, type _float_  
+**Engine exhaust temperature (Degrees celsius)**, dbus path: `/Engine/ExaustTemperature`, type _float_  
+**Engine load (%)**, dbus path: `/Engine/Load`, type _float_  
+**Engine operating hours (s)**, dbus path: `/Engine/OperatingHours`, type _float_  
+**Engine speed (RPM)**, dbus path: `/Engine/Speed`, type _float_  
+**Engine winding temperature (Degrees celsius)**, dbus path: `/Engine/WindingTemperature`, type _float_  
+**Error**, dbus path: `/ErrorCode`, type _enum_  
   - 0 - No error
   - 1 - AC voltage L1 too low
   - 2 - AC frequency L1 too low
@@ -1021,10 +1023,10 @@ This node is essentially an energy meter showing volts, amps, power, energy etc.
   - 166 - No connection
 
 
-- **Heatsink temperature (C)**, dbus path: `/HeatsinkTemperature`, type _float_  
-- **Generator model**, dbus path: `/ProductId`, type _float_  
-- **Starter voltage (V DC)**, dbus path: `/StarterVoltage`, type _float_  
-- **Status**, dbus path: `/StatusCode`, type _enum_  
+**Heatsink temperature (C)**, dbus path: `/HeatsinkTemperature`, type _float_  
+**Generator model**, dbus path: `/ProductId`, type _float_  
+**Starter voltage (V DC)**, dbus path: `/StarterVoltage`, type _float_  
+**Status**, dbus path: `/StatusCode`, type _enum_  
   - 0 - Standby
   - 1 - Startup 1
   - 2 - Startup 2
@@ -1044,145 +1046,145 @@ This node is essentially an energy meter showing volts, amps, power, energy etc.
 
 GPS information can be obtained with this node. For an example usage see the location based scheduling example.
 
-- **Altitude (m)**, dbus path: `/Altitude`, type _float_  
-- **Course (Deg)**, dbus path: `/Course`, type _float_  
-- **Fix**, dbus path: `/Fix`, type _integer_  
-- **Number of satellites**, dbus path: `/NrOfSatellites`, type _integer_  
-- **Latitude (LAT)**, dbus path: `/Position/Latitude`, type _float_  
-- **Longitude (LNG)**, dbus path: `/Position/Longitude`, type _float_  
-- **Speed (m/s)**, dbus path: `/Speed`, type _float_  
+**Altitude (m)**, dbus path: `/Altitude`, type _float_  
+**Course (Deg)**, dbus path: `/Course`, type _float_  
+**Fix**, dbus path: `/Fix`, type _integer_  
+**Number of satellites**, dbus path: `/NrOfSatellites`, type _integer_  
+**Latitude (LAT)**, dbus path: `/Position/Latitude`, type _float_  
+**Longitude (LNG)**, dbus path: `/Position/Longitude`, type _float_  
+**Speed (m/s)**, dbus path: `/Speed`, type _float_  
 
 
 ## Grid Meter
 
 This node gives allows for monitoring the grid. See also energy meters accessoires.
 
-- **Total Forward Energy (bought) (kWh)**, dbus path: `/Ac/Energy/Forward`, type _float_  
-- **Total Reverse Energy (sold) (kWh)**, dbus path: `/Ac/Energy/Reverse`, type _float_  
-- **L1 Current (A)**, dbus path: `/Ac/L1/Current`, type _float_  
-- **L1 Forward energy (bought) (kWh)**, dbus path: `/Ac/L1/Energy/Forward`, type _float_  
-- **L1 Reverse energy (sold) (kWh)**, dbus path: `/Ac/L1/Energy/Reverse`, type _float_  
-- **L1 Power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
-- **L1 Voltage (V)**, dbus path: `/Ac/L1/Voltage`, type _float_  
-- **L2 Current (A)**, dbus path: `/Ac/L2/Current`, type _float_  
-- **L2 Forward energy (bought) (kWh)**, dbus path: `/Ac/L2/Energy/Forward`, type _float_  
-- **L2 Reverse energy (sold) (kWh)**, dbus path: `/Ac/L2/Energy/Reverse`, type _float_  
-- **L2 Power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
-- **L2 Voltage (V)**, dbus path: `/Ac/L2/Voltage`, type _float_  
-- **L2 Current (A)**, dbus path: `/Ac/L3/Current`, type _float_  
-- **L3 Forward energy (bought) (kWh)**, dbus path: `/Ac/L3/Energy/Forward`, type _float_  
-- **L3 Reverse energy (sold) (kWh)**, dbus path: `/Ac/L3/Energy/Reverse`, type _float_  
-- **L3 Power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
-- **L3 Voltage (V)**, dbus path: `/Ac/L3/Voltage`, type _float_  
-- **Serial**, dbus path: `/Serial`, type _string_  
+**Total Forward Energy (bought) (kWh)**, dbus path: `/Ac/Energy/Forward`, type _float_  
+**Total Reverse Energy (sold) (kWh)**, dbus path: `/Ac/Energy/Reverse`, type _float_  
+**L1 Current (A)**, dbus path: `/Ac/L1/Current`, type _float_  
+**L1 Forward energy (bought) (kWh)**, dbus path: `/Ac/L1/Energy/Forward`, type _float_  
+**L1 Reverse energy (sold) (kWh)**, dbus path: `/Ac/L1/Energy/Reverse`, type _float_  
+**L1 Power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
+**L1 Voltage (V)**, dbus path: `/Ac/L1/Voltage`, type _float_  
+**L2 Current (A)**, dbus path: `/Ac/L2/Current`, type _float_  
+**L2 Forward energy (bought) (kWh)**, dbus path: `/Ac/L2/Energy/Forward`, type _float_  
+**L2 Reverse energy (sold) (kWh)**, dbus path: `/Ac/L2/Energy/Reverse`, type _float_  
+**L2 Power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
+**L2 Voltage (V)**, dbus path: `/Ac/L2/Voltage`, type _float_  
+**L2 Current (A)**, dbus path: `/Ac/L3/Current`, type _float_  
+**L3 Forward energy (bought) (kWh)**, dbus path: `/Ac/L3/Energy/Forward`, type _float_  
+**L3 Reverse energy (sold) (kWh)**, dbus path: `/Ac/L3/Energy/Reverse`, type _float_  
+**L3 Power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
+**L3 Voltage (V)**, dbus path: `/Ac/L3/Voltage`, type _float_  
+**Serial**, dbus path: `/Serial`, type _string_  
 
 
 ## Inverter
 
 This node is for reading from an inverter.
 
-- **Output current (A)**, dbus path: `/Ac/Out/L1/I`, type _float_  
-- **Output power (W AC)**, dbus path: `/Ac/Out/L1/P`, type _float_  
-- **Output voltage (V)**, dbus path: `/Ac/Out/L1/V`, type _float_  
-- **High temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
+**Output current (A)**, dbus path: `/Ac/Out/L1/I`, type _float_  
+**Output power (W AC)**, dbus path: `/Ac/Out/L1/P`, type _float_  
+**Output voltage (V)**, dbus path: `/Ac/Out/L1/V`, type _float_  
+**High temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High battery voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
+**High battery voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High AC-Out voltage alarm**, dbus path: `/Alarms/HighVoltageAcOut`, type _enum_  
+**High AC-Out voltage alarm**, dbus path: `/Alarms/HighVoltageAcOut`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low SOC alarm**, dbus path: `/Alarms/LowSoc`, type _enum_  
+**Low SOC alarm**, dbus path: `/Alarms/LowSoc`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
+**Low temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low battery voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
+**Low battery voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low AC-Out voltage alarm**, dbus path: `/Alarms/LowVoltageAcOut`, type _enum_  
+**Low AC-Out voltage alarm**, dbus path: `/Alarms/LowVoltageAcOut`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Overload alarm**, dbus path: `/Alarms/Overload`, type _enum_  
+**Overload alarm**, dbus path: `/Alarms/Overload`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Ripple alarm**, dbus path: `/Alarms/Ripple`, type _enum_  
+**Ripple alarm**, dbus path: `/Alarms/Ripple`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Battery current (A DC)**, dbus path: `/Dc/0/Current`, type _float_  
-- **Input voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
-- **Energy from battery to AC-out (kWh)**, dbus path: `/Energy/InverterToAcOut`, type _float_  
-- **Energy from AC-out to battery (kWh)**, dbus path: `/Energy/OutToInverter`, type _float_  
-- **Energy from solar to AC-out (kWh)**, dbus path: `/Energy/SolarToAcOut`, type _float_  
-- **Energy from solar to battery (kWh)**, dbus path: `/Energy/SolarToBattery`, type _float_  
-- **Firmware version**, dbus path: `/FirmwareVersion`, type _float_  
-- **Maximum power for today on tracker 0 (W)**, dbus path: `/History/Daily/0/Pv/0/MaxPower`, type _float_  
-- **Yield today for today on tracker 0 (kWh)**, dbus path: `/History/Daily/0/Pv/0/Yield`, type _float_  
-- **Maximum power for today on tracker 1 (W)**, dbus path: `/History/Daily/0/Pv/1/MaxPower`, type _float_  
-- **Yield today for today on tracker 1 (kWh)**, dbus path: `/History/Daily/0/Pv/1/Yield`, type _float_  
-- **Maximum power for today on tracker 2 (W)**, dbus path: `/History/Daily/0/Pv/2/MaxPower`, type _float_  
-- **Yield today for today on tracker 2 (kWh)**, dbus path: `/History/Daily/0/Pv/2/Yield`, type _float_  
-- **Maximum power for today on tracker 3 (W)**, dbus path: `/History/Daily/0/Pv/3/MaxPower`, type _float_  
-- **Yield today for today on tracker 3 (kWh)**, dbus path: `/History/Daily/0/Pv/3/Yield`, type _float_  
-- **Maximum power for yesterday on tracker 0 (W)**, dbus path: `/History/Daily/1/Pv/0/MaxPower`, type _float_  
-- **Yield today for yesterday on tracker 0 (kWh)**, dbus path: `/History/Daily/1/Pv/0/Yield`, type _float_  
-- **Maximum power for yesterday on tracker 1 (W)**, dbus path: `/History/Daily/1/Pv/1/MaxPower`, type _float_  
-- **Yield today for yesterday on tracker 1 (kWh)**, dbus path: `/History/Daily/1/Pv/1/Yield`, type _float_  
-- **Maximum power for yesterday on tracker 2 (W)**, dbus path: `/History/Daily/1/Pv/2/MaxPower`, type _float_  
-- **Yield today for yesterday on tracker 2 (kWh)**, dbus path: `/History/Daily/1/Pv/2/Yield`, type _float_  
-- **Maximum power for yesterday on tracker 3 (W)**, dbus path: `/History/Daily/1/Pv/3/MaxPower`, type _float_  
-- **Yield today for yesterday on tracker 3 (kWh)**, dbus path: `/History/Daily/1/Pv/3/Yield`, type _float_  
-- **Mode**, dbus path: `/Mode`, type _enum_  
+**Battery current (A DC)**, dbus path: `/Dc/0/Current`, type _float_  
+**Input voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Energy from battery to AC-out (kWh)**, dbus path: `/Energy/InverterToAcOut`, type _float_  
+**Energy from AC-out to battery (kWh)**, dbus path: `/Energy/OutToInverter`, type _float_  
+**Energy from solar to AC-out (kWh)**, dbus path: `/Energy/SolarToAcOut`, type _float_  
+**Energy from solar to battery (kWh)**, dbus path: `/Energy/SolarToBattery`, type _float_  
+**Firmware version**, dbus path: `/FirmwareVersion`, type _float_  
+**Maximum power for today on tracker 0 (W)**, dbus path: `/History/Daily/0/Pv/0/MaxPower`, type _float_  
+**Yield today for today on tracker 0 (kWh)**, dbus path: `/History/Daily/0/Pv/0/Yield`, type _float_  
+**Maximum power for today on tracker 1 (W)**, dbus path: `/History/Daily/0/Pv/1/MaxPower`, type _float_  
+**Yield today for today on tracker 1 (kWh)**, dbus path: `/History/Daily/0/Pv/1/Yield`, type _float_  
+**Maximum power for today on tracker 2 (W)**, dbus path: `/History/Daily/0/Pv/2/MaxPower`, type _float_  
+**Yield today for today on tracker 2 (kWh)**, dbus path: `/History/Daily/0/Pv/2/Yield`, type _float_  
+**Maximum power for today on tracker 3 (W)**, dbus path: `/History/Daily/0/Pv/3/MaxPower`, type _float_  
+**Yield today for today on tracker 3 (kWh)**, dbus path: `/History/Daily/0/Pv/3/Yield`, type _float_  
+**Maximum power for yesterday on tracker 0 (W)**, dbus path: `/History/Daily/1/Pv/0/MaxPower`, type _float_  
+**Yield today for yesterday on tracker 0 (kWh)**, dbus path: `/History/Daily/1/Pv/0/Yield`, type _float_  
+**Maximum power for yesterday on tracker 1 (W)**, dbus path: `/History/Daily/1/Pv/1/MaxPower`, type _float_  
+**Yield today for yesterday on tracker 1 (kWh)**, dbus path: `/History/Daily/1/Pv/1/Yield`, type _float_  
+**Maximum power for yesterday on tracker 2 (W)**, dbus path: `/History/Daily/1/Pv/2/MaxPower`, type _float_  
+**Yield today for yesterday on tracker 2 (kWh)**, dbus path: `/History/Daily/1/Pv/2/Yield`, type _float_  
+**Maximum power for yesterday on tracker 3 (W)**, dbus path: `/History/Daily/1/Pv/3/MaxPower`, type _float_  
+**Yield today for yesterday on tracker 3 (kWh)**, dbus path: `/History/Daily/1/Pv/3/Yield`, type _float_  
+**Mode**, dbus path: `/Mode`, type _enum_  
   - 2 - Inverter on
   - 4 - Off
   - 5 - Low Power/ECO
 
 
-- **Inverter model**, dbus path: `/ProductId`, type _float_  
-- **PV power for tracker 0 (W)**, dbus path: `/Pv/0/P`, type _float_  
-- **PV voltage for tracker 0 (V DC)**, dbus path: `/Pv/0/V`, type _float_  
-- **PV power for tracker 1 (W)**, dbus path: `/Pv/1/P`, type _float_  
-- **PV voltage for tracker 1 (V DC)**, dbus path: `/Pv/1/V`, type _float_  
-- **PV power for tracker 2 (W)**, dbus path: `/Pv/2/P`, type _float_  
-- **PV voltage for tracker 2 (V DC)**, dbus path: `/Pv/2/V`, type _float_  
-- **PV power for tracker 3 (W)**, dbus path: `/Pv/3/P`, type _float_  
-- **PV voltage for tracker 3 (V DC)**, dbus path: `/Pv/3/V`, type _float_  
-- **PV voltage (for single tracker units) (V DC)**, dbus path: `/Pv/V`, type _float_  
-- **Relay state**, dbus path: `/Relay/0/State`, type _enum_  
+**Inverter model**, dbus path: `/ProductId`, type _float_  
+**PV power for tracker 0 (W)**, dbus path: `/Pv/0/P`, type _float_  
+**PV voltage for tracker 0 (V DC)**, dbus path: `/Pv/0/V`, type _float_  
+**PV power for tracker 1 (W)**, dbus path: `/Pv/1/P`, type _float_  
+**PV voltage for tracker 1 (V DC)**, dbus path: `/Pv/1/V`, type _float_  
+**PV power for tracker 2 (W)**, dbus path: `/Pv/2/P`, type _float_  
+**PV voltage for tracker 2 (V DC)**, dbus path: `/Pv/2/V`, type _float_  
+**PV power for tracker 3 (W)**, dbus path: `/Pv/3/P`, type _float_  
+**PV voltage for tracker 3 (V DC)**, dbus path: `/Pv/3/V`, type _float_  
+**PV voltage (for single tracker units) (V DC)**, dbus path: `/Pv/V`, type _float_  
+**Relay state**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **State**, dbus path: `/State`, type _enum_  
+**State**, dbus path: `/State`, type _enum_  
   - 0 - Off
   - 1 - Low Power
   - 2 - Fault
@@ -1195,143 +1197,143 @@ This node is for reading from an inverter.
 
 **input-meteo** node allows for Solar Irradiance, Temperature and Wind Speed Sensors measuring.More information and supported devices can be found in the manual.
 
-- **Sensor cell temperature (C)**, dbus path: `/CellTemperature`, type _float_  
-- **External temperature (C)**, dbus path: `/ExternalTemperature`, type _float_  
-- **Solar Irradiance (W/m^2)**, dbus path: `/Irradiance`, type _float_  
-- **Wind speed (m/s)**, dbus path: `/WindSpeed`, type _float_  
+**Sensor cell temperature (C)**, dbus path: `/CellTemperature`, type _float_  
+**External temperature (C)**, dbus path: `/ExternalTemperature`, type _float_  
+**Solar Irradiance (W/m^2)**, dbus path: `/Irradiance`, type _float_  
+**Wind speed (m/s)**, dbus path: `/WindSpeed`, type _float_  
 
 
 ## Motordrive
 
 This is the motordrive input node. See https://bitbucket.org/oceanvolt/dbus_motordrive/src for more information.
 
-- **Controller Temperature (Degrees celsius)**, dbus path: `/Controller/Temperature`, type _float_  
-- **Motor RPM (RPM)**, dbus path: `/Motor/RPM`, type _float_  
-- **Motor temperature (Degrees celsius)**, dbus path: `/Motor/Temperature`, type _float_  
-- **Controller DC Current (A DC)**, dbus path: `/Dc/0/Current`, type _float_  
-- **Controller DC Power (W)**, dbus path: `/Dc/0/Power`, type _float_  
-- **Controller DC Voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Controller Temperature (Degrees celsius)**, dbus path: `/Controller/Temperature`, type _float_  
+**Motor RPM (RPM)**, dbus path: `/Motor/RPM`, type _float_  
+**Motor temperature (Degrees celsius)**, dbus path: `/Motor/Temperature`, type _float_  
+**Controller DC Current (A DC)**, dbus path: `/Dc/0/Current`, type _float_  
+**Controller DC Power (W)**, dbus path: `/Dc/0/Power`, type _float_  
+**Controller DC Voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
 
 
 ## Multi
 
 This is the Multi RS input node.
 
-- **Active AC input**, dbus path: `/Ac/ActiveIn/ActiveInput`, type _enum_  
+**Active AC input**, dbus path: `/Ac/ActiveIn/ActiveInput`, type _enum_  
   - 0 - AC Input 1
   - 1 - AC Input 2
   - 240 - Disconnected
 
 
-- **Ac input 1 current limit (A)**, dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
-- **Input frequency (Hz)**, dbus path: `/Ac/In/1/L1/F`, type _float_  
-- **Input current phase 1 (A AC)**, dbus path: `/Ac/In/1/L1/I`, type _float_  
-- **Input power phase 1 (W)**, dbus path: `/Ac/In/1/L1/P`, type _float_  
-- **Input voltage phase 1 (V AC)**, dbus path: `/Ac/In/1/L1/V`, type _float_  
-- **Input current phase 2 (A AC)**, dbus path: `/Ac/In/1/L2/I`, type _float_  
-- **Input power phase 2 (W)**, dbus path: `/Ac/In/1/L2/P`, type _float_  
-- **Input voltage phase 2 (V AC)**, dbus path: `/Ac/In/1/L2/V`, type _float_  
-- **Input current phase 3 (A AC)**, dbus path: `/Ac/In/1/L3/I`, type _float_  
-- **Input power phase 3 (W)**, dbus path: `/Ac/In/1/L3/P`, type _float_  
-- **Input voltage phase 3 (V AC)**, dbus path: `/Ac/In/1/L3/V`, type _float_  
-- **AC input 1 source type**, dbus path: `/Ac/In/1/Type`, type _enum_  
+**Ac input 1 current limit (A)**, dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
+**Input frequency (Hz)**, dbus path: `/Ac/In/1/L1/F`, type _float_  
+**Input current phase 1 (A AC)**, dbus path: `/Ac/In/1/L1/I`, type _float_  
+**Input power phase 1 (W)**, dbus path: `/Ac/In/1/L1/P`, type _float_  
+**Input voltage phase 1 (V AC)**, dbus path: `/Ac/In/1/L1/V`, type _float_  
+**Input current phase 2 (A AC)**, dbus path: `/Ac/In/1/L2/I`, type _float_  
+**Input power phase 2 (W)**, dbus path: `/Ac/In/1/L2/P`, type _float_  
+**Input voltage phase 2 (V AC)**, dbus path: `/Ac/In/1/L2/V`, type _float_  
+**Input current phase 3 (A AC)**, dbus path: `/Ac/In/1/L3/I`, type _float_  
+**Input power phase 3 (W)**, dbus path: `/Ac/In/1/L3/P`, type _float_  
+**Input voltage phase 3 (V AC)**, dbus path: `/Ac/In/1/L3/V`, type _float_  
+**AC input 1 source type**, dbus path: `/Ac/In/1/Type`, type _enum_  
   - 0 - Unused
   - 1 - Grid
   - 2 - Genset
   - 3 - Shore
 
 
-- **Ac input 2 current limit (A)**, dbus path: `/Ac/In/2/CurrentLimit`, type _float_  
-- **AC input 2 source type**, dbus path: `/Ac/In/2/Type`, type _enum_  
+**Ac input 2 current limit (A)**, dbus path: `/Ac/In/2/CurrentLimit`, type _float_  
+**AC input 2 source type**, dbus path: `/Ac/In/2/Type`, type _enum_  
   - 0 - Unused
   - 1 - Grid
   - 2 - Genset
   - 3 - Shore
 
 
-- **Phase count (count)**, dbus path: `/Ac/NumberOfPhases`, type _float_  
-- **Output frequency (Hz)**, dbus path: `/Ac/Out/L1/F`, type _float_  
-- **Output current phase 1 (A AC)**, dbus path: `/Ac/Out/L1/I`, type _float_  
-- **Output power phase 1 (W)**, dbus path: `/Ac/Out/L1/P`, type _float_  
-- **Output voltage phase 1 (V AC)**, dbus path: `/Ac/Out/L1/V`, type _float_  
-- **Output current phase 2 (A AC)**, dbus path: `/Ac/Out/L2/I`, type _float_  
-- **Output power phase 2 (W)**, dbus path: `/Ac/Out/L2/P`, type _float_  
-- **Output voltage phase 2 (V AC)**, dbus path: `/Ac/Out/L2/V`, type _float_  
-- **Output current phase 3 (A AC)**, dbus path: `/Ac/Out/L3/I`, type _float_  
-- **Output power phase 3 (W)**, dbus path: `/Ac/Out/L3/P`, type _float_  
-- **Output voltage phase 3 (V AC)**, dbus path: `/Ac/Out/L3/V`, type _float_  
-- **Temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
+**Phase count (count)**, dbus path: `/Ac/NumberOfPhases`, type _float_  
+**Output frequency (Hz)**, dbus path: `/Ac/Out/L1/F`, type _float_  
+**Output current phase 1 (A AC)**, dbus path: `/Ac/Out/L1/I`, type _float_  
+**Output power phase 1 (W)**, dbus path: `/Ac/Out/L1/P`, type _float_  
+**Output voltage phase 1 (V AC)**, dbus path: `/Ac/Out/L1/V`, type _float_  
+**Output current phase 2 (A AC)**, dbus path: `/Ac/Out/L2/I`, type _float_  
+**Output power phase 2 (W)**, dbus path: `/Ac/Out/L2/P`, type _float_  
+**Output voltage phase 2 (V AC)**, dbus path: `/Ac/Out/L2/V`, type _float_  
+**Output current phase 3 (A AC)**, dbus path: `/Ac/Out/L3/I`, type _float_  
+**Output power phase 3 (W)**, dbus path: `/Ac/Out/L3/P`, type _float_  
+**Output voltage phase 3 (V AC)**, dbus path: `/Ac/Out/L3/V`, type _float_  
+**Temperature alarm**, dbus path: `/Alarms/HighTemperature`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
+**High voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High AC-Out voltage alarm**, dbus path: `/Alarms/HighVoltageAcOut`, type _enum_  
+**High AC-Out voltage alarm**, dbus path: `/Alarms/HighVoltageAcOut`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low SOC alarm**, dbus path: `/Alarms/LowSoc`, type _enum_  
+**Low SOC alarm**, dbus path: `/Alarms/LowSoc`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low battery temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
+**Low battery temperature alarm**, dbus path: `/Alarms/LowTemperature`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
+**Low voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low AC-Out voltage alarm**, dbus path: `/Alarms/LowVoltageAcOut`, type _enum_  
+**Low AC-Out voltage alarm**, dbus path: `/Alarms/LowVoltageAcOut`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Overload alarm**, dbus path: `/Alarms/Overload`, type _enum_  
+**Overload alarm**, dbus path: `/Alarms/Overload`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **High DC ripple alarm**, dbus path: `/Alarms/Ripple`, type _enum_  
+**High DC ripple alarm**, dbus path: `/Alarms/Ripple`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Battery current (A DC)**, dbus path: `/Dc/0/Current`, type _float_  
-- **Battery temperature (Degrees celsius)**, dbus path: `/Dc/0/Temperature`, type _float_  
-- **Battery voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
-- **Energy from AC-in-1 to AC-out (kWh)**, dbus path: `/Energy/AcIn1ToAcOut`, type _float_  
-- **Energy from AC-in-1 to battery (kWh)**, dbus path: `/Energy/AcIn1ToInverter`, type _float_  
-- **Energy from AC-in-2 to AC-out (kWh)**, dbus path: `/Energy/AcIn2ToAcOut`, type _float_  
-- **Energy from AC-in-2 to battery (kWh)**, dbus path: `/Energy/AcIn2ToInverter`, type _float_  
-- **Energy from AC-out to AC-in-1 (kWh)**, dbus path: `/Energy/AcOutToAcIn1`, type _float_  
-- **Energy from AC-out to AC-in-2 (kWh)**, dbus path: `/Energy/AcOutToAcIn2`, type _float_  
-- **Energy from battery to AC-in-1 (kWh)**, dbus path: `/Energy/InverterToAcIn1`, type _float_  
-- **Energy from battery to AC-in-2 (kWh)**, dbus path: `/Energy/InverterToAcIn2`, type _float_  
-- **Energy from battery to AC-out (kWh)**, dbus path: `/Energy/InverterToAcOut`, type _float_  
-- **Energy from AC-out to battery (kWh)**, dbus path: `/Energy/OutToInverter`, type _float_  
-- **Energy from solar to AC-in-1 (kWh)**, dbus path: `/Energy/SolarToAcIn1`, type _float_  
-- **Energy from solar to AC-in-2 (kWh)**, dbus path: `/Energy/SolarToAcIn2`, type _float_  
-- **Energy from solar to AC-out (kWh)**, dbus path: `/Energy/SolarToAcOut`, type _float_  
-- **Energy from solar to battery (kWh)**, dbus path: `/Energy/SolarToBattery`, type _float_  
-- **Error code**, dbus path: `/ErrorCode`, type _enum_  
+**Battery current (A DC)**, dbus path: `/Dc/0/Current`, type _float_  
+**Battery temperature (Degrees celsius)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Battery voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Energy from AC-in-1 to AC-out (kWh)**, dbus path: `/Energy/AcIn1ToAcOut`, type _float_  
+**Energy from AC-in-1 to battery (kWh)**, dbus path: `/Energy/AcIn1ToInverter`, type _float_  
+**Energy from AC-in-2 to AC-out (kWh)**, dbus path: `/Energy/AcIn2ToAcOut`, type _float_  
+**Energy from AC-in-2 to battery (kWh)**, dbus path: `/Energy/AcIn2ToInverter`, type _float_  
+**Energy from AC-out to AC-in-1 (kWh)**, dbus path: `/Energy/AcOutToAcIn1`, type _float_  
+**Energy from AC-out to AC-in-2 (kWh)**, dbus path: `/Energy/AcOutToAcIn2`, type _float_  
+**Energy from battery to AC-in-1 (kWh)**, dbus path: `/Energy/InverterToAcIn1`, type _float_  
+**Energy from battery to AC-in-2 (kWh)**, dbus path: `/Energy/InverterToAcIn2`, type _float_  
+**Energy from battery to AC-out (kWh)**, dbus path: `/Energy/InverterToAcOut`, type _float_  
+**Energy from AC-out to battery (kWh)**, dbus path: `/Energy/OutToInverter`, type _float_  
+**Energy from solar to AC-in-1 (kWh)**, dbus path: `/Energy/SolarToAcIn1`, type _float_  
+**Energy from solar to AC-in-2 (kWh)**, dbus path: `/Energy/SolarToAcIn2`, type _float_  
+**Energy from solar to AC-out (kWh)**, dbus path: `/Energy/SolarToAcOut`, type _float_  
+**Energy from solar to battery (kWh)**, dbus path: `/Energy/SolarToBattery`, type _float_  
+**Error code**, dbus path: `/ErrorCode`, type _enum_  
   - 0 - No error
   - 1 - Battery temperature too high
   - 2 - Battery voltage too high
@@ -1351,49 +1353,49 @@ This is the Multi RS input node.
   - 34 - Input current too high
 
 
-- **Maximum charge power today (W)**, dbus path: `/History/Daily/0/MaxPower`, type _float_  
-- **Maximum charge power today for tracker 0 (W)**, dbus path: `/History/Daily/0/Pv/0/MaxPower`, type _float_  
-- **Yield today for tracker 0 (kWh)**, dbus path: `/History/Daily/0/Pv/0/Yield`, type _float_  
-- **Maximum charge power today for tracker 1 (W)**, dbus path: `/History/Daily/0/Pv/1/MaxPower`, type _float_  
-- **Yield today for tracker 1 (kWh)**, dbus path: `/History/Daily/0/Pv/1/Yield`, type _float_  
-- **Maximum charge power today for tracker 2 (W)**, dbus path: `/History/Daily/0/Pv/2/MaxPower`, type _float_  
-- **Yield today for tracker 2 (kWh)**, dbus path: `/History/Daily/0/Pv/2/Yield`, type _float_  
-- **Yield today for tracker 3 (kWh)**, dbus path: `/History/Daily/0/Pv/3/Yield`, type _float_  
-- **Maximum charge power today for tracker 3 (W)**, dbus path: `/History/Daily/0/Pv/3/MaxPower`, type _float_  
-- **Yield today (kWh)**, dbus path: `/History/Daily/0/Yield`, type _float_  
-- **Maximum charge power yesterday (W)**, dbus path: `/History/Daily/1/MaxPower`, type _float_  
-- **Maximum charge power yesterday tracker 0 (W)**, dbus path: `/History/Daily/1/Pv/0/MaxPower`, type _float_  
-- **Yield yesterday for tracker 0 (kWh)**, dbus path: `/History/Daily/1/Pv/0/Yield`, type _float_  
-- **Maximum charge power yesterday tracker 1 (W)**, dbus path: `/History/Daily/1/Pv/1/MaxPower`, type _float_  
-- **Yield yesterday for tracker 1 (kWh)**, dbus path: `/History/Daily/1/Pv/1/Yield`, type _float_  
-- **Maximum charge power yesterday tracker 2 (W)**, dbus path: `/History/Daily/1/Pv/2/MaxPower`, type _float_  
-- **Yield yesterday for tracker 2 (kWh)**, dbus path: `/History/Daily/1/Pv/2/Yield`, type _float_  
-- **Maximum charge power yesterday tracker 3 (W)**, dbus path: `/History/Daily/1/Pv/3/MaxPower`, type _float_  
-- **Yield yesterday for tracker 3 (kWh)**, dbus path: `/History/Daily/1/Pv/3/Yield`, type _float_  
-- **Yield yesterday (kWh)**, dbus path: `/History/Daily/1/Yield`, type _float_  
-- **MPP operation mode**, dbus path: `/MppOperationMode`, type _enum_  
+**Maximum charge power today (W)**, dbus path: `/History/Daily/0/MaxPower`, type _float_  
+**Maximum charge power today for tracker 0 (W)**, dbus path: `/History/Daily/0/Pv/0/MaxPower`, type _float_  
+**Yield today for tracker 0 (kWh)**, dbus path: `/History/Daily/0/Pv/0/Yield`, type _float_  
+**Maximum charge power today for tracker 1 (W)**, dbus path: `/History/Daily/0/Pv/1/MaxPower`, type _float_  
+**Yield today for tracker 1 (kWh)**, dbus path: `/History/Daily/0/Pv/1/Yield`, type _float_  
+**Maximum charge power today for tracker 2 (W)**, dbus path: `/History/Daily/0/Pv/2/MaxPower`, type _float_  
+**Yield today for tracker 2 (kWh)**, dbus path: `/History/Daily/0/Pv/2/Yield`, type _float_  
+**Yield today for tracker 3 (kWh)**, dbus path: `/History/Daily/0/Pv/3/Yield`, type _float_  
+**Maximum charge power today for tracker 3 (W)**, dbus path: `/History/Daily/0/Pv/3/MaxPower`, type _float_  
+**Yield today (kWh)**, dbus path: `/History/Daily/0/Yield`, type _float_  
+**Maximum charge power yesterday (W)**, dbus path: `/History/Daily/1/MaxPower`, type _float_  
+**Maximum charge power yesterday tracker 0 (W)**, dbus path: `/History/Daily/1/Pv/0/MaxPower`, type _float_  
+**Yield yesterday for tracker 0 (kWh)**, dbus path: `/History/Daily/1/Pv/0/Yield`, type _float_  
+**Maximum charge power yesterday tracker 1 (W)**, dbus path: `/History/Daily/1/Pv/1/MaxPower`, type _float_  
+**Yield yesterday for tracker 1 (kWh)**, dbus path: `/History/Daily/1/Pv/1/Yield`, type _float_  
+**Maximum charge power yesterday tracker 2 (W)**, dbus path: `/History/Daily/1/Pv/2/MaxPower`, type _float_  
+**Yield yesterday for tracker 2 (kWh)**, dbus path: `/History/Daily/1/Pv/2/Yield`, type _float_  
+**Maximum charge power yesterday tracker 3 (W)**, dbus path: `/History/Daily/1/Pv/3/MaxPower`, type _float_  
+**Yield yesterday for tracker 3 (kWh)**, dbus path: `/History/Daily/1/Pv/3/Yield`, type _float_  
+**Yield yesterday (kWh)**, dbus path: `/History/Daily/1/Yield`, type _float_  
+**MPP operation mode**, dbus path: `/MppOperationMode`, type _enum_  
   - 0 - Off
   - 1 - Voltage/current limited
   - 2 - MPPT active
   - 255 - Not available
 
 
-- **PV power for tracker 0 (W)**, dbus path: `/Pv/0/P`, type _float_  
-- **PV voltage for tracker 0 (V DC)**, dbus path: `/Pv/0/V`, type _float_  
-- **PV power for tracker 1 (W)**, dbus path: `/Pv/1/P`, type _float_  
-- **PV voltage for tracker 1 (V DC)**, dbus path: `/Pv/1/V`, type _float_  
-- **PV power for tracker 2 (W)**, dbus path: `/Pv/2/P`, type _float_  
-- **PV voltage for tracker 2 (V DC)**, dbus path: `/Pv/2/V`, type _float_  
-- **PV power for tracker 3 (W)**, dbus path: `/Pv/3/P`, type _float_  
-- **PV voltage for tracker 3 (V DC)**, dbus path: `/Pv/3/V`, type _float_  
-- **PV voltage (V DC)**, dbus path: `/Pv/V`, type _float_  
-- **Relay on the Multi RS**, dbus path: `/Relay/0/State`, type _enum_  
+**PV power for tracker 0 (W)**, dbus path: `/Pv/0/P`, type _float_  
+**PV voltage for tracker 0 (V DC)**, dbus path: `/Pv/0/V`, type _float_  
+**PV power for tracker 1 (W)**, dbus path: `/Pv/1/P`, type _float_  
+**PV voltage for tracker 1 (V DC)**, dbus path: `/Pv/1/V`, type _float_  
+**PV power for tracker 2 (W)**, dbus path: `/Pv/2/P`, type _float_  
+**PV voltage for tracker 2 (V DC)**, dbus path: `/Pv/2/V`, type _float_  
+**PV power for tracker 3 (W)**, dbus path: `/Pv/3/P`, type _float_  
+**PV voltage for tracker 3 (V DC)**, dbus path: `/Pv/3/V`, type _float_  
+**PV voltage (V DC)**, dbus path: `/Pv/V`, type _float_  
+**Relay on the Multi RS**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Battery State of Charge (%)**, dbus path: `/Soc`, type _float_  
-- **Inverter/Charger state**, dbus path: `/State`, type _enum_  
+**Battery State of Charge (%)**, dbus path: `/Soc`, type _float_  
+**Inverter/Charger state**, dbus path: `/State`, type _enum_  
   - 0 - Off
   - 1 - Low Power
   - 2 - Fault
@@ -1409,57 +1411,57 @@ This is the Multi RS input node.
   - 252 - Bulk protection
 
 
-- **Switch position**, dbus path: `/Mode`, type _enum_  
+**Switch position**, dbus path: `/Mode`, type _enum_  
   - 1 - Charger Only
   - 2 - Inverter Only
   - 3 - On
   - 4 - Off
 
 
-- **PV power (W)**, dbus path: `/Yield/Power`, type _float_  
-- **User yield (kWh)**, dbus path: `/Yield/User`, type _float_  
+**PV power (W)**, dbus path: `/Yield/Power`, type _float_  
+**User yield (kWh)**, dbus path: `/Yield/User`, type _float_  
 
 
 ## Pulsemeter
 
 This node is for obtaining information from a pulsemeter. In order to use this, set a digital input to Pulse meter first via the GUI (Under _I/O -> Digital inputs_)
 
-- **Count (number of pulses on meter)**, dbus path: `/Count`, type _float_  
-- **Aggregate (measured value) (m3)**, dbus path: `/Aggregate`, type _float_  
+**Count (number of pulses on meter)**, dbus path: `/Count`, type _float_  
+**Aggregate (measured value) (m3)**, dbus path: `/Aggregate`, type _float_  
 
 
 ## PV Inverter
 
 This node is for obtaining information from the PV inverter.
 
-- **Total energy (kWh)**, dbus path: `/Ac/Energy/Forward`, type _float_  
-- **L1 Current (A)**, dbus path: `/Ac/L1/Current`, type _float_  
-- **L1 Energy (kWh)**, dbus path: `/Ac/L1/Energy/Forward`, type _float_  
-- **L1 Power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
-- **Power limit (W)**, dbus path: `/Ac/PowerLimit`, type _float_  
-- **L1 Voltage (V)**, dbus path: `/Ac/L1/Voltage`, type _float_  
-- **L2 Current (A)**, dbus path: `/Ac/L2/Current`, type _float_  
-- **L2 Energy (kWh)**, dbus path: `/Ac/L2/Energy/Forward`, type _float_  
-- **L2 Power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
-- **L2 Voltage (V)**, dbus path: `/Ac/L2/Voltage`, type _float_  
-- **L3 Current (A)**, dbus path: `/Ac/L3/Current`, type _float_  
-- **L3 Energy (kWh)**, dbus path: `/Ac/L3/Energy/Forward`, type _float_  
-- **L3 Power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
-- **L3 Voltage (V)**, dbus path: `/Ac/L3/Voltage`, type _float_  
-- **Maximum Power Capacity (kW)**, dbus path: `/Ac/MaxPower`, type _float_  
-- **Total Power (W)**, dbus path: `/Ac/Power`, type _float_  
-- **Error**, dbus path: `/ErrorCode`, type _enum_  
+**Total energy (kWh)**, dbus path: `/Ac/Energy/Forward`, type _float_  
+**L1 Current (A)**, dbus path: `/Ac/L1/Current`, type _float_  
+**L1 Energy (kWh)**, dbus path: `/Ac/L1/Energy/Forward`, type _float_  
+**L1 Power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
+**Power limit (W)**, dbus path: `/Ac/PowerLimit`, type _float_  
+**L1 Voltage (V)**, dbus path: `/Ac/L1/Voltage`, type _float_  
+**L2 Current (A)**, dbus path: `/Ac/L2/Current`, type _float_  
+**L2 Energy (kWh)**, dbus path: `/Ac/L2/Energy/Forward`, type _float_  
+**L2 Power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
+**L2 Voltage (V)**, dbus path: `/Ac/L2/Voltage`, type _float_  
+**L3 Current (A)**, dbus path: `/Ac/L3/Current`, type _float_  
+**L3 Energy (kWh)**, dbus path: `/Ac/L3/Energy/Forward`, type _float_  
+**L3 Power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
+**L3 Voltage (V)**, dbus path: `/Ac/L3/Voltage`, type _float_  
+**Maximum Power Capacity (kW)**, dbus path: `/Ac/MaxPower`, type _float_  
+**Total Power (W)**, dbus path: `/Ac/Power`, type _float_  
+**Error**, dbus path: `/ErrorCode`, type _enum_  
   - 0 - No Error
 
 
-- **Position**, dbus path: `/Position`, type _enum_  
+**Position**, dbus path: `/Position`, type _enum_  
   - 0 - AC input 1
   - 1 - AC output
   - 2 - AC input 2
 
 
-- **Serial**, dbus path: `/Serial`, type _string_  
-- **Status**, dbus path: `/StatusCode`, type _enum_  
+**Serial**, dbus path: `/Serial`, type _string_  
+**Status**, dbus path: `/StatusCode`, type _enum_  
   - 0 - Startup 0
   - 1 - Startup 1
   - 2 - Startup 2
@@ -1481,52 +1483,52 @@ This node is for obtaining information from the PV inverter.
 
 **input-relay** node reads the state of the relay(s) of the Venus device.
 
-- **Venus relay 1 state**, dbus path: `/Relay/0/State`, type _enum_  
+**Venus relay 1 state**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Venus relay 2 state**, dbus path: `/Relay/1/State`, type _enum_  
+**Venus relay 2 state**, dbus path: `/Relay/1/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Venus relay 3 state**, dbus path: `/Relay/2/State`, type _enum_  
+**Venus relay 3 state**, dbus path: `/Relay/2/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Venus relay 4 state**, dbus path: `/Relay/3/State`, type _enum_  
+**Venus relay 4 state**, dbus path: `/Relay/3/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Relay status**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay status**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Relay state**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay state**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Relay on the Multi RS**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay on the Multi RS**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
@@ -1537,11 +1539,11 @@ This node is for obtaining information from the PV inverter.
 
 With this node several settings can be read. Currently the focus is mainly on the Carlo Gavazzi Wired AC Sensors (cgwacs).
 
-- **ESS active SoC (read only) (%)**, dbus path: `/Settings/CGwacs/BatteryLife/SocLimit`, type _float_  
-- **ESS max charge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxChargePercentage`, type _float_  
-- **ESS max discharge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxDischargePercentage`, type _float_  
-- **Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _integer_  
-- **Grid limiting status**, dbus path: `/PvPowerLimiterActive`, type _enum_  
+**ESS active SoC (read only) (%)**, dbus path: `/Settings/CGwacs/BatteryLife/SocLimit`, type _float_  
+**ESS max charge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxChargePercentage`, type _float_  
+**ESS max discharge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxDischargePercentage`, type _float_  
+**Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _integer_  
+**Grid limiting status**, dbus path: `/PvPowerLimiterActive`, type _enum_  
   - 0 - Feed-in limiting is inactive
   - 1 - Feed-in limiting is active
 
@@ -1552,33 +1554,33 @@ With this node several settings can be read. Currently the focus is mainly on th
 
 Information from the Solar charger can be read with this node.
 
-- **Alarm**, dbus path: `/Alarms/Alarm`, type _enum_  
+**Alarm**, dbus path: `/Alarms/Alarm`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
 
 
-- **High batt. voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
+**High batt. voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
   - 0 - No alarm
   - 1 - Alarm
 
 
-- **Low batt. voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
+**Low batt. voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
   - 0 - No alarm
   - 1 - Alarm
 
 
-- **Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-- **Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
-- **Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
-- **Equalization pending**, dbus path: `/Equalization/Pending`, type _enum_  
+**Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Equalization pending**, dbus path: `/Equalization/Pending`, type _enum_  
   - 0 - No
   - 1 - Yes
   - 2 - Error
   - 3 - Unavailable- Unknown
 
 
-- **Equalization time remaining (seconds)**, dbus path: `/Equalization/TimeRemaining`, type _float_  
-- **Error code**, dbus path: `/ErrorCode`, type _enum_  
+**Equalization time remaining (seconds)**, dbus path: `/Equalization/TimeRemaining`, type _float_  
+**Error code**, dbus path: `/ErrorCode`, type _enum_  
   - 0 - No error
   - 1 - #1 - Battery temperature too high
   - 2 - #2 - Battery voltage too high
@@ -1653,58 +1655,58 @@ Information from the Solar charger can be read with this node.
   - 215 - #215 - Internal error
 
 
-- **Maximum charge power today (W)**, dbus path: `/History/Daily/0/MaxPower`, type _float_  
-- **Maximum charge power today for tracker 0 (W)**, dbus path: `/History/Daily/0/Pv/0/MaxPower`, type _float_  
-- **Yield today for tracker 0 (kWh)**, dbus path: `/History/Daily/0/Pv/0/Yield`, type _float_  
-- **Maximum charge power today for tracker 1 (W)**, dbus path: `/History/Daily/0/Pv/1/MaxPower`, type _float_  
-- **Yield today for tracker 1 (kWh)**, dbus path: `/History/Daily/0/Pv/1/Yield`, type _float_  
-- **Maximum charge power today for tracker 2 (W)**, dbus path: `/History/Daily/0/Pv/2/MaxPower`, type _float_  
-- **Yield today for tracker 2 (kWh)**, dbus path: `/History/Daily/0/Pv/2/Yield`, type _float_  
-- **Maximum charge power today for tracker 3 (W)**, dbus path: `/History/Daily/0/Pv/3/MaxPower`, type _float_  
-- **Yield today for tracker 3 (kWh)**, dbus path: `/History/Daily/0/Pv/3/Yield`, type _float_  
-- **Yield today (kWh)**, dbus path: `/History/Daily/0/Yield`, type _float_  
-- **Maximum charge power yesterday (W)**, dbus path: `/History/Daily/1/MaxPower`, type _float_  
-- **Maximum charge power yesterday tracker 0 (W)**, dbus path: `/History/Daily/1/Pv/0/MaxPower`, type _float_  
-- **Yield yesterday for tracker 0 (kWh)**, dbus path: `/History/Daily/1/Pv/0/Yield`, type _float_  
-- **Maximum charge power yesterday tracker 1 (W)**, dbus path: `/History/Daily/1/Pv/1/MaxPower`, type _float_  
-- **Yield yesterday for tracker 1 (kWh)**, dbus path: `/History/Daily/1/Pv/1/Yield`, type _float_  
-- **Maximum charge power yesterday tracker 2 (W)**, dbus path: `/History/Daily/1/Pv/2/MaxPower`, type _float_  
-- **Yield yesterday for tracker 2 (kWh)**, dbus path: `/History/Daily/1/Pv/2/Yield`, type _float_  
-- **Maximum charge power yesterday tracker 3 (W)**, dbus path: `/History/Daily/1/Pv/3/MaxPower`, type _float_  
-- **Yield yesterday for tracker 3 (kWh)**, dbus path: `/History/Daily/1/Pv/3/Yield`, type _float_  
-- **Yield yesterday (kWh)**, dbus path: `/History/Daily/1/Yield`, type _float_  
-- **Load state**, dbus path: `/Load/State`, type _enum_  
+**Maximum charge power today (W)**, dbus path: `/History/Daily/0/MaxPower`, type _float_  
+**Maximum charge power today for tracker 0 (W)**, dbus path: `/History/Daily/0/Pv/0/MaxPower`, type _float_  
+**Yield today for tracker 0 (kWh)**, dbus path: `/History/Daily/0/Pv/0/Yield`, type _float_  
+**Maximum charge power today for tracker 1 (W)**, dbus path: `/History/Daily/0/Pv/1/MaxPower`, type _float_  
+**Yield today for tracker 1 (kWh)**, dbus path: `/History/Daily/0/Pv/1/Yield`, type _float_  
+**Maximum charge power today for tracker 2 (W)**, dbus path: `/History/Daily/0/Pv/2/MaxPower`, type _float_  
+**Yield today for tracker 2 (kWh)**, dbus path: `/History/Daily/0/Pv/2/Yield`, type _float_  
+**Maximum charge power today for tracker 3 (W)**, dbus path: `/History/Daily/0/Pv/3/MaxPower`, type _float_  
+**Yield today for tracker 3 (kWh)**, dbus path: `/History/Daily/0/Pv/3/Yield`, type _float_  
+**Yield today (kWh)**, dbus path: `/History/Daily/0/Yield`, type _float_  
+**Maximum charge power yesterday (W)**, dbus path: `/History/Daily/1/MaxPower`, type _float_  
+**Maximum charge power yesterday tracker 0 (W)**, dbus path: `/History/Daily/1/Pv/0/MaxPower`, type _float_  
+**Yield yesterday for tracker 0 (kWh)**, dbus path: `/History/Daily/1/Pv/0/Yield`, type _float_  
+**Maximum charge power yesterday tracker 1 (W)**, dbus path: `/History/Daily/1/Pv/1/MaxPower`, type _float_  
+**Yield yesterday for tracker 1 (kWh)**, dbus path: `/History/Daily/1/Pv/1/Yield`, type _float_  
+**Maximum charge power yesterday tracker 2 (W)**, dbus path: `/History/Daily/1/Pv/2/MaxPower`, type _float_  
+**Yield yesterday for tracker 2 (kWh)**, dbus path: `/History/Daily/1/Pv/2/Yield`, type _float_  
+**Maximum charge power yesterday tracker 3 (W)**, dbus path: `/History/Daily/1/Pv/3/MaxPower`, type _float_  
+**Yield yesterday for tracker 3 (kWh)**, dbus path: `/History/Daily/1/Pv/3/Yield`, type _float_  
+**Yield yesterday (kWh)**, dbus path: `/History/Daily/1/Yield`, type _float_  
+**Load state**, dbus path: `/Load/State`, type _enum_  
   - 0 - Off
   - 1 - On
 
 
-- **Charger on/off**, dbus path: `/Mode`, type _enum_  
+**Charger on/off**, dbus path: `/Mode`, type _enum_  
   - 1 - On
   - 4 - Off
 
 
-- **MPP operation mode**, dbus path: `/MppOperationMode`, type _enum_  
+**MPP operation mode**, dbus path: `/MppOperationMode`, type _enum_  
   - 0 - Off
   - 1 - Voltage or current limited
   - 2 - MPPT Tracker active
   - 255 - Not available
 
 
-- **Tracker 1 power**, dbus path: `/Pv/0/P`, type _float_  
-- **Tracker 1 voltage**, dbus path: `/Pv/0/V`, type _float_  
-- **Tracker 2 power**, dbus path: `/Pv/1/P`, type _float_  
-- **Tracker 2 voltage**, dbus path: `/Pv/1/V`, type _float_  
-- **Tracker 3 power**, dbus path: `/Pv/2/P`, type _float_  
-- **Tracker 3 voltage**, dbus path: `/Pv/2/V`, type _float_  
-- **Tracker 4 power**, dbus path: `/Pv/3/P`, type _float_  
-- **Tracker 4 voltage**, dbus path: `/Pv/3/V`, type _float_  
-- **PV voltage**, dbus path: `/Pv/V`, type _float_  
-- **Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
+**Tracker 1 power**, dbus path: `/Pv/0/P`, type _float_  
+**Tracker 1 voltage**, dbus path: `/Pv/0/V`, type _float_  
+**Tracker 2 power**, dbus path: `/Pv/1/P`, type _float_  
+**Tracker 2 voltage**, dbus path: `/Pv/1/V`, type _float_  
+**Tracker 3 power**, dbus path: `/Pv/2/P`, type _float_  
+**Tracker 3 voltage**, dbus path: `/Pv/2/V`, type _float_  
+**Tracker 4 power**, dbus path: `/Pv/3/P`, type _float_  
+**Tracker 4 voltage**, dbus path: `/Pv/3/V`, type _float_  
+**PV voltage**, dbus path: `/Pv/V`, type _float_  
+**Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Charge state**, dbus path: `/State`, type _enum_  
+**Charge state**, dbus path: `/State`, type _enum_  
   - 0 - Off
   - 2 - Fault
   - 3 - Bulk
@@ -1717,16 +1719,16 @@ Information from the Solar charger can be read with this node.
   - 252 - Ext. Control
 
 
-- **PV Power (W)**, dbus path: `/Yield/Power`, type _float_  
-- **Yield since last update (kWh)**, dbus path: `/Yield/System`, type _string_  
-- **Yield since reset (kWh)**, dbus path: `/Yield/User`, type _string_  
+**PV Power (W)**, dbus path: `/Yield/Power`, type _float_  
+**Yield since last update (kWh)**, dbus path: `/Yield/System`, type _string_  
+**Yield since reset (kWh)**, dbus path: `/Yield/User`, type _string_  
 
 
 ## System
 
 This input node takes is for retrieving information from the com.victronenergy.system dbus path.
 
-- **AC-Input**, dbus path: `/Ac/ActiveIn/Source`, type _enum_  
+**AC-Input**, dbus path: `/Ac/ActiveIn/Source`, type _enum_  
   - 0 - Not available
   - 1 - Grid
   - 2 - Generator
@@ -1734,66 +1736,66 @@ This input node takes is for retrieving information from the com.victronenergy.s
   - 240 - Inverting
 
 
-- **AC Consumption L1 (W)**, dbus path: `/Ac/Consumption/L1/Power`, type _float_  
-- **AC Consumption L2 (W)**, dbus path: `/Ac/Consumption/L2/Power`, type _float_  
-- **AC Consumption L3 (W)**, dbus path: `/Ac/Consumption/L3/Power`, type _float_  
-- **Genset Device Type**, dbus path: `/Ac/Genset/DeviceType`, type _float_  
-- **Genset L1 (W)**, dbus path: `/Ac/Genset/L1/Power`, type _float_  
-- **Genset L2 (W)**, dbus path: `/Ac/Genset/L2/Power`, type _float_  
-- **Genset L3 (W)**, dbus path: `/Ac/Genset/L3/Power`, type _float_  
-- **Genset Number Of Phases**, dbus path: `/Ac/Genset/NumberOfPhases`, type _integer_  
-- **Grid Device Type**, dbus path: `/Ac/Grid/DeviceType`, type _float_  
-- **Grid L1 (W)**, dbus path: `/Ac/Grid/L1/Power`, type _float_  
-- **Grid L2 (W)**, dbus path: `/Ac/Grid/L2/Power`, type _float_  
-- **Grid L3 (W)**, dbus path: `/Ac/Grid/L3/Power`, type _float_  
-- **Grid Number Of Phases**, dbus path: `/Ac/Grid/NumberOfPhases`, type _integer_  
-- **PV Power AC-tied on Generator L1**, dbus path: `/Ac/PvOnGenset/L1/Power`, type _float_  
-- **PV Power AC-tied on Generator L2**, dbus path: `/Ac/PvOnGenset/L2/Power`, type _float_  
-- **PV Power AC-tied on Generator L3**, dbus path: `/Ac/PvOnGenset/L3/Power`, type _float_  
-- **PV Power AC-tied on Generator Number Of Phases**, dbus path: `/Ac/PvOnGenset/NumberOfPhases`, type _integer_  
-- **PV - AC-coupled on input L1 (W)**, dbus path: `/Ac/PvOnGrid/L1/Power`, type _float_  
-- **PV - AC-coupled on input L2 (W)**, dbus path: `/Ac/PvOnGrid/L2/Power`, type _float_  
-- **PV - AC-coupled on input L3 (W)**, dbus path: `/Ac/PvOnGrid/L3/Power`, type _float_  
-- **PV - AC-coupled on input Number Of Phases**, dbus path: `/Ac/PvOnGrid/NumberOfPhases`, type _integer_  
-- **PV - AC-coupled on output L1 (W)**, dbus path: `/Ac/PvOnOutput/L1/Power`, type _float_  
-- **PV - AC-coupled on output L2 (W)**, dbus path: `/Ac/PvOnOutput/L2/Power`, type _float_  
-- **PV - AC-coupled on output L3 (W)**, dbus path: `/Ac/PvOnOutput/L3/Power`, type _float_  
-- **PV - AC-coupled on output Number Of Phases**, dbus path: `/Ac/PvOnOutput/NumberOfPhases`, type _integer_  
-- **Buzzer State**, dbus path: `/Buzzer/State`, type _float_  
-- **Battery Consumed Amphours (Ah)**, dbus path: `/Dc/Battery/ConsumedAmphours`, type _float_  
-- **Battery current (A)**, dbus path: `/Dc/Battery/Current`, type _float_  
-- **Battery Power (W)**, dbus path: `/Dc/Battery/Power`, type _float_  
-- **Battery State of Charge (%)**, dbus path: `/Dc/Battery/Soc`, type _float_  
-- **Battery state**, dbus path: `/Dc/Battery/State`, type _enum_  
+**AC Consumption L1 (W)**, dbus path: `/Ac/Consumption/L1/Power`, type _float_  
+**AC Consumption L2 (W)**, dbus path: `/Ac/Consumption/L2/Power`, type _float_  
+**AC Consumption L3 (W)**, dbus path: `/Ac/Consumption/L3/Power`, type _float_  
+**Genset Device Type**, dbus path: `/Ac/Genset/DeviceType`, type _float_  
+**Genset L1 (W)**, dbus path: `/Ac/Genset/L1/Power`, type _float_  
+**Genset L2 (W)**, dbus path: `/Ac/Genset/L2/Power`, type _float_  
+**Genset L3 (W)**, dbus path: `/Ac/Genset/L3/Power`, type _float_  
+**Genset Number Of Phases**, dbus path: `/Ac/Genset/NumberOfPhases`, type _integer_  
+**Grid Device Type**, dbus path: `/Ac/Grid/DeviceType`, type _float_  
+**Grid L1 (W)**, dbus path: `/Ac/Grid/L1/Power`, type _float_  
+**Grid L2 (W)**, dbus path: `/Ac/Grid/L2/Power`, type _float_  
+**Grid L3 (W)**, dbus path: `/Ac/Grid/L3/Power`, type _float_  
+**Grid Number Of Phases**, dbus path: `/Ac/Grid/NumberOfPhases`, type _integer_  
+**PV Power AC-tied on Generator L1**, dbus path: `/Ac/PvOnGenset/L1/Power`, type _float_  
+**PV Power AC-tied on Generator L2**, dbus path: `/Ac/PvOnGenset/L2/Power`, type _float_  
+**PV Power AC-tied on Generator L3**, dbus path: `/Ac/PvOnGenset/L3/Power`, type _float_  
+**PV Power AC-tied on Generator Number Of Phases**, dbus path: `/Ac/PvOnGenset/NumberOfPhases`, type _integer_  
+**PV - AC-coupled on input L1 (W)**, dbus path: `/Ac/PvOnGrid/L1/Power`, type _float_  
+**PV - AC-coupled on input L2 (W)**, dbus path: `/Ac/PvOnGrid/L2/Power`, type _float_  
+**PV - AC-coupled on input L3 (W)**, dbus path: `/Ac/PvOnGrid/L3/Power`, type _float_  
+**PV - AC-coupled on input Number Of Phases**, dbus path: `/Ac/PvOnGrid/NumberOfPhases`, type _integer_  
+**PV - AC-coupled on output L1 (W)**, dbus path: `/Ac/PvOnOutput/L1/Power`, type _float_  
+**PV - AC-coupled on output L2 (W)**, dbus path: `/Ac/PvOnOutput/L2/Power`, type _float_  
+**PV - AC-coupled on output L3 (W)**, dbus path: `/Ac/PvOnOutput/L3/Power`, type _float_  
+**PV - AC-coupled on output Number Of Phases**, dbus path: `/Ac/PvOnOutput/NumberOfPhases`, type _integer_  
+**Buzzer State**, dbus path: `/Buzzer/State`, type _float_  
+**Battery Consumed Amphours (Ah)**, dbus path: `/Dc/Battery/ConsumedAmphours`, type _float_  
+**Battery current (A)**, dbus path: `/Dc/Battery/Current`, type _float_  
+**Battery Power (W)**, dbus path: `/Dc/Battery/Power`, type _float_  
+**Battery State of Charge (%)**, dbus path: `/Dc/Battery/Soc`, type _float_  
+**Battery state**, dbus path: `/Dc/Battery/State`, type _enum_  
   - 0 - idle
   - 1 - charging
   - 2 - discharging
 
 
-- **Battery temperature (C)**, dbus path: `/Dc/Battery/Temperature`, type _float_  
-- **Battery Time to Go (h)**, dbus path: `/Dc/Battery/TimeToGo`, type _float_  
-- **Battery voltage (V)**, dbus path: `/Dc/Battery/Voltage`, type _float_  
-- **AC-Chargers - power (W)**, dbus path: `/Dc/Charger/Power`, type _integer_  
-- **MPPTs - current (A)**, dbus path: `/Dc/Pv/Current`, type _float_  
-- **MPPTs - power (W)**, dbus path: `/Dc/Pv/Power`, type _float_  
-- **DC System (W)**, dbus path: `/Dc/System/Power`, type _float_  
-- **VE.Bus charge current (A)**, dbus path: `/Dc/Vebus/Current`, type _float_  
-- **VE.Bus charge power (W)**, dbus path: `/Dc/Vebus/Power`, type _float_  
-- **Serial (System)**, dbus path: `/Serial`, type _string_  
-- **System type**, dbus path: `/SystemType`, type _string_  
-- **Time off (s)**, dbus path: `/Timers/TimeOff`, type _float_  
-- **Time generator (s)**, dbus path: `/Timers/TimeOnGenerator`, type _float_  
-- **Time grid (s)**, dbus path: `/Timers/TimeOnGrid`, type _float_  
-- **Time inverting (s)**, dbus path: `/Timers/TimeOnInverter`, type _float_  
-- **System name**, dbus path: `/Settings/SystemSetup/SystemName`, type _string_  
+**Battery temperature (C)**, dbus path: `/Dc/Battery/Temperature`, type _float_  
+**Battery Time to Go (h)**, dbus path: `/Dc/Battery/TimeToGo`, type _float_  
+**Battery voltage (V)**, dbus path: `/Dc/Battery/Voltage`, type _float_  
+**AC-Chargers - power (W)**, dbus path: `/Dc/Charger/Power`, type _integer_  
+**MPPTs - current (A)**, dbus path: `/Dc/Pv/Current`, type _float_  
+**MPPTs - power (W)**, dbus path: `/Dc/Pv/Power`, type _float_  
+**DC System (W)**, dbus path: `/Dc/System/Power`, type _float_  
+**VE.Bus charge current (A)**, dbus path: `/Dc/Vebus/Current`, type _float_  
+**VE.Bus charge power (W)**, dbus path: `/Dc/Vebus/Power`, type _float_  
+**Serial (System)**, dbus path: `/Serial`, type _string_  
+**System type**, dbus path: `/SystemType`, type _string_  
+**Time off (s)**, dbus path: `/Timers/TimeOff`, type _float_  
+**Time generator (s)**, dbus path: `/Timers/TimeOnGenerator`, type _float_  
+**Time grid (s)**, dbus path: `/Timers/TimeOnGrid`, type _float_  
+**Time inverting (s)**, dbus path: `/Timers/TimeOnInverter`, type _float_  
+**System name**, dbus path: `/Settings/SystemSetup/SystemName`, type _string_  
 
 
 ## Tank Sensor
 
 The input-tank node is for retrieving tank level sensor information.Also see the manual for more information.
 
-- **Tank capacity (m3)**, dbus path: `/Capacity`, type _float_  
-- **Fluid type**, dbus path: `/FluidType`, type _enum_  
+**Tank capacity (m3)**, dbus path: `/Capacity`, type _float_  
+**Fluid type**, dbus path: `/FluidType`, type _enum_  
   - 0 - Fuel
   - 1 - Fresh water
   - 2 - Waste water
@@ -1808,10 +1810,10 @@ The input-tank node is for retrieving tank level sensor information.Also see the
   - 11 - Raw water
 
 
-- **Tank level (%)**, dbus path: `/Level`, type _float_  
-- **Product ID**, dbus path: `/ProductId`, type _float_  
-- **Fluid remaining (m3)**, dbus path: `/Remaining`, type _float_  
-- **Tank sensor status**, dbus path: `/Status`, type _enum_  
+**Tank level (%)**, dbus path: `/Level`, type _float_  
+**Product ID**, dbus path: `/ProductId`, type _float_  
+**Fluid remaining (m3)**, dbus path: `/Remaining`, type _float_  
+**Tank sensor status**, dbus path: `/Status`, type _enum_  
   - 0 - Ok
   - 1 - Disconnected
   - 2 - Short circuited
@@ -1824,16 +1826,16 @@ The input-tank node is for retrieving tank level sensor information.Also see the
 
 **input-temperature** node reads the temperate information from the dbus. This means that source of the temperature sensor can obtain its information from different sources (e.g. directly connected probe or Bluetooth connected Ruuvi tag).See the manual for information on connecting a temperature sensor.
 
-- **Acceleration X (g)**, dbus path: `/AccelX`, type _float_  
-- **Acceleration Y (g)**, dbus path: `/AccelY`, type _float_  
-- **Acceleration Z (g)**, dbus path: `/AccelZ`, type _float_  
-- **Sensor battery voltage (V)**, dbus path: `/BatteryVoltage`, type _float_  
-- **Humidity (%)**, dbus path: `/Humidity`, type _float_  
-- **Temperature offset**, dbus path: `/Offset`, type _float_  
-- **Pressure (kPa)**, dbus path: `/Pressure`, type _float_  
-- **Product ID**, dbus path: `/ProductId`, type _float_  
-- **Temperature scale factor**, dbus path: `/Scale`, type _float_  
-- **Sensor status**, dbus path: `/Status`, type _enum_  
+**Acceleration X (g)**, dbus path: `/AccelX`, type _float_  
+**Acceleration Y (g)**, dbus path: `/AccelY`, type _float_  
+**Acceleration Z (g)**, dbus path: `/AccelZ`, type _float_  
+**Sensor battery voltage (V)**, dbus path: `/BatteryVoltage`, type _float_  
+**Humidity (%)**, dbus path: `/Humidity`, type _float_  
+**Temperature offset**, dbus path: `/Offset`, type _float_  
+**Pressure (kPa)**, dbus path: `/Pressure`, type _float_  
+**Product ID**, dbus path: `/ProductId`, type _float_  
+**Temperature scale factor**, dbus path: `/Scale`, type _float_  
+**Sensor status**, dbus path: `/Status`, type _enum_  
   - 0 - Ok
   - 1 - Disconnected
   - 2 - Short circuited
@@ -1841,247 +1843,247 @@ The input-tank node is for retrieving tank level sensor information.Also see the
   - 4 - Unknown
 
 
-- **Temperature (C)**, dbus path: `/Temperature`, type _float_  
-- **Sensor type**, dbus path: `/TemperatureType`, type _enum_  
+**Temperature (C)**, dbus path: `/Temperature`, type _float_  
+**Sensor type**, dbus path: `/TemperatureType`, type _enum_  
   - 0 - Battery
   - 1 - Fridge
   - 2 - Generic
 
 
-- **Sensor battery voltage (V)**, dbus path: `/BatteryVoltage`, type _float_  
-- **Temperature (C)**, dbus path: `/Temperature`, type _float_  
+**Sensor battery voltage (V)**, dbus path: `/BatteryVoltage`, type _float_  
+**Temperature (C)**, dbus path: `/Temperature`, type _float_  
 
 
 ## VE.Bus System
 
 Information from VE.Bus connected devices can be obtained with this node.
 
-- **Active input**, dbus path: `/Ac/ActiveIn/ActiveInput`, type _enum_  
+**Active input**, dbus path: `/Ac/ActiveIn/ActiveInput`, type _enum_  
   - 0 - AC Input 1
   - 1 - AC Input 2
   - 240 - Disconnected
 
 
-- **Active input current limit (A)**, dbus path: `/Ac/ActiveIn/CurrentLimit`, type _float_  
-- **Input frequency 1 (Hz)**, dbus path: `/Ac/ActiveIn/L1/F`, type _float_  
-- **Input current phase 1 (A)**, dbus path: `/Ac/ActiveIn/L1/I`, type _float_  
-- **Input power 1 (W)**, dbus path: `/Ac/ActiveIn/L1/P`, type _float_  
-- **Input voltage phase 1 (VAC)**, dbus path: `/Ac/ActiveIn/L1/V`, type _float_  
-- **Input frequency 2 (Hz)**, dbus path: `/Ac/ActiveIn/L2/F`, type _float_  
-- **Input current phase 2 (A)**, dbus path: `/Ac/ActiveIn/L2/I`, type _float_  
-- **Input power 2 (W)**, dbus path: `/Ac/ActiveIn/L2/P`, type _float_  
-- **Input voltage phase 2 (VAC)**, dbus path: `/Ac/ActiveIn/L2/V`, type _float_  
-- **Input frequency 3 (Hz)**, dbus path: `/Ac/ActiveIn/L3/F`, type _float_  
-- **Input current phase 3 (A)**, dbus path: `/Ac/ActiveIn/L3/I`, type _float_  
-- **Input power 3 (W)**, dbus path: `/Ac/ActiveIn/L3/P`, type _float_  
-- **Input voltage phase 3 (VAC)**, dbus path: `/Ac/ActiveIn/L3/V`, type _float_  
-- **Input 1 current limit (A)**, dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
-- **Input 1 current limit is adjustable**, dbus path: `/Ac/In/1/CurrentLimitIsAdjustable`, type _enum_  
+**Active input current limit (A)**, dbus path: `/Ac/ActiveIn/CurrentLimit`, type _float_  
+**Input frequency 1 (Hz)**, dbus path: `/Ac/ActiveIn/L1/F`, type _float_  
+**Input current phase 1 (A)**, dbus path: `/Ac/ActiveIn/L1/I`, type _float_  
+**Input power 1 (W)**, dbus path: `/Ac/ActiveIn/L1/P`, type _float_  
+**Input voltage phase 1 (VAC)**, dbus path: `/Ac/ActiveIn/L1/V`, type _float_  
+**Input frequency 2 (Hz)**, dbus path: `/Ac/ActiveIn/L2/F`, type _float_  
+**Input current phase 2 (A)**, dbus path: `/Ac/ActiveIn/L2/I`, type _float_  
+**Input power 2 (W)**, dbus path: `/Ac/ActiveIn/L2/P`, type _float_  
+**Input voltage phase 2 (VAC)**, dbus path: `/Ac/ActiveIn/L2/V`, type _float_  
+**Input frequency 3 (Hz)**, dbus path: `/Ac/ActiveIn/L3/F`, type _float_  
+**Input current phase 3 (A)**, dbus path: `/Ac/ActiveIn/L3/I`, type _float_  
+**Input power 3 (W)**, dbus path: `/Ac/ActiveIn/L3/P`, type _float_  
+**Input voltage phase 3 (VAC)**, dbus path: `/Ac/ActiveIn/L3/V`, type _float_  
+**Input 1 current limit (A)**, dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
+**Input 1 current limit is adjustable**, dbus path: `/Ac/In/1/CurrentLimitIsAdjustable`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **Input 2 current limit (A)**, dbus path: `/Ac/In/2/CurrentLimit`, type _float_  
-- **Input 2 current limit is adjustable**, dbus path: `/Ac/In/2/CurrentLimitIsAdjustable`, type _enum_  
+**Input 2 current limit (A)**, dbus path: `/Ac/In/2/CurrentLimit`, type _float_  
+**Input 2 current limit is adjustable**, dbus path: `/Ac/In/2/CurrentLimitIsAdjustable`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **Phase count**, dbus path: `/Ac/NumberOfPhases`, type _float_  
-- **Output frequency (Hz)**, dbus path: `/Ac/Out/L1/F`, type _float_  
-- **Output current phase 1 (A)**, dbus path: `/Ac/Out/L1/I`, type _float_  
-- **Output power 1 (W)**, dbus path: `/Ac/Out/L1/P`, type _float_  
-- **Output voltage phase 1 (VAC)**, dbus path: `/Ac/Out/L1/V`, type _float_  
-- **Output current phase 2 (A)**, dbus path: `/Ac/Out/L2/I`, type _float_  
-- **Output power 2 (W)**, dbus path: `/Ac/Out/L2/P`, type _float_  
-- **Output voltage phase 2 (VAC)**, dbus path: `/Ac/Out/L2/V`, type _float_  
-- **Output current phase 3 (A)**, dbus path: `/Ac/Out/L3/I`, type _float_  
-- **Output power 3 (W)**, dbus path: `/Ac/Out/L3/P`, type _float_  
-- **Output voltage phase 3 (VAC)**, dbus path: `/Ac/Out/L3/V`, type _float_  
-- **AC input 1 ignored**, dbus path: `/Ac/State/IgnoreAcIn1`, type _enum_  
+**Phase count**, dbus path: `/Ac/NumberOfPhases`, type _float_  
+**Output frequency (Hz)**, dbus path: `/Ac/Out/L1/F`, type _float_  
+**Output current phase 1 (A)**, dbus path: `/Ac/Out/L1/I`, type _float_  
+**Output power 1 (W)**, dbus path: `/Ac/Out/L1/P`, type _float_  
+**Output voltage phase 1 (VAC)**, dbus path: `/Ac/Out/L1/V`, type _float_  
+**Output current phase 2 (A)**, dbus path: `/Ac/Out/L2/I`, type _float_  
+**Output power 2 (W)**, dbus path: `/Ac/Out/L2/P`, type _float_  
+**Output voltage phase 2 (VAC)**, dbus path: `/Ac/Out/L2/V`, type _float_  
+**Output current phase 3 (A)**, dbus path: `/Ac/Out/L3/I`, type _float_  
+**Output power 3 (W)**, dbus path: `/Ac/Out/L3/P`, type _float_  
+**Output voltage phase 3 (VAC)**, dbus path: `/Ac/Out/L3/V`, type _float_  
+**AC input 1 ignored**, dbus path: `/Ac/State/IgnoreAcIn1`, type _enum_  
   - 0 - AC input not ignored
   - 1 - AC input ignored
 
 
-- **AC input 2 ignored**, dbus path: `/Ac/State/IgnoreAcIn2`, type _enum_  
+**AC input 2 ignored**, dbus path: `/Ac/State/IgnoreAcIn2`, type _enum_  
   - 0 - AC input not ignored
   - 1 - AC input ignored
 
 
-- **Grid lost alarm**, dbus path: `/Alarms/GridLost`, type _enum_  
+**Grid lost alarm**, dbus path: `/Alarms/GridLost`, type _enum_  
   - 0 - Ok
   - 2 - Alarm
 
 
-- **Temperature**, dbus path: `/Alarms/HighTemperature`, type _enum_  
+**Temperature**, dbus path: `/Alarms/HighTemperature`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Temperature alarm L1**, dbus path: `/Alarms/L1/HighTemperature`, type _enum_  
+**Temperature alarm L1**, dbus path: `/Alarms/L1/HighTemperature`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low battery alarm L1**, dbus path: `/Alarms/L1/LowBattery`, type _enum_  
+**Low battery alarm L1**, dbus path: `/Alarms/L1/LowBattery`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Overload alarm L1**, dbus path: `/Alarms/L1/Overload`, type _enum_  
+**Overload alarm L1**, dbus path: `/Alarms/L1/Overload`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Ripple alarm L1**, dbus path: `/Alarms/L1/Ripple`, type _enum_  
+**Ripple alarm L1**, dbus path: `/Alarms/L1/Ripple`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Temperature alarm L2**, dbus path: `/Alarms/L2/HighTemperature`, type _enum_  
+**Temperature alarm L2**, dbus path: `/Alarms/L2/HighTemperature`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low battery alarm L2**, dbus path: `/Alarms/L2/LowBattery`, type _enum_  
+**Low battery alarm L2**, dbus path: `/Alarms/L2/LowBattery`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Overload alarm L2**, dbus path: `/Alarms/L2/Overload`, type _enum_  
+**Overload alarm L2**, dbus path: `/Alarms/L2/Overload`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Ripple alarm L2**, dbus path: `/Alarms/L2/Ripple`, type _enum_  
+**Ripple alarm L2**, dbus path: `/Alarms/L2/Ripple`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Temperature alarm L3**, dbus path: `/Alarms/L3/HighTemperature`, type _enum_  
+**Temperature alarm L3**, dbus path: `/Alarms/L3/HighTemperature`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low battery alarm L3**, dbus path: `/Alarms/L3/LowBattery`, type _enum_  
+**Low battery alarm L3**, dbus path: `/Alarms/L3/LowBattery`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Overload alarm L3**, dbus path: `/Alarms/L3/Overload`, type _enum_  
+**Overload alarm L3**, dbus path: `/Alarms/L3/Overload`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Ripple alarm L3**, dbus path: `/Alarms/L3/Ripple`, type _enum_  
+**Ripple alarm L3**, dbus path: `/Alarms/L3/Ripple`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Low battery**, dbus path: `/Alarms/LowBattery`, type _enum_  
+**Low battery**, dbus path: `/Alarms/LowBattery`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Overload**, dbus path: `/Alarms/Overload`, type _enum_  
+**Overload**, dbus path: `/Alarms/Overload`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **Phase Rotation**, dbus path: `/Alarms/PhaseRotation`, type _enum_  
+**Phase Rotation**, dbus path: `/Alarms/PhaseRotation`, type _enum_  
   - 0 - Ok
   - 1 - Warning
 
 
-- **Temperatur sensor alarm**, dbus path: `/Alarms/TemperatureSensor`, type _enum_  
-  - 0 - Ok
-  - 1 - Warning
-  - 2 - Alarm
-
-
-- **Voltage sensor alarm**, dbus path: `/Alarms/VoltageSensor`, type _enum_  
+**Temperatur sensor alarm**, dbus path: `/Alarms/TemperatureSensor`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
 
 
-- **BMS allows battery to be charged**, dbus path: `/Bms/AllowToCharge`, type _enum_  
+**Voltage sensor alarm**, dbus path: `/Alarms/VoltageSensor`, type _enum_  
+  - 0 - Ok
+  - 1 - Warning
+  - 2 - Alarm
+
+
+**BMS allows battery to be charged**, dbus path: `/Bms/AllowToCharge`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **BMS allows battery to be discharged**, dbus path: `/Bms/AllowToDischarge`, type _enum_  
+**BMS allows battery to be discharged**, dbus path: `/Bms/AllowToDischarge`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **VE.Bus BMS is expected**, dbus path: `/Bms/BmsExpected`, type _enum_  
+**VE.Bus BMS is expected**, dbus path: `/Bms/BmsExpected`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **VE.Bus BMS error**, dbus path: `/Bms/Error`, type _enum_  
+**VE.Bus BMS error**, dbus path: `/Bms/Error`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-- **Temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
-- **Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
-- **Energy ACIn1 to AcOut (kWh)**, dbus path: `/Energy/AcIn1ToAcOut`, type _float_  
-- **Energy AcIn1 to Inverter (kWh)**, dbus path: `/Energy/AcIn1ToInverter`, type _float_  
-- **Energy ACIn2 to AcOut (kWh)**, dbus path: `/Energy/AcIn2ToAcOut`, type _float_  
-- **Energy ACIn2 to Inverter (kWh)**, dbus path: `/Energy/AcIn2ToInverter`, type _float_  
-- **Energy AcOut to AcIn1 (kWh)**, dbus path: `/Energy/AcOutToAcIn1`, type _float_  
-- **Energy AcOut to AcIn2 (kWh)**, dbus path: `/Energy/AcOutToAcIn2`, type _float_  
-- **Energy Inverter to AcIn1 (kWh)**, dbus path: `/Energy/InverterToAcIn1`, type _float_  
-- **Energy Inverter to AcIn2 (kWh)**, dbus path: `/Energy/InverterToAcIn2`, type _float_  
-- **Inverter To AcOut (kWh)**, dbus path: `/Energy/InverterToAcOut`, type _float_  
-- **AcOut to Inverter (kWh)**, dbus path: `/Energy/OutToInverter`, type _float_  
-- **Solar offset voltage**, dbus path: `/Hub4/FixSolarOffsetTo100mV`, type _enum_  
+**Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Energy ACIn1 to AcOut (kWh)**, dbus path: `/Energy/AcIn1ToAcOut`, type _float_  
+**Energy AcIn1 to Inverter (kWh)**, dbus path: `/Energy/AcIn1ToInverter`, type _float_  
+**Energy ACIn2 to AcOut (kWh)**, dbus path: `/Energy/AcIn2ToAcOut`, type _float_  
+**Energy ACIn2 to Inverter (kWh)**, dbus path: `/Energy/AcIn2ToInverter`, type _float_  
+**Energy AcOut to AcIn1 (kWh)**, dbus path: `/Energy/AcOutToAcIn1`, type _float_  
+**Energy AcOut to AcIn2 (kWh)**, dbus path: `/Energy/AcOutToAcIn2`, type _float_  
+**Energy Inverter to AcIn1 (kWh)**, dbus path: `/Energy/InverterToAcIn1`, type _float_  
+**Energy Inverter to AcIn2 (kWh)**, dbus path: `/Energy/InverterToAcIn2`, type _float_  
+**Inverter To AcOut (kWh)**, dbus path: `/Energy/InverterToAcOut`, type _float_  
+**AcOut to Inverter (kWh)**, dbus path: `/Energy/OutToInverter`, type _float_  
+**Solar offset voltage**, dbus path: `/Hub4/FixSolarOffsetTo100mV`, type _enum_  
   - 0 - OvervoltageFeedIn uses 1V offset
   - 1 - OvervoltageFeedIn uses 0.1V offset
 
 
-- **Sustain active**, dbus path: `/Hub4/Sustain`, type _enum_  
+**Sustain active**, dbus path: `/Hub4/Sustain`, type _enum_  
   - 0 - Sustain inactive
   - 1 - Sustain active
 
 
-- **AcPowerSetpoint acts as feed-in limit**, dbus path: `/Hub4/TargetPowerIsMaxFeedIn`, type _enum_  
+**AcPowerSetpoint acts as feed-in limit**, dbus path: `/Hub4/TargetPowerIsMaxFeedIn`, type _enum_  
   - 0 - AcPowerSetpoint interpreted normally
   - 1 - AcPowerSetpoint is OvervoltageFeedIn limit
 
 
-- **Switch Position**, dbus path: `/Mode`, type _enum_  
+**Switch Position**, dbus path: `/Mode`, type _enum_  
   - 1 - Charger Only
   - 2 - Inverter Only
   - 3 - On
   - 4 - Off
 
 
-- **Mode is adjustable**, dbus path: `/ModeIsAdjustable`, type _enum_  
+**Mode is adjustable**, dbus path: `/ModeIsAdjustable`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **VE.Bus state of charge (%)**, dbus path: `/Soc`, type _float_  
-- **VE.Bus state**, dbus path: `/State`, type _enum_  
+**VE.Bus state of charge (%)**, dbus path: `/Soc`, type _float_  
+**VE.Bus state**, dbus path: `/State`, type _enum_  
   - 0 - Off
   - 1 - Low Power
   - 2 - Fault
@@ -2097,7 +2099,7 @@ Information from VE.Bus connected devices can be obtained with this node.
   - 252 - Bulk protect
 
 
-- **VE.Bus Error**, dbus path: `/VebusError`, type _enum_  
+**VE.Bus Error**, dbus path: `/VebusError`, type _enum_  
   - 0 - No error
   - 1 - VE.Bus Error 1: Device is switched off because one of the other phases in the system has switched off
   - 2 - VE.Bus Error 2: New and old types MK2 are mixed in the system
@@ -2135,17 +2137,19 @@ Information from VE.Bus connected devices can be obtained with this node.
 
 
 
+# Output nodes
+
 ## AC Charger Control
 
 This node is for controlling the AC charger.
 
-- **AC Current limit (A)**, dbus path: `/Ac/In/CurrentLimit`, type _float_  
-- **Charger on/off**, dbus path: `/Mode`, type _enum_  
+**AC Current limit (A)**, dbus path: `/Ac/In/CurrentLimit`, type _float_  
+**Charger on/off**, dbus path: `/Mode`, type _enum_  
   - 1 - On
   - 4 - Off
 
 
-- **Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
@@ -2156,8 +2160,8 @@ This node is for controlling the AC charger.
 
 This node allows for controlling a connected charger.
 
-- **AC Current limit (A AC)**, dbus path: `/Ac/In/CurrentLimit`, type _float_  
-- **Charger on/off**, dbus path: `/Mode`, type _enum_  
+**AC Current limit (A AC)**, dbus path: `/Ac/In/CurrentLimit`, type _float_  
+**Charger on/off**, dbus path: `/Mode`, type _enum_  
   - 0 - Off
   - 1 - On
 
@@ -2168,30 +2172,30 @@ This node allows for controlling a connected charger.
 
 This node allows for controlling the Energy Storage System (ESS).
 
-- **Disable charge**, dbus path: `/Hub4/DisableCharge`, type _enum_  
+**Disable charge**, dbus path: `/Hub4/DisableCharge`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **Disable feed-in**, dbus path: `/Hub4/DisableFeedIn`, type _enum_  
+**Disable feed-in**, dbus path: `/Hub4/DisableFeedIn`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **Feed in overvoltage**, dbus path: `/Hub4/DoNotFeedInOvervoltage`, type _enum_  
+**Feed in overvoltage**, dbus path: `/Hub4/DoNotFeedInOvervoltage`, type _enum_  
   - 0 - Yes
   - 1 - No
 
 
-- **AC Power L1 setpoint (W)**, dbus path: `/Hub4/L1/AcPowerSetpoint`, type _integer_  
-- **Maximum overvoltage feed-in power L1 (W)**, dbus path: `/Hub4/L1/MaxFeedInPower`, type _integer_  
-- **AC Power L2 setpoint (W)**, dbus path: `/Hub4/L2/AcPowerSetpoint`, type _integer_  
-- **Maximum overvoltage feed-in power L2 (W)**, dbus path: `/Hub4/L2/MaxFeedInPower`, type _integer_  
-- **AC Power L3 setpoint (W)**, dbus path: `/Hub4/L3/AcPowerSetpoint`, type _integer_  
-- **Maximum overvoltage feed-in power L3 (W)**, dbus path: `/Hub4/L3/MaxFeedInPower`, type _integer_  
-- **Grid set-point (W)**, dbus path: `/Settings/CGwacs/AcPowerSetPoint`, type _integer_  
-- **Minimum Discharge SOC (%)**, dbus path: `/Settings/CGwacs/BatteryLife/MinimumSocLimit`, type _integer_  
-- **ESS state**, dbus path: `/Settings/CGwacs/BatteryLife/State`, type _enum_  
+**AC Power L1 setpoint (W)**, dbus path: `/Hub4/L1/AcPowerSetpoint`, type _integer_  
+**Maximum overvoltage feed-in power L1 (W)**, dbus path: `/Hub4/L1/MaxFeedInPower`, type _integer_  
+**AC Power L2 setpoint (W)**, dbus path: `/Hub4/L2/AcPowerSetpoint`, type _integer_  
+**Maximum overvoltage feed-in power L2 (W)**, dbus path: `/Hub4/L2/MaxFeedInPower`, type _integer_  
+**AC Power L3 setpoint (W)**, dbus path: `/Hub4/L3/AcPowerSetpoint`, type _integer_  
+**Maximum overvoltage feed-in power L3 (W)**, dbus path: `/Hub4/L3/MaxFeedInPower`, type _integer_  
+**Grid set-point (W)**, dbus path: `/Settings/CGwacs/AcPowerSetPoint`, type _integer_  
+**Minimum Discharge SOC (%)**, dbus path: `/Settings/CGwacs/BatteryLife/MinimumSocLimit`, type _integer_  
+**ESS state**, dbus path: `/Settings/CGwacs/BatteryLife/State`, type _enum_  
   - 1 - BatteryLife enabled (GUI controlled)
   - 2 - Optimized Mode /w BatteryLife: self consumption
   - 3 - Optimized Mode /w BatteryLife: self consumption, SoC exceeds 85%
@@ -2206,45 +2210,45 @@ This node allows for controlling the Energy Storage System (ESS).
   - 12 - Optimized mode w/o BatteryLife: recharging, SoC dropped by 5% or more below minimum SoC
 
 
-- **ESS mode**, dbus path: `/Settings/CGwacs/Hub4Mode`, type _enum_  
+**ESS mode**, dbus path: `/Settings/CGwacs/Hub4Mode`, type _enum_  
   - 1 - Optimized mode or 'keep batteries charged' and phase compensation enabled
   - 2 - Optimized mode or 'keep batteries charged' and phase compensation disabled
   - 3 - External control
 
 
-- **Max inverter power (W)**, dbus path: `/Settings/CGwacs/MaxDischargePower`, type _integer_  
-- **Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _integer_  
-- **Feed excess DC-coupled PV into grid**, dbus path: `/Settings/CGwacs/OvervoltageFeedIn`, type _enum_  
+**Max inverter power (W)**, dbus path: `/Settings/CGwacs/MaxDischargePower`, type _integer_  
+**Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _integer_  
+**Feed excess DC-coupled PV into grid**, dbus path: `/Settings/CGwacs/OvervoltageFeedIn`, type _enum_  
   - 0 - Don’t feed excess DC-tied PV into grid
   - 1 - Feed excess DC-tied PV into the grid
 
 
-- **Don’t feed excess AC-coupled PV into grid**, dbus path: `/Settings/CGwacs/PreventFeedback`, type _enum_  
+**Don’t feed excess AC-coupled PV into grid**, dbus path: `/Settings/CGwacs/PreventFeedback`, type _enum_  
   - 0 - Feed excess AC-tied PV into grid
   - 1 - Don’t feed excess AC-tied PV into the grid
 
 
-- **Charge current limit (A)**, dbus path: `/Settings/SystemSetup/MaxChargeCurrent`, type _float_  
+**Charge current limit (A)**, dbus path: `/Settings/SystemSetup/MaxChargeCurrent`, type _float_  
 
 
 ## EV Charger Control
 
 With this node the ev charger can be controlled.
 
-- **Maximum charge current (A)**, dbus path: `/MaxCurrent`, type _float_  
-- **Mode**, dbus path: `/Mode`, type _enum_  
+**Maximum charge current (A)**, dbus path: `/MaxCurrent`, type _float_  
+**Mode**, dbus path: `/Mode`, type _enum_  
   - 0 - Manual
   - 1 - Auto
 
 
-- **Position**, dbus path: `/Position`, type _enum_  
+**Position**, dbus path: `/Position`, type _enum_  
   - 0 - AC input 1
   - 1 - AC output
   - 2 - AC input 2
 
 
-- **Set charge current (manual mode) (A)**, dbus path: `/SetCurrent`, type _float_  
-- **Start/stop charging (manual mode)**, dbus path: `/StartStop`, type _enum_  
+**Set charge current (manual mode) (A)**, dbus path: `/SetCurrent`, type _float_  
+**Start/stop charging (manual mode)**, dbus path: `/StartStop`, type _enum_  
   - 0 - Stop
   - 1 - Start
 
@@ -2255,12 +2259,12 @@ With this node the ev charger can be controlled.
 
 This node can be used for controlling a generator via the relay. In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the Venos OS GUI first
 
-- **Auto start enabled/disabled**, dbus path: `/AutoStartEnabled`, type _enum_  
+**Auto start enabled/disabled**, dbus path: `/AutoStartEnabled`, type _enum_  
   - 0 - Autostart disabled
   - 1 - Autostart enabled
 
 
-- **Manual Start**, dbus path: `/ManualStart`, type _enum_  
+**Manual Start**, dbus path: `/ManualStart`, type _enum_  
   - 0 - Stop generator
   - 1 - Start generator
 
@@ -2271,7 +2275,7 @@ This node can be used for controlling a generator via the relay. In order to use
 
 This node can be used for controlling the inverter.
 
-- **Mode**, dbus path: `/Mode`, type _enum_  
+**Mode**, dbus path: `/Mode`, type _enum_  
   - 2 - Inverter on
   - 4 - Off
   - 5 - Low Power/ECO
@@ -2283,9 +2287,9 @@ This node can be used for controlling the inverter.
 
 Multi RS output node.
 
-- **Ac input 1 current limit (A)**, dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
-- **Ac input 2 current limit (A)**, dbus path: `/Ac/In/2/CurrentLimit`, type _float_  
-- **Switch position**, dbus path: `/Mode`, type _enum_  
+**Ac input 1 current limit (A)**, dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
+**Ac input 2 current limit (A)**, dbus path: `/Ac/In/2/CurrentLimit`, type _float_  
+**Switch position**, dbus path: `/Mode`, type _enum_  
   - 1 - Charger Only
   - 2 - Inverter Only
   - 3 - On
@@ -2298,49 +2302,49 @@ Multi RS output node.
 
 This node is for setting information into the PV inverter.
 
-- **Power limit (W)**, dbus path: `/Ac/PowerLimit`, type _float_  
+**Power limit (W)**, dbus path: `/Ac/PowerLimit`, type _float_  
 
 
 ## Relay Control
 
 The relays of the Venus device can be controled with this node. Make sure to set the relay(s) to **Manual** via the Venus OS GUI first. 
 
-- **Venus relay 1 state**, dbus path: `/Relay/0/State`, type _enum_  
+**Venus relay 1 state**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Venus relay 2 state**, dbus path: `/Relay/1/State`, type _enum_  
+**Venus relay 2 state**, dbus path: `/Relay/1/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Venus relay 3 state**, dbus path: `/Relay/2/State`, type _enum_  
+**Venus relay 3 state**, dbus path: `/Relay/2/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Venus relay 4 state**, dbus path: `/Relay/3/State`, type _enum_  
+**Venus relay 4 state**, dbus path: `/Relay/3/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Relay status**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay status**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-- **Relay state**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay state**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
@@ -2351,9 +2355,9 @@ The relays of the Venus device can be controled with this node. Make sure to set
 
 With this node several settings can be adjusted. Currently the focus is mainly on the Carlo Gavazzi Wired AC Sensors (cgwacs).
 
-- **ESS control loop setpoint (W)**, dbus path: `/Settings/CGwacs/AcPowerSetPoint`, type _float_  
-- **ESS Minimum SoC (unless grid fails) (%)**, dbus path: `/Settings/CGwacs/BatteryLife/MinimumSocLimit`, type _float_  
-- **ESS BatteryLife state**, dbus path: `/Settings/CGwacs/BatteryLife/State`, type _enum_  
+**ESS control loop setpoint (W)**, dbus path: `/Settings/CGwacs/AcPowerSetPoint`, type _float_  
+**ESS Minimum SoC (unless grid fails) (%)**, dbus path: `/Settings/CGwacs/BatteryLife/MinimumSocLimit`, type _float_  
+**ESS BatteryLife state**, dbus path: `/Settings/CGwacs/BatteryLife/State`, type _enum_  
   - 0 - Unused, BL disabled
   - 1 - Restarting
   - 2 - Self-consumption
@@ -2369,35 +2373,35 @@ With this node several settings can be adjusted. Currently the focus is mainly o
   - 12 - BL Disabled (Low SOC recharge)
 
 
-- **DVCC system max charge current (A DC)**, dbus path: `/Settings/SystemSetup/MaxChargeCurrent`, type _float_  
-- **ESS Mode**, dbus path: `/Settings/CGwacs/Hub4Mode`, type _enum_  
+**DVCC system max charge current (A DC)**, dbus path: `/Settings/SystemSetup/MaxChargeCurrent`, type _float_  
+**ESS Mode**, dbus path: `/Settings/CGwacs/Hub4Mode`, type _enum_  
   - 1 - ESS with Phase Compensation
   - 2 - ESS without phase compensation
   - 3 - Disabled/External Control
 
 
-- **ESS max charge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxChargePercentage`, type _float_  
-- **ESS max discharge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxDischargePercentage`, type _float_  
-- **ESS max discharge current (W)**, dbus path: `/Settings/CGwacs/MaxDischargePower`, type _float_  
-- **Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _float_  
-- **Feed excess DC-coupled PV into grid**, dbus path: `/Settings/CGwacs/OvervoltageFeedIn`, type _enum_  
+**ESS max charge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxChargePercentage`, type _float_  
+**ESS max discharge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxDischargePercentage`, type _float_  
+**ESS max discharge current (W)**, dbus path: `/Settings/CGwacs/MaxDischargePower`, type _float_  
+**Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _float_  
+**Feed excess DC-coupled PV into grid**, dbus path: `/Settings/CGwacs/OvervoltageFeedIn`, type _enum_  
   - 0 - Don’t feed excess DC-tied PV into grid
   - 1 - Feed excess DC-tied PV into the grid
 
 
-- **AC-coupled PV - grid feed in excess**, dbus path: `/Settings/CGwacs/PreventFeedback`, type _enum_  
+**AC-coupled PV - grid feed in excess**, dbus path: `/Settings/CGwacs/PreventFeedback`, type _enum_  
   - 0 - Feed excess AC-tied PV into grid
   - 1 - Don’t feed excess AC-tied PV into the grid
 
 
-- **Limit managed battery voltage (V DC)**, dbus path: `/Settings/SystemSetup/MaxChargeVoltage`, type _float_  
+**Limit managed battery voltage (V DC)**, dbus path: `/Settings/SystemSetup/MaxChargeVoltage`, type _float_  
 
 
 ## Solar Charger Control
 
 With this node the solar charger can be switched on and off.
 
-- **Charger on/off**, dbus path: `/Mode`, type _enum_  
+**Charger on/off**, dbus path: `/Mode`, type _enum_  
   - 1 - On
   - 4 - Off
 
@@ -2408,54 +2412,54 @@ With this node the solar charger can be switched on and off.
 
 This output node is for writing to VE.Bus connected devices.
 
-- **Active input current limit (A)**, dbus path: `/Ac/ActiveIn/CurrentLimit`, type _float_  
-- **Input 1 current limit (A)**, dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
-- **Input 2 current limit (A)**, dbus path: `/Ac/In/2/CurrentLimit`, type _float_  
-- **ESS disable charge flag phase**, dbus path: `/Hub4/DisableCharge`, type _enum_  
+**Active input current limit (A)**, dbus path: `/Ac/ActiveIn/CurrentLimit`, type _float_  
+**Input 1 current limit (A)**, dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
+**Input 2 current limit (A)**, dbus path: `/Ac/In/2/CurrentLimit`, type _float_  
+**ESS disable charge flag phase**, dbus path: `/Hub4/DisableCharge`, type _enum_  
   - 0 - Charge allowed
   - 1 - Charge disabled
 
 
-- **ESS disable feedback flag phase**, dbus path: `/Hub4/DisableFeedIn`, type _enum_  
+**ESS disable feedback flag phase**, dbus path: `/Hub4/DisableFeedIn`, type _enum_  
   - 0 - Feed in allowed
   - 1 - Feed in disabled
 
 
-- **Feed DC overvoltage into grid**, dbus path: `/Hub4/DoNotFeedInOvervoltage`, type _enum_  
+**Feed DC overvoltage into grid**, dbus path: `/Hub4/DoNotFeedInOvervoltage`, type _enum_  
   - 0 - Feed in overvoltage
   - 1 - Do not feed in overvoltage
 
 
-- **Solar offset voltage**, dbus path: `/Hub4/FixSolarOffsetTo100mV`, type _enum_  
+**Solar offset voltage**, dbus path: `/Hub4/FixSolarOffsetTo100mV`, type _enum_  
   - 0 - OvervoltageFeedIn uses 1V offset
   - 1 - OvervoltageFeedIn uses 0.1V offset
 
 
-- **ESS power setpoint phase 1 (W)**, dbus path: `/Hub4/L1/AcPowerSetpoint`, type _float_  
-- **Maximum overvoltage feed-in power L1 (W)**, dbus path: `/Hub4/L1/MaxFeedInPower`, type _float_  
-- **ESS power setpoint phase 2 (W)**, dbus path: `/Hub4/L2/AcPowerSetpoint`, type _float_  
-- **Maximum overvoltage feed-in power L2 (W)**, dbus path: `/Hub4/L2/MaxFeedInPower`, type _float_  
-- **ESS power setpoint phase 3 (W)**, dbus path: `/Hub4/L3/AcPowerSetpoint`, type _float_  
-- **Maximum overvoltage feed-in power L3 (W)**, dbus path: `/Hub4/L3/MaxFeedInPower`, type _float_  
-- **AcPowerSetpoint acts as feed-in limit**, dbus path: `/Hub4/TargetPowerIsMaxFeedIn`, type _enum_  
+**ESS power setpoint phase 1 (W)**, dbus path: `/Hub4/L1/AcPowerSetpoint`, type _float_  
+**Maximum overvoltage feed-in power L1 (W)**, dbus path: `/Hub4/L1/MaxFeedInPower`, type _float_  
+**ESS power setpoint phase 2 (W)**, dbus path: `/Hub4/L2/AcPowerSetpoint`, type _float_  
+**Maximum overvoltage feed-in power L2 (W)**, dbus path: `/Hub4/L2/MaxFeedInPower`, type _float_  
+**ESS power setpoint phase 3 (W)**, dbus path: `/Hub4/L3/AcPowerSetpoint`, type _float_  
+**Maximum overvoltage feed-in power L3 (W)**, dbus path: `/Hub4/L3/MaxFeedInPower`, type _float_  
+**AcPowerSetpoint acts as feed-in limit**, dbus path: `/Hub4/TargetPowerIsMaxFeedIn`, type _enum_  
   - 0 - AcPowerSetpoint interpreted normally
   - 1 - AcPowerSetpoint is OvervoltageFeedIn limit
 
 
-- **Switch Position**, dbus path: `/Mode`, type _enum_  
+**Switch Position**, dbus path: `/Mode`, type _enum_  
   - 1 - Charger Only
   - 2 - Inverter Only
   - 3 - On
   - 4 - Off
 
 
-- **Disable PV inverter**, dbus path: `/PvInverter/Disable`, type _enum_  
+**Disable PV inverter**, dbus path: `/PvInverter/Disable`, type _enum_  
   - 0 - No
   - 1 - Yes
 
 
-- **VE.Bus state of charge (%)**, dbus path: `/Soc`, type _float_  
-- **VE.Bus Reset**, dbus path: `/SystemReset`, type _enum_  
+**VE.Bus state of charge (%)**, dbus path: `/Soc`, type _float_  
+**VE.Bus Reset**, dbus path: `/SystemReset`, type _enum_  
   - 0 - No
   - 1 - Yes
 
