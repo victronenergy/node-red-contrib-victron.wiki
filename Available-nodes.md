@@ -1,10 +1,17 @@
-On this page you find and overview of _all_ possible services and measurements for the available nodes. The edit panel will only show items available in your system..
+On this page you find and overview of _all_ possible services and measurements for the available nodes. The edit panel will only show items available in your system.
 For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An EasySolar-II GX has only one relay and thus will only show one.
 
 **Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Digital Input](#digital-input), [Energy Meter](#energy-meter), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi](#multi), [Pulsemeter](#pulsemeter), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
 **Ouput nodes:** [AC Charger Control](#ac-charger-control), [Charger Control](#charger-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi Control](#multi-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
 # Input nodes
 
+The input nodes have two selectable inputs: the devices select and measurement select. The available options are dynamically updated based on the data that is actually available on the Venus device.
+
+- **Device select** - lists all available devices
+- **Measurement select** - lists all available device-specific measurements
+- **Node label input field** - sets a custom label for the node
+
+The measurement unit type is shown in the measurement label in brackets, e.g. Battery voltage (V). In case the data type is enumerated, an approppriate enum legend is shown below the selected option.
 ## AC Charger
 
 The AC charger can be read with this node.
@@ -2143,6 +2150,15 @@ Information from VE.Bus connected devices can be obtained with this node.
 
 
 # Output nodes
+
+Output Nodes have the same options available, but the selectable _measurement_ only lists writable services. Additionally, the user can set an initial value to the service, which is sent whenever the flow is deployed.
+
+- **Device select** - lists all available devices
+- **Measurement select** - lists all available device-specific measurements
+- **Initial value input field** - lists all available device-specific measurements
+- **Node label input field** - sets a custom label for the node
+
+All output nodes should have the control value set in its incoming messages `msg.payload` property.
 
 ## AC Charger Control
 
