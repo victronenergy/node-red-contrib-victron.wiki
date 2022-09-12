@@ -1,8 +1,7 @@
-As the actual available paths differ per product, you might not see all of the options on your system. For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An EasySolar-II GX has only one relay and thus will only show one.
-
+On this page you find and overview of _all_ possible services and measurements for the available nodes. However only those services and measurements that are available in the dbus are shown in the node edit panel.
+For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An EasySolar-II GX has only one relay and thus will only show one.
 **Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Digital Input](#digital-input), [Energy Meter](#energy-meter), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi](#multi), [Pulsemeter](#pulsemeter), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
-**Ouput nodes:** [AC Charger Control](#ac-charger-control), [Charger Control](#charger-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi Control](#multi-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)   
-
+**Ouput nodes:** [AC Charger Control](#ac-charger-control), [Charger Control](#charger-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi Control](#multi-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
 # Input nodes
 
 ## AC Charger
@@ -1206,6 +1205,18 @@ This node is for reading from an inverter.
 **External temperature (C)**, dbus path: `/ExternalTemperature`, type _float_  
 **Solar Irradiance (W/m^2)**, dbus path: `/Irradiance`, type _float_  
 **Wind speed (m/s)**, dbus path: `/WindSpeed`, type _float_  
+
+
+## Motordrive
+
+This is the motordrive input node. See https://bitbucket.org/oceanvolt/dbus_motordrive/src for more information.
+
+**Controller Temperature (Degrees celsius)**, dbus path: `/Controller/Temperature`, type _float_  
+**Motor RPM (RPM)**, dbus path: `/Motor/RPM`, type _float_  
+**Motor temperature (Degrees celsius)**, dbus path: `/Motor/Temperature`, type _float_  
+**Controller DC Current (A DC)**, dbus path: `/Dc/0/Current`, type _float_  
+**Controller DC Power (W)**, dbus path: `/Dc/0/Power`, type _float_  
+**Controller DC Voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
 
 
 ## Multi
