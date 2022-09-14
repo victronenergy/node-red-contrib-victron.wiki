@@ -19,7 +19,7 @@ It turns the inverter/charger on every morning at 6:00 AM (06:00) and switches i
 
 ### Event based scheduling
 
-Often it would be handy to force the device to stay in a specific mode during scheduled timeframes -- a user might for example (accidentally) change the device mode during the week. Since Node-RED is event-based, an approach, where incoming device state is actively monitored might be more useful. By default, all the input nodes send an update of the measured value every 5 seconds. On change the updates are send directly. Also see issue [#143](https://github.com/victronenergy/node-red-contrib-victron/issues/143).
+Often it would be handy to force the device to stay in a specific mode during scheduled timeframes -- a user might for example (accidentally) change the device mode during the week. Since Node-RED is event-based, an approach, where incoming device state is actively monitored might be more useful. By default, all the input nodes send an update of the measured value every 5 seconds. On change the updates are send directly (about once a second). Also see issue [#143](https://github.com/victronenergy/node-red-contrib-victron/issues/143).
 
 ![Simple interval](https://raw.github.com/victronenergy/node-red-contrib-victron/wiki-images/documentation/images/wiki-trigger-based-logic.png)
 
