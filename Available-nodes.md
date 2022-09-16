@@ -1,6 +1,8 @@
 On this page you find and overview of _all_ possible services and measurements for the available nodes. The edit panel will only show items available in your system.
 For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An EasySolar-II GX has only one relay and thus will only show one.
 
+You can find more background information on the paths and how to use them [here](https://github.com/victronenergy/venus/wiki/dbus).
+
 **Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Digital Input](#digital-input), [Energy Meter](#energy-meter), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi](#multi), [Pulsemeter](#pulsemeter), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
 **Ouput nodes:** [AC Charger Control](#ac-charger-control), [Charger Control](#charger-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi Control](#multi-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
 # Input nodes
@@ -10,8 +12,8 @@ The input nodes have two selectable inputs: the devices select and measurement s
 - **Device select** - lists all available devices
 - **Measurement select** - lists all available device-specific measurements
 - **Node label input field** - sets a custom label for the node
-
 The measurement unit type is shown in the measurement label in brackets, e.g. Battery voltage (V). In case the data type is enumerated, an approppriate enum legend is shown below the selected option.
+
 ## AC Charger
 
 The AC charger can be read with this node.
@@ -760,7 +762,7 @@ This node gives information on the energy storage system (ESS).
 
 ## EV Charger
 
-EV charger input node
+The EV charger input node is for reading from the EV Charging Station.Also see here for more information.
 
 **Energy consumed by charger (kWh)**, dbus path: `/Ac/Energy/Forward`, type _float_  
 **L1 Power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
@@ -1436,7 +1438,7 @@ This is the Multi RS input node.
 
 ## Pulsemeter
 
-This node is for obtaining information from a pulsemeter. In order to use this, set a digital input to Pulse meter first via the GUI (Under _I/O -> Digital inputs_)
+This node is for obtaining information from a pulsemeter. In order to use this, set a digital input to Pulse meter first via the GUI (Under _I/O -> Digital inputs_).
 
 **Count (number of pulses on meter)**, dbus path: `/Count`, type _float_  
 **Aggregate (measured value) (m3)**, dbus path: `/Aggregate`, type _float_  
@@ -2157,9 +2159,7 @@ Output Nodes have the same options available, but the selectable _measurement_ o
 - **Measurement select** - lists all available device-specific measurements
 - **Initial value input field** - lists all available device-specific measurements
 - **Node label input field** - sets a custom label for the node
-
 All output nodes should have the control value set in its incoming messages `msg.payload` property.
-
 ## AC Charger Control
 
 This node is for controlling the AC charger.
@@ -2254,7 +2254,7 @@ This node allows for controlling the Energy Storage System (ESS).
 
 ## EV Charger Control
 
-With this node the ev charger can be controlled.
+With this node the EV charging station can be controlled.Note that you need to refresh the website of the EV charger in order to see the changed settings there.
 
 **Maximum charge current (A)**, dbus path: `/MaxCurrent`, type _float_  
 **Mode**, dbus path: `/Mode`, type _enum_  
@@ -2278,7 +2278,7 @@ With this node the ev charger can be controlled.
 
 ## GX Generator Control
 
-This node can be used for controlling a generator via the relay. In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the Venos OS GUI first
+This node can be used for controlling a generator via the relay. In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the Venos OS GUI first.
 
 **Auto start enabled/disabled**, dbus path: `/AutoStartEnabled`, type _enum_  
   - 0 - Autostart disabled
@@ -2328,7 +2328,7 @@ This node is for setting information into the PV inverter.
 
 ## Relay Control
 
-The relays of the Venus device can be controled with this node. Make sure to set the relay(s) to **Manual** via the Venus OS GUI first. 
+The relays of the Venus device can be controled with this node. Make sure to set the relay(s) to **Manual** via the Venus OS GUI first.
 
 **Venus relay 1 state**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
