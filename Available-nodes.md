@@ -12,6 +12,7 @@ The input nodes have two selectable inputs: the devices select and measurement s
 - **Device select** - lists all available devices
 - **Measurement select** - lists all available device-specific measurements
 - **Node label input field** - sets a custom label for the node
+
 The measurement unit type is shown in the measurement label in brackets, e.g. Battery voltage (V). In case the data type is enumerated, an approppriate enum legend is shown below the selected option.
 
 ## AC Charger
@@ -2159,7 +2160,9 @@ Output Nodes have the same options available, but the selectable _measurement_ o
 - **Measurement select** - lists all available device-specific measurements
 - **Initial value input field** - lists all available device-specific measurements
 - **Node label input field** - sets a custom label for the node
+
 All output nodes should have the control value set in its incoming messages `msg.payload` property.
+
 ## AC Charger Control
 
 This node is for controlling the AC charger.
