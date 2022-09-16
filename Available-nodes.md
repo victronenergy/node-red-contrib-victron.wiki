@@ -15,6 +15,8 @@ The input nodes have two selectable inputs: the devices select and measurement s
 
 The measurement unit type is shown in the measurement label in brackets, e.g. Battery voltage (V). In case the data type is enumerated, an approppriate enum legend is shown below the selected option.
 
+![input nodes](https://github.com/victronenergy/node-red-contrib-victron/blob/master/documentation/images/edit-vebus-input.png)
+
 ## AC Charger
 
 The AC charger can be read with this node.
@@ -2162,6 +2164,8 @@ Output Nodes have the same options available, but the selectable _measurement_ o
 - **Node label input field** - sets a custom label for the node
 
 All output nodes should have the control value set in its incoming messages `msg.payload` property.
+
+![output nodes](https://github.com/victronenergy/node-red-contrib-victron/blob/master/documentation/images/edit-vebus-output.png)
 
 ## AC Charger Control
 
