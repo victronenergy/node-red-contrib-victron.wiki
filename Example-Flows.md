@@ -171,7 +171,7 @@ The json flow:
 
 ## Using MQTT to monitor disk space
 
-Another way of monitoring the free disk space is using MQTT on your Venus device. This example does not even use the `node-red-contrib-victron` nodes, but uses the `mqtt in` and `mqtt out` node to get its information. Background information can be found on the [dbus-mqtt README](https://github.com/victronenergy/dbus-mqtt/blob/master/README.md).
+Another way of monitoring the free disk space is using MQTT on your Venus device. This example does not even use the `node-red-contrib-victron` nodes, but uses the `mqtt in` and `mqtt out` node to get its information. Background information can be found on the [dbus-mqtt README](https://github.com/victronenergy/dbus-mqtt/blob/master/README.md).  
 It is kept as simple as possible, only outputting the free diskspace to the debug node. In order to get this running, make sure that you enable the _MQTT on LAN (Plaintext)_ service via the Venus GUI.
 
 ![Monitor disk usage via MQTT](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/monitor-disk-usage-mqtt.png)
