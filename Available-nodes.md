@@ -3,8 +3,8 @@ For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An E
 
 You can find more background information on the paths and how to use them [here](https://github.com/victronenergy/venus/wiki/dbus).
 
-**Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Digital Input](#digital-input), [Energy Meter](#energy-meter), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi](#multi), [Pulsemeter](#pulsemeter), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
-**Ouput nodes:** [AC Charger Control](#ac-charger-control), [Charger Control](#charger-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi Control](#multi-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
+**Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Digital Input](#digital-input), [Energy Meter](#energy-meter), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi RS](#multi-rs), [Pulsemeter](#pulsemeter), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
+**Ouput nodes:** [AC Charger Control](#ac-charger-control), [Battery Monitor Control](#battery-monitor-control), [Charger Control](#charger-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi RS Control](#multi-rs-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
 # Input nodes
 
 The input nodes have two selectable inputs: the devices select and measurement select. The available options are dynamically updated based on the data that is actually available on the Venus device.
@@ -315,6 +315,7 @@ This node allows for monitoring the state of the battery.
 **Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
 **Mid-point voltage of the battery bank (V)**, dbus path: `/Dc/0/MidVoltage`, type _float_  
 **Mid-point deviation of the battery bank (%)**, dbus path: `/Dc/0/MidVoltageDeviation`, type _float_  
+**Battery power (W)**, dbus path: `/Dc/0/Power`, type _float_  
 **Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
 **Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Starter battery voltage (V)**, dbus path: `/Dc/1/Voltage`, type _float_  
@@ -447,6 +448,11 @@ This node allows for monitoring the state of the battery.
   - 1 - Active
 
 
+**Mode**, dbus path: `/Mode`, type _enum_  
+  - 3 - On
+  - 252 - Standby
+
+
 **Relay status**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
@@ -465,13 +471,14 @@ This node allows for monitoring the state of the battery.
   - 7 - Initializing (Wait bus voltage)
   - 8 - Initializing (Wait for lynx shunt)
   - 9 - Running
-  - 10 - Error (10)
-  - 11 - Unused (11)
+  - 10 - Error
+  - 11 - Unused
   - 12 - Shutdown
   - 13 - Slave updating
   - 14 - Standby
   - 15 - Going to run
   - 16 - Pre-charging
+  - 17 - Contactor check
 
 
 **System; batteries parallel (count)**, dbus path: `/System/BatteriesParallel`, type _float_  
@@ -495,7 +502,8 @@ This node allows for monitoring the state of the battery.
   - 1 - Enabled
 
 
-**Time to go (h)**, dbus path: `/TimeToGo`, type _float_  
+_For monitoring the state of the built-in contactor._
+**Time to go (s)**, dbus path: `/TimeToGo`, type _float_  
 
 
 ## DC Load
@@ -676,7 +684,8 @@ With this node it is possible to read the digital inputs from the Venus device. 
   - 6 - Smoke alarm
   - 7 - Fire alarm
   - 8 - CO2 alarm
-  - 9 - Generic input
+  - 9 - Generator
+  - 10 - Generic input
 
 
 
@@ -1232,7 +1241,7 @@ This is the motordrive input node. See https://bitbucket.org/oceanvolt/dbus_moto
 **Controller DC Voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
 
 
-## Multi
+## Multi RS
 
 This is the Multi RS input node.
 
@@ -1560,11 +1569,14 @@ With this node several settings can be read. Currently the focus is mainly on th
 **ESS max charge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxChargePercentage`, type _float_  
 **ESS max discharge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxDischargePercentage`, type _float_  
 **Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _integer_  
+_<ul><li>-1: No limit</li><li> &gt;=0: limited system feed-in</li></ul><p>Applies to DC-coupled and AC-coupled feed-in.</p>_
+**System name**, dbus path: `/Settings/SystemSetup/SystemName`, type _string_  
 **Grid limiting status**, dbus path: `/PvPowerLimiterActive`, type _enum_  
   - 0 - Feed-in limiting is inactive
   - 1 - Feed-in limiting is active
 
 
+_<p>Applies to both AC-coupled and DC-coupled limiting.</p>_
 
 
 ## Solar Charger
@@ -1790,7 +1802,7 @@ This input node takes is for retrieving information from the com.victronenergy.s
 
 
 **Battery temperature (C)**, dbus path: `/Dc/Battery/Temperature`, type _float_  
-**Battery Time to Go (h)**, dbus path: `/Dc/Battery/TimeToGo`, type _float_  
+**Battery Time to Go (s)**, dbus path: `/Dc/Battery/TimeToGo`, type _float_  
 **Battery voltage (V)**, dbus path: `/Dc/Battery/Voltage`, type _float_  
 **AC-Chargers - power (W)**, dbus path: `/Dc/Charger/Power`, type _integer_  
 **MPPTs - current (A)**, dbus path: `/Dc/Pv/Current`, type _float_  
@@ -1804,7 +1816,6 @@ This input node takes is for retrieving information from the com.victronenergy.s
 **Time generator (s)**, dbus path: `/Timers/TimeOnGenerator`, type _float_  
 **Time grid (s)**, dbus path: `/Timers/TimeOnGrid`, type _float_  
 **Time inverting (s)**, dbus path: `/Timers/TimeOnInverter`, type _float_  
-**System name**, dbus path: `/Settings/SystemSetup/SystemName`, type _string_  
 
 
 ## Tank Sensor
@@ -2184,6 +2195,17 @@ This node is for controlling the AC charger.
 
 
 
+## Battery Monitor Control
+
+Battery monitor output node, which can be used for controlling a Lynx Smart BMS.
+
+**Mode**, dbus path: `/Mode`, type _enum_  
+  - 3 - On
+  - 252 - Standby
+
+
+
+
 ## Charger Control
 
 This node allows for controlling a connected charger.
@@ -2246,6 +2268,7 @@ This node allows for controlling the Energy Storage System (ESS).
 
 **Max inverter power (W)**, dbus path: `/Settings/CGwacs/MaxDischargePower`, type _integer_  
 **Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _integer_  
+_<ul><li>-1: No limit</li><li> &gt;=0: limited system feed-in</li></ul><p>Applies to DC-coupled and AC-coupled feed-in.</p>_
 **Feed excess DC-coupled PV into grid**, dbus path: `/Settings/CGwacs/OvervoltageFeedIn`, type _enum_  
   - 0 - Don’t feed excess DC-tied PV into grid
   - 1 - Feed excess DC-tied PV into the grid
@@ -2311,7 +2334,7 @@ This node can be used for controlling the inverter.
 
 
 
-## Multi Control
+## Multi RS Control
 
 Multi RS output node.
 
@@ -2367,12 +2390,17 @@ The relays of the Venus device can be controled with this node. Make sure to set
   - 1 - Closed
 
 
-**Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay state**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
 
-**Relay state**, dbus path: `/Relay/0/State`, type _enum_  
+**Relay on the Multi RS**, dbus path: `/Relay/0/State`, type _enum_  
+  - 0 - Open
+  - 1 - Closed
+
+
+**Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
 
