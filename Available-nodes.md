@@ -3,8 +3,8 @@ For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An E
 
 You can find more background information on the paths and how to use them [here](https://github.com/victronenergy/venus/wiki/dbus).
 
-**Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Digital Input](#digital-input), [Energy Meter](#energy-meter), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi RS](#multi-rs), [Pulsemeter](#pulsemeter), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
-**Ouput nodes:** [AC Charger Control](#ac-charger-control), [Battery Monitor Control](#battery-monitor-control), [Charger Control](#charger-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi RS Control](#multi-rs-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
+**Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Digital Input](#digital-input), [Energy Meter](#energy-meter), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi RS](#multi-rs), [Pulsemeter](#pulsemeter), [Pump](#pump), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
+**Ouput nodes:** [AC Charger Control](#ac-charger-control), [Battery Monitor Control](#battery-monitor-control), [Charger Control](#charger-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi RS Control](#multi-rs-control), [Pump Control](#pump-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
 # Input nodes
 
 The input nodes have two selectable inputs: the devices select and measurement select. The available options are dynamically updated based on the data that is actually available on the Venus device.
@@ -1456,6 +1456,30 @@ This node is for obtaining information from a pulsemeter. In order to use this, 
 **Aggregate (measured value) (m3)**, dbus path: `/Aggregate`, type _float_  
 
 
+## Pump
+
+Node for getting pump information.
+
+**Pump State**, dbus path: `/State`, type _enum_  
+  - 0 - Stopped
+  - 1 - Running
+
+
+**Auto start enabled**, dbus path: `/Settings/Pump0/AutoStartEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Mode**, dbus path: `/Settings/Pump0/Mode`, type _enum_  
+  - 0 - Auto
+  - 1 - On
+  - 2 - Off
+
+
+**Start value (%)**, dbus path: `/Settings/Pump0/StartValue`, type _float_  
+**Stop value (%)**, dbus path: `/Settings/Pump0/StopValue`, type _float_  
+
+
 ## PV Inverter
 
 This node is for obtaining information from the PV inverter.
@@ -2347,6 +2371,25 @@ Multi RS output node.
   - 4 - Off
 
 
+
+
+## Pump Control
+
+Node for controlling a relay connected pump. In auto mode, the pump looks at the connected tank sensor levels for starting and stopping the pump.
+
+**Auto start enabled**, dbus path: `/Settings/Pump0/AutoStartEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Mode**, dbus path: `/Settings/Pump0/Mode`, type _enum_  
+  - 0 - Auto
+  - 1 - On
+  - 2 - Off
+
+
+**Start value (%)**, dbus path: `/Settings/Pump0/StartValue`, type _float_  
+**Stop value (%)**, dbus path: `/Settings/Pump0/StopValue`, type _float_  
 
 
 ## PV Inverter Control
