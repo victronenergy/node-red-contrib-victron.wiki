@@ -1,3 +1,69 @@
+<style>
+.red-ui-help dl.message-properties>dt {
+    white-space: normal;
+}
+</style>
+
+<script type="text/x-red" data-template-name="victron-client">
+</script>
+
+<script type="text/x-red" data-help-name="victron-client">
+    <p>
+        The Victron Energy Configuration Node is a common
+        node providing access to the system dbus for all
+        other nodes.
+
+        The Configuration Node is always automatically (re-)created.
+    </p>
+
+    <p>
+Like the Venus OS GUI, all of the Node-RED Victron Energy nodes
+read and write from and to the <i>dbus</i>. This means that selectable
+options are <strong>only available</strong> if they also exist on the
+dbus.
+    </p>
+
+    <p>
+As with other Node-RED nodes, Victron Energy nodes consist of input-
+and output nodes, where we consider the input to be fetchable information
+supplied from the dbus system. Output nodes can write to the dbus system
+and thus alter its settings.
+   </p>
+
+   <p>
+The source code of the Victron Energy nodes can be found <a 
+href="https://github.com/victronenergy/node-red-contrib-victron">here</a>.
+Please submit issues and feature requests to the issue tracker there.
+   </p>
+
+   <p>
+Questions can also be asked on the Victron Energy community:
+<a href="https://community.victronenergy.com/">https://community.victronenergy.com/</a>
+   </p>
+</script>
+
+<script type="text/javascript">
+    "use strict";
+
+    RED.nodes.registerType('victron-client', {
+        category: 'config',
+        color: '#a6bbcf',
+        defaults: {},
+        label: function label() {
+            return "Victron Energy Client";
+        },
+        hasUsers: false,
+        onpaletteremove: function onpaletteremove() {
+            RED.nodes.eachConfig(function (n) {
+                if (n.id === 'victron-client') RED.nodes.remove(n.id);
+            });
+            RED.nodes.dirty(true);
+        }
+        
+    });
+</script>
+
+<!-- # The rest of the file has been generated from services.json -->
 On this page you find and overview of _all_ possible services and measurements for the available nodes. The edit panel will only show items available in your system.
 For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An EasySolar-II GX has only one relay and thus will only show one.
 
@@ -502,7 +568,7 @@ This node allows for monitoring the state of the battery.
   - 1 - Enabled
 
 
-_For monitoring the state of the built-in contactor._
+_<p>For monitoring the state of the built-in contactor.</p>_
 **Time to go (s)**, dbus path: `/TimeToGo`, type _float_  
 
 
@@ -757,6 +823,8 @@ This node gives information on the energy storage system (ESS).
   - 3 - External control
 
 
+**Max charge power (W)**, dbus path: `/Settings/CGwacs/MaxChargePower`, type _integer_  
+_<p>Not used with DVCC.</p>_
 **Max inverter power (W)**, dbus path: `/Settings/CGwacs/MaxDischargePower`, type _integer_  
 **Feed excess DC-coupled PV into grid**, dbus path: `/Settings/CGwacs/OvervoltageFeedIn`, type _enum_  
   - 0 - Don’t feed excess DC-tied PV into grid
@@ -2290,6 +2358,8 @@ This node allows for controlling the Energy Storage System (ESS).
   - 3 - External control
 
 
+**Max charge power (W)**, dbus path: `/Settings/CGwacs/MaxChargePower`, type _integer_  
+_<p>Not used with DVCC.</p>_
 **Max inverter power (W)**, dbus path: `/Settings/CGwacs/MaxDischargePower`, type _integer_  
 **Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _integer_  
 _<ul><li>-1: No limit</li><li> &gt;=0: limited system feed-in</li></ul><p>Applies to DC-coupled and AC-coupled feed-in.</p>_
@@ -2481,7 +2551,8 @@ With this node several settings can be adjusted. Currently the focus is mainly o
 
 **ESS max charge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxChargePercentage`, type _float_  
 **ESS max discharge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxDischargePercentage`, type _float_  
-**ESS max discharge current (W)**, dbus path: `/Settings/CGwacs/MaxDischargePower`, type _float_  
+**ESS max charge power (W)**, dbus path: `/Settings/CGwacs/MaxChargePower`, type _float_  
+**ESS max discharge power (W)**, dbus path: `/Settings/CGwacs/MaxDischargePower`, type _float_  
 **Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _float_  
 **Feed excess DC-coupled PV into grid**, dbus path: `/Settings/CGwacs/OvervoltageFeedIn`, type _enum_  
   - 0 - Don’t feed excess DC-tied PV into grid
