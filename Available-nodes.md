@@ -2175,6 +2175,11 @@ Information from VE.Bus connected devices can be obtained with this node.
 **Energy Inverter to AcIn2 (kWh)**, dbus path: `/Energy/InverterToAcIn2`, type _float_  
 **Inverter To AcOut (kWh)**, dbus path: `/Energy/InverterToAcOut`, type _float_  
 **AcOut to Inverter (kWh)**, dbus path: `/Energy/OutToInverter`, type _float_  
+**ESS disable charge flag phase**, dbus path: `/Hub4/DisableCharge`, type _enum_  
+  - 0 - Charge allowed
+  - 1 - Charge disabled
+
+
 **Solar offset voltage**, dbus path: `/Hub4/FixSolarOffsetTo100mV`, type _enum_  
   - 0 - OvervoltageFeedIn uses 1V offset
   - 1 - OvervoltageFeedIn uses 0.1V offset
