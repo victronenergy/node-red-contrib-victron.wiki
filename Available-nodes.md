@@ -2208,7 +2208,7 @@ Output Nodes have the same options available, but the selectable _measurement_ o
 
 All output nodes should have the control value set in its incoming messages `msg.payload` property.
 
-![output nodes](https://github.com/victronenergy/node-red-contrib-victron/blob/master/documentation/images/edit-vebus-output.png)
+![output nodes](https://github.com/victronenergy/node-red-contrib-victron/blob/master/documentation/images/edit-relay-output.png)
 
 ## AC Charger Control
 
