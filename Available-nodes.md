@@ -1,4 +1,3 @@
-
 On this page you find and overview of _all_ possible services and measurements for the available nodes. The edit panel will only show items available in your system.
 For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An EasySolar-II GX has only one relay and thus will only show one.
 
@@ -871,7 +870,7 @@ See https://github.com/victronenergy/venus/wiki/dbus#fuelcell for more informati
 
 ## Generator
 
-Generator input node for relay controlled and Fischer Panda generators.In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the Venos OS GUI first.Also see here for more information.
+Generator input node for relay controlled and Fischer Panda generators.In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the (remote) console first.Also see here for more information.
 
 **Auto start enabled/disabled**, dbus path: `/AutoStartEnabled`, type _enum_  
   - 0 - Autostart disabled
@@ -1437,7 +1436,7 @@ This is the Multi RS input node.
   - 9 - Inverting
   - 10 - Power assist
   - 11 - Power supply
-  - 252 - Bulk protection
+  - 252 - External control
 
 
 **Switch position**, dbus path: `/Mode`, type _enum_  
@@ -1772,7 +1771,7 @@ Information from the Solar charger can be read with this node.
   - 7 - Equalize
   - 245 - Off
   - 247 - Equalize
-  - 252 - Ext. Control
+  - 252 - External Control
 
 
 **PV Power (W)**, dbus path: `/Yield/Power`, type _float_  
@@ -2097,6 +2096,11 @@ Information from VE.Bus connected devices can be obtained with this node.
   - 1 - Yes
 
 
+**Low cell voltage imminent**, dbus path: `/Bms/PreAlarm`, type _enum_  
+  - 0 - OK
+  - 1 - Pre-Alarm
+
+
 **Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
 **Temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
 **Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
@@ -2156,7 +2160,20 @@ Information from VE.Bus connected devices can be obtained with this node.
   - 9 - Inverting
   - 10 - Power assist
   - 11 - Power supply
-  - 252 - Bulk protect
+  - 252 - External control
+
+
+**Charge state**, dbus path: `/VebusChargeState`, type _enum_  
+  - 0 - Initialising
+  - 1 - Bulk
+  - 2 - Absorption
+  - 3 - Float
+  - 4 - Storage
+  - 5 - Absorb repeat
+  - 6 - Forced absorb
+  - 7 - Equalise
+  - 8 - Bulk stopped
+  - 9 - Unknown
 
 
 **VE.Bus Error**, dbus path: `/VebusError`, type _enum_  
@@ -2342,7 +2359,7 @@ With this node the EV charging station can be controlled.Note that you need to r
 
 ## GX Generator Control
 
-This node can be used for controlling a generator via the relay. In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the Venos OS GUI first.
+This node can be used for controlling a generator via the relay. In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the (remote) console first.
 
 **Auto start enabled/disabled**, dbus path: `/AutoStartEnabled`, type _enum_  
   - 0 - Autostart disabled
