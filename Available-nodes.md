@@ -1601,6 +1601,20 @@ With this node several settings can be read. Currently the focus is mainly on th
 **ESS max discharge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxDischargePercentage`, type _float_  
 **Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _integer_  
 _<ul><li>-1: No limit</li><li> &gt;=0: limited system feed-in</li></ul><p>Applies to DC-coupled and AC-coupled feed-in.</p>_
+**AC input 1 source (for VE.Bus inverter/chargers)**, dbus path: `/Settings/SystemSetup/AcInput1`, type _enum_  
+  - 0 - Unused
+  - 1 - Grid
+  - 2 - Genset
+  - 3 - Shore
+
+
+**AC input 2 source (for VE.Bus inverter/chargers)**, dbus path: `/Settings/SystemSetup/AcInput2`, type _enum_  
+  - 0 - Unused
+  - 1 - Grid
+  - 2 - Genset
+  - 3 - Shore
+
+
 **System name**, dbus path: `/Settings/SystemSetup/SystemName`, type _string_  
 **Grid limiting status**, dbus path: `/PvPowerLimiterActive`, type _enum_  
   - 0 - Feed-in limiting is inactive
@@ -2524,6 +2538,20 @@ With this node several settings can be adjusted. Currently the focus is mainly o
 **AC-coupled PV - grid feed in excess**, dbus path: `/Settings/CGwacs/PreventFeedback`, type _enum_  
   - 0 - Feed excess AC-tied PV into grid
   - 1 - Don’t feed excess AC-tied PV into the grid
+
+
+**AC input 1 source (for VE.Bus inverter/chargers)**, dbus path: `/Settings/SystemSetup/AcInput1`, type _enum_  
+  - 0 - Unused
+  - 1 - Grid
+  - 2 - Genset
+  - 3 - Shore
+
+
+**AC input 2 source (for VE.Bus inverter/chargers)**, dbus path: `/Settings/SystemSetup/AcInput2`, type _enum_  
+  - 0 - Unused
+  - 1 - Grid
+  - 2 - Genset
+  - 3 - Shore
 
 
 **Limit managed battery voltage (V DC)**, dbus path: `/Settings/SystemSetup/MaxChargeVoltage`, type _float_  
