@@ -15,6 +15,10 @@ The input nodes have two selectable inputs: the devices select and measurement s
 
 The measurement unit type is shown in the measurement label in brackets, e.g. Battery voltage (V). In case the data type is enumerated, an approppriate enum legend is shown below the selected option.
 
+If the data type is _float_, a dropdown for rounding the output appears.
+
+By default the node outputs its value every five seconds. If the only changes is checked, the node will only output on value changes.
+
 ![input nodes](https://github.com/victronenergy/node-red-contrib-victron/blob/master/documentation/images/edit-vebus-input.png)
 
 ## AC Charger
@@ -1087,6 +1091,7 @@ GPS information can be obtained with this node. For an example usage see the loc
 
 This node gives allows for monitoring the grid. See also energy meters accessoires.
 
+**Frequency (Hz)**, dbus path: `/Ac/Frequency`, type _float_  
 **Total Forward Energy (bought) (kWh)**, dbus path: `/Ac/Energy/Forward`, type _float_  
 **Total Reverse Energy (sold) (kWh)**, dbus path: `/Ac/Energy/Reverse`, type _float_  
 **L1 Current (A)**, dbus path: `/Ac/L1/Current`, type _float_  
@@ -1254,7 +1259,7 @@ This is the Multi RS input node.
 
 
 **Ac input 1 current limit (A)**, dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
-**Input frequency (Hz)**, dbus path: `/Ac/In/1/L1/F`, type _float_  
+**Input frequency phase 1 (Hz)**, dbus path: `/Ac/In/1/L1/F`, type _float_  
 **Input current phase 1 (A AC)**, dbus path: `/Ac/In/1/L1/I`, type _float_  
 **Input power phase 1 (W)**, dbus path: `/Ac/In/1/L1/P`, type _float_  
 **Input voltage phase 1 (V AC)**, dbus path: `/Ac/In/1/L1/V`, type _float_  
@@ -1280,7 +1285,7 @@ This is the Multi RS input node.
 
 
 **Phase count (count)**, dbus path: `/Ac/NumberOfPhases`, type _float_  
-**Output frequency (Hz)**, dbus path: `/Ac/Out/L1/F`, type _float_  
+**Output frequency phase 1 (Hz)**, dbus path: `/Ac/Out/L1/F`, type _float_  
 **Output current phase 1 (A AC)**, dbus path: `/Ac/Out/L1/I`, type _float_  
 **Output power phase 1 (W)**, dbus path: `/Ac/Out/L1/P`, type _float_  
 **Output voltage phase 1 (V AC)**, dbus path: `/Ac/Out/L1/V`, type _float_  
@@ -1878,7 +1883,7 @@ The input-tank node is for retrieving tank level sensor information.Also see the
 
 ## Temperature Sensor
 
-**input-temperature** node reads the temperate information from the dbus. This means that source of the temperature sensor can obtain its information from different sources (e.g. directly connected probe or Bluetooth connected Ruuvi tag).See the manual for information on connecting a temperature sensor.
+**input-temperature** node reads the temperate information from the dbus. This means that source of the temperature sensor can obtain its information from different sources (e.g. directly connected probe or Bluetooth connected Ruuvi tag).See the manual for information on connecting a temperature sensor.Tank sensors also expose temperature, so they can appear under the dropdown too.
 
 **Acceleration X (g)**, dbus path: `/AccelX`, type _float_  
 **Acceleration Y (g)**, dbus path: `/AccelY`, type _float_  
@@ -1919,17 +1924,17 @@ Information from VE.Bus connected devices can be obtained with this node.
 
 
 **Active input current limit (A)**, dbus path: `/Ac/ActiveIn/CurrentLimit`, type _float_  
-**Input frequency 1 (Hz)**, dbus path: `/Ac/ActiveIn/L1/F`, type _float_  
+**Input frequency phase 1 (Hz)**, dbus path: `/Ac/ActiveIn/L1/F`, type _float_  
 **Input current phase 1 (A)**, dbus path: `/Ac/ActiveIn/L1/I`, type _float_  
-**Input power 1 (W)**, dbus path: `/Ac/ActiveIn/L1/P`, type _float_  
+**Input power phase 1 (W)**, dbus path: `/Ac/ActiveIn/L1/P`, type _float_  
 **Input voltage phase 1 (VAC)**, dbus path: `/Ac/ActiveIn/L1/V`, type _float_  
-**Input frequency 2 (Hz)**, dbus path: `/Ac/ActiveIn/L2/F`, type _float_  
+**Input frequency phase 2 (Hz)**, dbus path: `/Ac/ActiveIn/L2/F`, type _float_  
 **Input current phase 2 (A)**, dbus path: `/Ac/ActiveIn/L2/I`, type _float_  
-**Input power 2 (W)**, dbus path: `/Ac/ActiveIn/L2/P`, type _float_  
+**Input power phase 2 (W)**, dbus path: `/Ac/ActiveIn/L2/P`, type _float_  
 **Input voltage phase 2 (VAC)**, dbus path: `/Ac/ActiveIn/L2/V`, type _float_  
-**Input frequency 3 (Hz)**, dbus path: `/Ac/ActiveIn/L3/F`, type _float_  
+**Input frequency phase 3 (Hz)**, dbus path: `/Ac/ActiveIn/L3/F`, type _float_  
 **Input current phase 3 (A)**, dbus path: `/Ac/ActiveIn/L3/I`, type _float_  
-**Input power 3 (W)**, dbus path: `/Ac/ActiveIn/L3/P`, type _float_  
+**Input power phase 3 (W)**, dbus path: `/Ac/ActiveIn/L3/P`, type _float_  
 **Input voltage phase 3 (VAC)**, dbus path: `/Ac/ActiveIn/L3/V`, type _float_  
 **Input 1 current limit (A)**, dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
 **Input 1 current limit is adjustable**, dbus path: `/Ac/In/1/CurrentLimitIsAdjustable`, type _enum_  
@@ -1944,15 +1949,15 @@ Information from VE.Bus connected devices can be obtained with this node.
 
 
 **Phase count**, dbus path: `/Ac/NumberOfPhases`, type _float_  
-**Output frequency (Hz)**, dbus path: `/Ac/Out/L1/F`, type _float_  
+**Output frequency phase 1 (Hz)**, dbus path: `/Ac/Out/L1/F`, type _float_  
 **Output current phase 1 (A)**, dbus path: `/Ac/Out/L1/I`, type _float_  
-**Output power 1 (W)**, dbus path: `/Ac/Out/L1/P`, type _float_  
+**Output power phase 1 (W)**, dbus path: `/Ac/Out/L1/P`, type _float_  
 **Output voltage phase 1 (VAC)**, dbus path: `/Ac/Out/L1/V`, type _float_  
 **Output current phase 2 (A)**, dbus path: `/Ac/Out/L2/I`, type _float_  
-**Output power 2 (W)**, dbus path: `/Ac/Out/L2/P`, type _float_  
+**Output power phase 2 (W)**, dbus path: `/Ac/Out/L2/P`, type _float_  
 **Output voltage phase 2 (VAC)**, dbus path: `/Ac/Out/L2/V`, type _float_  
 **Output current phase 3 (A)**, dbus path: `/Ac/Out/L3/I`, type _float_  
-**Output power 3 (W)**, dbus path: `/Ac/Out/L3/P`, type _float_  
+**Output power phase 3 (W)**, dbus path: `/Ac/Out/L3/P`, type _float_  
 **Output voltage phase 3 (VAC)**, dbus path: `/Ac/Out/L3/V`, type _float_  
 **AC input 1 ignored**, dbus path: `/Ac/State/IgnoreAcIn1`, type _enum_  
   - 0 - AC input not ignored
@@ -2216,7 +2221,7 @@ Information from VE.Bus connected devices can be obtained with this node.
 
 # Output nodes
 
-Output Nodes have the same options available, but the selectable _measurement_ only lists writable services. Additionally, the user can set an initial value to the service, which is sent whenever the flow is deployed.
+Output nodes have the same options available as input nodes, but the selectable _measurement_ only lists writable services. Additionally, the user can set an initial value to the service, which is sent whenever the flow is deployed.
 
 - **Device select** - lists all available devices
 - **Measurement select** - lists all available device-specific measurements
