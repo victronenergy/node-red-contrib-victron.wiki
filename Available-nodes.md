@@ -1104,7 +1104,7 @@ This node gives allows for monitoring the grid. See also energy meters accessoir
 **L2 Reverse energy (sold) (kWh)**, dbus path: `/Ac/L2/Energy/Reverse`, type _float_  
 **L2 Power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
 **L2 Voltage (V)**, dbus path: `/Ac/L2/Voltage`, type _float_  
-**L2 Current (A)**, dbus path: `/Ac/L3/Current`, type _float_  
+**L3 Current (A)**, dbus path: `/Ac/L3/Current`, type _float_  
 **L3 Forward energy (bought) (kWh)**, dbus path: `/Ac/L3/Energy/Forward`, type _float_  
 **L3 Reverse energy (sold) (kWh)**, dbus path: `/Ac/L3/Energy/Reverse`, type _float_  
 **L3 Power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
