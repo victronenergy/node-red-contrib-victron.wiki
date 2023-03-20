@@ -732,7 +732,7 @@ This node gives information on the energy storage system (ESS).
   - 1 - Yes
 
 
-**VE.Bus Reset**, dbus path: `/SystemReset`, type _enum_  
+**VE.Bus system restart**, dbus path: `/SystemReset`, type _enum_  
   - 0 - No
   - 1 - Yes
 
