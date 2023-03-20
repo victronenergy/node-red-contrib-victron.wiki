@@ -789,11 +789,17 @@ The EV charger input node is for reading from the EV Charging Station.Also see h
 **Total power (W)**, dbus path: `/Ac/Power`, type _float_  
 **Charging time (seconds)**, dbus path: `/ChargingTime`, type _float_  
 **Charge current (A)**, dbus path: `/Current`, type _float_  
+**Display**, dbus path: `/EnableDisplay`, type _enum_  
+  - 0 - Locked
+  - 1 - Unlocked
+
+
 **Firmware version**, dbus path: `/FirmwareVersion`, type _float_  
 **Maximum charge current (A)**, dbus path: `/MaxCurrent`, type _float_  
 **Mode**, dbus path: `/Mode`, type _enum_  
   - 0 - Manual
   - 1 - Auto
+  - 2 - Schedule
 
 
 **Model**, dbus path: `/Model`, type _float_  
@@ -2356,10 +2362,16 @@ _<ul><li>-1: No limit</li><li> &gt;=0: limited system feed-in</li></ul><p>Applie
 
 With this node the EV charging station can be controlled.Note that you need to refresh the website of the EV charger in order to see the changed settings there.
 
+**Display**, dbus path: `/EnableDisplay`, type _enum_  
+  - 0 - Locked
+  - 1 - Unlocked
+
+
 **Maximum charge current (A)**, dbus path: `/MaxCurrent`, type _float_  
 **Mode**, dbus path: `/Mode`, type _enum_  
   - 0 - Manual
   - 1 - Auto
+  - 2 - Schedule
 
 
 **Position**, dbus path: `/Position`, type _enum_  
