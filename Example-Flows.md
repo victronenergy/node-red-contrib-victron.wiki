@@ -201,11 +201,7 @@ Knowing what solar yield is expected in advance allows you to make decisions on 
 
 It uses [this subflow](https://flows.nodered.org/flow/d83d3224f241ec4abf6f9f119bbee9cc) for creating an extra node, which makes it easy to configure.
 
-```
-
 ## Threshold control
-
-
 
 The following example has been take from the [webinar](https://www.youtube.com/watch?v=8ceMtBo3orMhttps://www.youtube.com/watch?v=8ceMtBo3orM&t=552s). 
 
