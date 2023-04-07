@@ -203,7 +203,15 @@ It uses [this subflow](https://flows.nodered.org/flow/d83d3224f241ec4abf6f9f119b
 
 ## Threshold control
 
+<img width="841" alt="image" src="https://user-images.githubusercontent.com/3098947/230566177-613119f3-9bdd-4ad2-a407-45227111a90b.png">
+
 The following example has been take from the [webinar](https://www.youtube.com/watch?v=8ceMtBo3orMhttps://www.youtube.com/watch?v=8ceMtBo3orM&t=552s). 
+
+The input is connected to the _Battery Voltage_, but can be overridden via the _Manual input_ slider, once the _Manual switch_ is selected.
+
+The logic is that the _Output State_ will switch on when the input is larger than the _ON Threshold_. And it will switch off again when the input is lower than the _OFF Threshold_. Before switching on and off, it will first wait for _ON / OFF delay_.
+
+The layout of this page is controlled via the CSS Template node.
 
 It uses the a few extra modules, which need to be added to the palette first:
 - `node-red-dashboard`
