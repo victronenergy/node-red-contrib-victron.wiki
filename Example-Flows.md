@@ -256,7 +256,7 @@ The json flow:
 ![Messages at regular intervals](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/messages-at-regular-intervals.png)
 
 The Victron input nodes send out a message on each value change. If the ‘only
-changes’ checkbox is set, this will be all output of the node. If the “only
+changes’ checkbox is set, this will be the only output of the node. If the “only
 changes” checkbox is not set, the node also sends out the current value each 5
 seconds.
 
