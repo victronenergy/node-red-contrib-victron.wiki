@@ -250,3 +250,36 @@ The json flow:
 ```
 [{"id":"854cb9223eb1d95f","type":"eskomsepush","z":"7095b9db2dd9e047","name":"","licensekey":"","area":"capetown-3-helderbergvillage","statusselect":"capetown","test":false,"x":250,"y":220,"wires":[["685df7425884177e"],[]]},{"id":"685df7425884177e","type":"switch","z":"7095b9db2dd9e047","name":"Stage","property":"stage","propertyType":"msg","rules":[{"t":"eq","v":"1","vt":"str"},{"t":"eq","v":"2","vt":"str"},{"t":"eq","v":"3","vt":"str"},{"t":"eq","v":"4","vt":"str"},{"t":"eq","v":"5","vt":"str"},{"t":"eq","v":"6","vt":"str"},{"t":"eq","v":"7","vt":"str"},{"t":"eq","v":"8","vt":"str"},{"t":"else"}],"checkall":"true","repair":false,"outputs":9,"x":430,"y":220,"wires":[["d52bbef6b535646e"],["d52bbef6b535646e"],["9a6d3dab537b880f"],["f1c3df4e680f41a6"],["02a4b5afeb44828f"],["a4c5cec636c88ea4"],["a5f3427bd40f7aa1"],["a5f3427bd40f7aa1"],["c80133f055cc326a"]],"inputLabels":["EskomSePush API"],"outputLabels":["stage 1","stage 2","stage 3","stage 4","stage 5","stage 6","stage 7","stage 8","otherwise"]},{"id":"9a6d3dab537b880f","type":"change","z":"7095b9db2dd9e047","name":"60%","rules":[{"t":"set","p":"payload","pt":"msg","to":"60","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":140,"wires":[["c7e0a8b8221196b2"]]},{"id":"02a4b5afeb44828f","type":"change","z":"7095b9db2dd9e047","name":"80%","rules":[{"t":"set","p":"payload","pt":"msg","to":"80","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":220,"wires":[["c7e0a8b8221196b2"]]},{"id":"a5f3427bd40f7aa1","type":"change","z":"7095b9db2dd9e047","name":"100%","rules":[{"t":"set","p":"payload","pt":"msg","to":"100","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":300,"wires":[["c7e0a8b8221196b2"]]},{"id":"d811aee571fa6d6b","type":"victron-output-settings","z":"7095b9db2dd9e047","service":"com.victronenergy.settings","path":"/Settings/CGwacs/BatteryLife/MinimumSocLimit","serviceObj":{"service":"com.victronenergy.settings","name":"Venus settings"},"pathObj":{"path":"/Settings/CGwacs/BatteryLife/MinimumSocLimit","type":"float","name":"ESS Minimum SoC (unless grid fails) (%)","writable":true},"name":"","onlyChanges":false,"x":1030,"y":200,"wires":[]},{"id":"a4c5cec636c88ea4","type":"change","z":"7095b9db2dd9e047","name":"90%","rules":[{"t":"set","p":"payload","pt":"msg","to":"90","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":260,"wires":[["c7e0a8b8221196b2"]]},{"id":"f1c3df4e680f41a6","type":"change","z":"7095b9db2dd9e047","name":"70%","rules":[{"t":"set","p":"payload","pt":"msg","to":"70","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":180,"wires":[["c7e0a8b8221196b2"]]},{"id":"d52bbef6b535646e","type":"change","z":"7095b9db2dd9e047","name":"50%","rules":[{"t":"set","p":"payload","pt":"msg","to":"50","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":100,"wires":[["c7e0a8b8221196b2"]]},{"id":"c80133f055cc326a","type":"change","z":"7095b9db2dd9e047","name":"30%","rules":[{"t":"set","p":"payload","pt":"msg","to":"30","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":340,"wires":[["c7e0a8b8221196b2"]]},{"id":"c7e0a8b8221196b2","type":"junction","z":"7095b9db2dd9e047","x":760,"y":200,"wires":[["d811aee571fa6d6b"]]}]
 ```
+
+## Only messages at regular intervals
+
+![Messages at regular intervals](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/messages-at-regular-intervals.png)
+
+The Victron input nodes send out a message on each value change. If the ‘only
+changes’ checkbox is set, this will be all output of the node. If the “only
+changes” checkbox is not set, the node also sends out the current value each 5
+seconds.
+
+In some cases you want more control and use the latest value on a regular
+interval. This can be quite easily acchieved by using the default Node-RED
+nodes.
+
+![Change node context store](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/change-node-context-store.png)
+
+First part is to store the value to the context by using a change node. In
+the edit panel, store the `msg.payload` to a variable under `flow.` (or
+`global.`). The rest of the naming is up to you, you can use dots to make
+an object of the context.
+
+![Inject node context read](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/inject-node-context-read.png)
+
+![Inject node regular intervals](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/inject-node-regular-intervals.png)
+
+Then use an inject node to inject that stored value at regular intervals.
+
+```
+[{"id":"c14d18fb2f366c41","type":"tab","label":"Rate limiting","disabled":false,"info":"","env":[]},{"id":"91a991fc4b0752ef","type":"victron-input-temperature","z":"c14d18fb2f366c41","service":"com.victronenergy.temperature/34","path":"/Temperature","serviceObj":{"service":"com.victronenergy.temperature/34","name":"First floor"},"pathObj":{"path":"/Temperature","type":"float","name":"Temperature (C)"},"name":"Temperature - First floor","onlyChanges":true,"roundValues":"2","x":240,"y":160,"wires":[["0947ba020ecad313"]]},{"id":"0947ba020ecad313","type":"change","z":"c14d18fb2f366c41","name":"","rules":[{"t":"set","p":"temperature.firstfloor","pt":"flow","to":"payload","tot":"msg"}],"action":"","property":"","from":"","to":"","reg":false,"x":500,"y":160,"wires":[[]]},{"id":"8e786c64b42c188f","type":"inject","z":"c14d18fb2f366c41","name":"","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"60","crontab":"","once":true,"onceDelay":0.1,"topic":"","payload":"temperature.firstfloor","payloadType":"flow","x":280,"y":220,"wires":[["78c40d303c6084d2"]]},{"id":"78c40d303c6084d2","type":"debug","z":"c14d18fb2f366c41","name":"debug 1","active":true,"tosidebar":true,"console":false,"tostatus":false,"complete":"false","statusVal":"","statusType":"auto","x":540,"y":220,"wires":[]}]
+```
+
+Further reading/references:
+- [Working with Context](https://nodered.org/docs/user-guide/context)
