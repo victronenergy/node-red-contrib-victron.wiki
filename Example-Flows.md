@@ -253,7 +253,7 @@ The json flow:
 
 ## Only messages at regular intervals
 
-![Messages at regular intervals](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/messages-at-regular-intervals.png)
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/messages-at-regular-intervals.png" alt="Messages at regular intervals" width=50% height=50%>
 
 The Victron input nodes send out a message on each value change. If the ‘only
 changes’ checkbox is set, this will be the only output of the node. If the “only
@@ -264,16 +264,16 @@ In some cases you want more control and use the latest value on a regular
 interval. This can be quite easily acchieved by using the default Node-RED
 nodes.
 
-![Change node context store](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/change-node-context-store.png)
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/change-node-context-store.png" alt="Change node context store" width=50% height=50%>
 
 First part is to store the value to the context by using a change node. In
 the edit panel, store the `msg.payload` to a variable under `flow.` (or
 `global.`). The rest of the naming is up to you, you can use dots to make
 an object of the context.
 
-![Inject node context read](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/inject-node-context-read.png)
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/inject-node-context-read.png" alt="Inject node context read" width=50% height=50%>
 
-![Inject node regular intervals](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/inject-node-regular-intervals.png)
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/inject-node-regular-intervals.png" alt="Inject node regular intervals" width=50% height=50%>
 
 Then use an inject node to inject that stored value at regular intervals.
 
