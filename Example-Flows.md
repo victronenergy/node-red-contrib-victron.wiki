@@ -290,7 +290,7 @@ Further reading/references:
 The following flow creates a Generator auto start flow that checks daily at 18.00 if
 the SOC is below 50%. If that is the case, the generator will run for 45 minutes. If
 the SOC is above 50%, the second output will trigger, resulting in no action.  
-<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator.png" alt="Flow: generator" width=50% height=50%>
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator.png" alt="Flow: generator" width="90%">
 
 To zoom in on some of the aspects. The SOC is stored in a context, using the change
 node, saving the SOC in `flow.SOC`.  
