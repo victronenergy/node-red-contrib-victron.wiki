@@ -283,3 +283,34 @@ Then use an inject node to inject that stored value at regular intervals.
 
 Further reading/references:
 - [Working with Context](https://nodered.org/docs/user-guide/context)
+![Store SOC]()
+
+## Run generator at certain time when SOC is below 50%
+
+The following flow creates a Generator auto start flow that checks daily at 18.00 if
+the SOC is below 50%. If that is the case, the generator will run for 45 minutes. If
+the SOC is above 50%, the second output will trigger, resulting in no action.  
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator.png" alt="Flow: generator" width=50% height=50%>
+
+To zoom in on some of the aspects. The SOC is stored in a context, using the change
+node, saving the SOC in `flow.SOC`.  
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator-store-soc.png" alt="Change node: Store SOC" width="476">
+
+
+The inject node runs every day at 18.00, injecting a timestamp.  
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator-inject.png" alt="Inject node: run at specific time" width="462">
+
+The switch node compares the stored SOC being less than 50%. If so, it outputs to
+output 1.  
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator-switch.png" alt="Switch node: check 50%" width="479">
+
+The trigger node outputs a `1` first, starting the generator. After 45 minutes, it
+outputs a `0` to stop the generator again.  
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator-trigger.png" alt="Trigger node: run for 45 minutes" width="479">
+
+The flow:
+```
+[{"id":"cf9d688b7ae528a7","type":"inject","z":"2cbcdd20e4e45c73","name":"Start generator daily at 18.00","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"00 18 * * *","once":false,"onceDelay":0.1,"topic":"Start generator","payload":"","payloadType":"date","x":230,"y":220,"wires":[["3788e2040212ca78"]]},{"id":"6f5910b8ec1ace37","type":"victron-input-battery","z":"2cbcdd20e4e45c73","service":"com.victronenergy.battery/277","path":"/Soc","serviceObj":{"service":"com.victronenergy.battery/277","name":"SmartShunt BlCI v3"},"pathObj":{"path":"/Soc","type":"float","name":"State of charge (%)"},"name":"","onlyChanges":false,"roundValues":"1","x":240,"y":160,"wires":[["3039a8bf46712c06"]]},{"id":"3039a8bf46712c06","type":"change","z":"2cbcdd20e4e45c73","name":"Store SOC","rules":[{"t":"set","p":"SOC","pt":"flow","to":"payload","tot":"msg"}],"action":"","property":"","from":"","to":"","reg":false,"x":510,"y":160,"wires":[[]]},{"id":"3788e2040212ca78","type":"switch","z":"2cbcdd20e4e45c73","name":"Start if SOC is <= 50 %","property":"SOC","propertyType":"flow","rules":[{"t":"lte","v":"50","vt":"num"},{"t":"else"}],"checkall":"true","repair":false,"outputs":2,"x":510,"y":220,"wires":[["38217b011e840726"],[]],"outputLabels":["Start generator","Do not start generator"]},{"id":"f47d5fae60134d8f","type":"victron-output-generator","z":"2cbcdd20e4e45c73","service":"com.victronenergy.generator/0","path":"/ManualStart","serviceObj":{"service":"com.victronenergy.generator/0","name":"Generator start/stop"},"pathObj":{"path":"/ManualStart","type":"enum","name":"Manual Start","enum":{"0":"Stop generator","1":"Start generator"},"writable":true},"initial":"","name":"","onlyChanges":false,"x":1020,"y":200,"wires":[]},{"id":"38217b011e840726","type":"trigger","z":"2cbcdd20e4e45c73","name":"Run for 45 minutes","op1":"1","op2":"0","op1type":"num","op2type":"num","duration":"45","extend":false,"overrideDelay":false,"units":"min","reset":"","bytopic":"all","topic":"topic","outputs":1,"x":750,"y":200,"wires":[["f47d5fae60134d8f"]]}]
+```
+
+Based on a question on [community](https://community.victronenergy.com/questions/212088/help-to-create-generator-auto-start-flow.html).
