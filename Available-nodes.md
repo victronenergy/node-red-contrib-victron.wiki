@@ -261,7 +261,7 @@ This node allows for monitoring the state of the battery.
   - 2 - Alarm
 
 
-**Internal error alarm**, dbus path: `/Alarms/InternalFailure`, type _enum_  
+**Internal failure**, dbus path: `/Alarms/InternalFailure`, type _enum_  
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
@@ -739,7 +739,111 @@ This node gives information on the energy storage system (ESS).
 
 **Grid set-point (W)**, dbus path: `/Settings/CGwacs/AcPowerSetPoint`, type _integer_  
 **Minimum Discharge SOC (%)**, dbus path: `/Settings/CGwacs/BatteryLife/MinimumSocLimit`, type _integer_  
-**Active SOC limit (%)**, dbus path: `/Settings/CGwacs/BatteryLife/SocLimit`, type _integer_  
+**Schedule 1: Self-consumption above limit**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/AllowDischarge`, type _enum_  
+  - 0 - Yes
+  - 1 - No
+
+
+**Schedule 1: Day**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Day`, type _enum_  
+  - 0 - Sunday
+  - 1 - Monday
+  - 2 - Tuesday
+  - 3 - Wednesday
+  - 4 - Thursday
+  - 5 - Friday
+  - 6 - Saturday
+  - 7 - Every day
+  - 8 - Weekdays
+  - 9 - Weekends
+
+
+**Schedule 1: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Duration`, type _integer_  
+**Schedule 1: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Soc`, type _integer_  
+**Schedule 1: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Start`, type _integer_  
+**Schedule 2: Self-consumption above limit**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/AllowDischarge`, type _enum_  
+  - 0 - Yes
+  - 1 - No
+
+
+**Schedule 2: Day**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Day`, type _enum_  
+  - 0 - Sunday
+  - 1 - Monday
+  - 2 - Tuesday
+  - 3 - Wednesday
+  - 4 - Thursday
+  - 5 - Friday
+  - 6 - Saturday
+  - 7 - Every day
+  - 8 - Weekdays
+  - 9 - Weekends
+
+
+**Schedule 2: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Duration`, type _integer_  
+**Schedule 2: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Soc`, type _integer_  
+**Schedule 2: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Start`, type _integer_  
+**Schedule 3: Self-consumption above limit**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/AllowDischarge`, type _enum_  
+  - 0 - Yes
+  - 1 - No
+
+
+**Schedule 3: Day**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Day`, type _enum_  
+  - 0 - Sunday
+  - 1 - Monday
+  - 2 - Tuesday
+  - 3 - Wednesday
+  - 4 - Thursday
+  - 5 - Friday
+  - 6 - Saturday
+  - 7 - Every day
+  - 8 - Weekdays
+  - 9 - Weekends
+
+
+**Schedule 3: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Duration`, type _integer_  
+**Schedule 3: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Soc`, type _integer_  
+**Schedule 3: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Start`, type _integer_  
+**Schedule 4: Self-consumption above limit**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/AllowDischarge`, type _enum_  
+  - 0 - Yes
+  - 1 - No
+
+
+**Schedule 4: Day**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Day`, type _enum_  
+  - 0 - Sunday
+  - 1 - Monday
+  - 2 - Tuesday
+  - 3 - Wednesday
+  - 4 - Thursday
+  - 5 - Friday
+  - 6 - Saturday
+  - 7 - Every day
+  - 8 - Weekdays
+  - 9 - Weekends
+
+
+**Schedule 4: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Duration`, type _integer_  
+**Schedule 4: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Soc`, type _integer_  
+**Schedule 4: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Start`, type _integer_  
+**Schedule 5: Self-consumption above limit**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/AllowDischarge`, type _enum_  
+  - 0 - Yes
+  - 1 - No
+
+
+**Schedule 5: Day**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Day`, type _enum_  
+  - 0 - Sunday
+  - 1 - Monday
+  - 2 - Tuesday
+  - 3 - Wednesday
+  - 4 - Thursday
+  - 5 - Friday
+  - 6 - Saturday
+  - 7 - Every day
+  - 8 - Weekdays
+  - 9 - Weekends
+
+
+**Schedule 5: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Duration`, type _integer_  
+**Schedule 5: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Soc`, type _integer_  
+**Schedule 5: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Start`, type _integer_  
 **ESS state**, dbus path: `/Settings/CGwacs/BatteryLife/State`, type _enum_  
   - 1 - BatteryLife enabled (GUI controlled)
   - 2 - Optimized Mode /w BatteryLife: self consumption
@@ -776,6 +880,7 @@ _<p>Not used with DVCC.</p>_
 
 **DVCC Charge current limit (A)**, dbus path: `/Settings/SystemSetup/MaxChargeCurrent`, type _float_  
 **DVCC Maximum charge voltage (V)**, dbus path: `/Settings/SystemSetup/MaxChargeVoltage`, type _float_  
+**Active SOC limit (%)**, dbus path: `/Control/ActiveSocLimit`, type _integer_  
 
 
 ## EV Charger
@@ -1602,7 +1707,6 @@ This node is for obtaining information from the PV inverter.
 
 With this node several settings can be read. Currently the focus is mainly on the Carlo Gavazzi Wired AC Sensors (cgwacs).
 
-**ESS active SoC (read only) (%)**, dbus path: `/Settings/CGwacs/BatteryLife/SocLimit`, type _float_  
 **ESS max charge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxChargePercentage`, type _float_  
 **ESS max discharge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxDischargePercentage`, type _float_  
 **Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _integer_  
@@ -1842,6 +1946,7 @@ This input node takes is for retrieving information from the com.victronenergy.s
 **PV - AC-coupled on output L3 (W)**, dbus path: `/Ac/PvOnOutput/L3/Power`, type _float_  
 **PV - AC-coupled on output Number Of Phases**, dbus path: `/Ac/PvOnOutput/NumberOfPhases`, type _integer_  
 **Buzzer State**, dbus path: `/Buzzer/State`, type _float_  
+**ESS active SOC limit (%)**, dbus path: `/Control/ActiveSocLimit`, type _integer_  
 **Battery Consumed Amphours (Ah)**, dbus path: `/Dc/Battery/ConsumedAmphours`, type _float_  
 **Battery current (A)**, dbus path: `/Dc/Battery/Current`, type _float_  
 **Battery Power (W)**, dbus path: `/Dc/Battery/Power`, type _float_  
@@ -2319,6 +2424,111 @@ This node allows for controlling the Energy Storage System (ESS).
 **Maximum overvoltage feed-in power L3 (W)**, dbus path: `/Hub4/L3/MaxFeedInPower`, type _integer_  
 **Grid set-point (W)**, dbus path: `/Settings/CGwacs/AcPowerSetPoint`, type _integer_  
 **Minimum Discharge SOC (%)**, dbus path: `/Settings/CGwacs/BatteryLife/MinimumSocLimit`, type _integer_  
+**Schedule 1: Self-consumption above limit**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/AllowDischarge`, type _enum_  
+  - 0 - Yes
+  - 1 - No
+
+
+**Schedule 1: Day**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Day`, type _enum_  
+  - 0 - Sunday
+  - 1 - Monday
+  - 2 - Tuesday
+  - 3 - Wednesday
+  - 4 - Thursday
+  - 5 - Friday
+  - 6 - Saturday
+  - 7 - Every day
+  - 8 - Weekdays
+  - 9 - Weekends
+
+
+**Schedule 1: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Duration`, type _integer_  
+**Schedule 1: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Soc`, type _integer_  
+**Schedule 1: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Start`, type _integer_  
+**Schedule 2: Self-consumption above limit**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/AllowDischarge`, type _enum_  
+  - 0 - Yes
+  - 1 - No
+
+
+**Schedule 2: Day**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Day`, type _enum_  
+  - 0 - Sunday
+  - 1 - Monday
+  - 2 - Tuesday
+  - 3 - Wednesday
+  - 4 - Thursday
+  - 5 - Friday
+  - 6 - Saturday
+  - 7 - Every day
+  - 8 - Weekdays
+  - 9 - Weekends
+
+
+**Schedule 2: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Duration`, type _integer_  
+**Schedule 2: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Soc`, type _integer_  
+**Schedule 2: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Start`, type _integer_  
+**Schedule 3: Self-consumption above limit**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/AllowDischarge`, type _enum_  
+  - 0 - Yes
+  - 1 - No
+
+
+**Schedule 3: Day**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Day`, type _enum_  
+  - 0 - Sunday
+  - 1 - Monday
+  - 2 - Tuesday
+  - 3 - Wednesday
+  - 4 - Thursday
+  - 5 - Friday
+  - 6 - Saturday
+  - 7 - Every day
+  - 8 - Weekdays
+  - 9 - Weekends
+
+
+**Schedule 3: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Duration`, type _integer_  
+**Schedule 3: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Soc`, type _integer_  
+**Schedule 3: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Start`, type _integer_  
+**Schedule 4: Self-consumption above limit**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/AllowDischarge`, type _enum_  
+  - 0 - Yes
+  - 1 - No
+
+
+**Schedule 4: Day**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Day`, type _enum_  
+  - 0 - Sunday
+  - 1 - Monday
+  - 2 - Tuesday
+  - 3 - Wednesday
+  - 4 - Thursday
+  - 5 - Friday
+  - 6 - Saturday
+  - 7 - Every day
+  - 8 - Weekdays
+  - 9 - Weekends
+
+
+**Schedule 4: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Duration`, type _integer_  
+**Schedule 4: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Soc`, type _integer_  
+**Schedule 4: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Start`, type _integer_  
+**Schedule 5: Self-consumption above limit**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/AllowDischarge`, type _enum_  
+  - 0 - Yes
+  - 1 - No
+
+
+**Schedule 5: Day**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Day`, type _enum_  
+  - 0 - Sunday
+  - 1 - Monday
+  - 2 - Tuesday
+  - 3 - Wednesday
+  - 4 - Thursday
+  - 5 - Friday
+  - 6 - Saturday
+  - 7 - Every day
+  - 8 - Weekdays
+  - 9 - Weekends
+
+
+**Schedule 5: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Duration`, type _integer_  
+**Schedule 5: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Soc`, type _integer_  
+**Schedule 5: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Start`, type _integer_  
 **ESS state**, dbus path: `/Settings/CGwacs/BatteryLife/State`, type _enum_  
   - 1 - BatteryLife enabled (GUI controlled)
   - 2 - Optimized Mode /w BatteryLife: self consumption
@@ -2625,6 +2835,7 @@ This output node is for writing to VE.Bus connected devices.
   - 4 - Off
 
 
+_<p>Note that <tt>/ModeIsAdjustable</tt> needs to be set to 1.</p> _
 **Disable PV inverter**, dbus path: `/PvInverter/Disable`, type _enum_  
   - 0 - No
   - 1 - Yes
