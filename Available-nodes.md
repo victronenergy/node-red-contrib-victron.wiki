@@ -5,6 +5,7 @@ You can find more background information on the paths and how to use them [here]
 
 **Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Digital Input](#digital-input), [Energy Meter](#energy-meter), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi RS](#multi-rs), [Pulsemeter](#pulsemeter), [Pump](#pump), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
 **Ouput nodes:** [AC Charger Control](#ac-charger-control), [Battery Monitor Control](#battery-monitor-control), [Charger Control](#charger-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi RS Control](#multi-rs-control), [Pump Control](#pump-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
+If there are services and paths not covered by the above nodes, there are also 2 [custom nodes](#custom_nodes) that allow you to read from and write to all found dbus services and paths.
 # Input nodes
 
 The input nodes have two selectable inputs: the devices select and measurement select. The available options are dynamically updated based on the data that is actually available on the Venus device.
@@ -40,13 +41,13 @@ The AC charger can be read with this node.
 
 
 **Output 1 - current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-**Output 1 - temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Output 1 - temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
 **Output 1 - voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Output 2 - current (A)**, dbus path: `/Dc/1/Current`, type _float_  
-**Battery 1 temperature (C)**, dbus path: `/Dc/1/Temperature`, type _float_  
+**Battery 1 temperature (°C)**, dbus path: `/Dc/1/Temperature`, type _float_  
 **Output 2 - voltage (V)**, dbus path: `/Dc/1/Voltage`, type _float_  
 **Output 3 - current (A)**, dbus path: `/Dc/2/Current`, type _float_  
-**Battery 2 temperature (C)**, dbus path: `/Dc/2/Temperature`, type _float_  
+**Battery 2 temperature (°C)**, dbus path: `/Dc/2/Temperature`, type _float_  
 **Output 3 - voltage (V)**, dbus path: `/Dc/2/Voltage`, type _float_  
 **Error**, dbus path: `/ErrorCode`, type _enum_  
   - 0 - No error
@@ -153,9 +154,9 @@ This node allows for monitoring the state of BMVs configured in Monitor Mode and
   - 2 - Alarm
 
 
-**Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-**Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
-**Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Battery voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Auxiliary voltage (V DC)**, dbus path: `/Dc/1/Voltage`, type _float_  
 **Engine speed (RPM)**, dbus path: `/Engine/Speed`, type _float_  
 **Alternator error code**, dbus path: `/ErrorCode`, type _enum_  
@@ -316,12 +317,12 @@ This node allows for monitoring the state of the battery.
 
 **Capacity (Ah)**, dbus path: `/Capacity`, type _float_  
 **Consumed Amphours (Ah)**, dbus path: `/ConsumedAmphours`, type _float_  
-**Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
 **Mid-point voltage of the battery bank (V)**, dbus path: `/Dc/0/MidVoltage`, type _float_  
 **Mid-point deviation of the battery bank (%)**, dbus path: `/Dc/0/MidVoltageDeviation`, type _float_  
 **Battery power (W)**, dbus path: `/Dc/0/Power`, type _float_  
-**Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
-**Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Battery voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Starter battery voltage (V)**, dbus path: `/Dc/1/Voltage`, type _float_  
 **Diagnostics; 1st last error**, dbus path: `/Diagnostics/LastErrors/1/Error`, type _enum_  
   - 0 - No error
@@ -488,11 +489,11 @@ This node allows for monitoring the state of the battery.
 **System; batteries parallel (count)**, dbus path: `/System/BatteriesParallel`, type _float_  
 **System; batteries series (count)**, dbus path: `/System/BatteriesSeries`, type _float_  
 **System; ID of module with highest cell voltage**, dbus path: `/System/MaxVoltageCellId`, type _string_  
-**Maximum cell temperature (Degrees celsius)**, dbus path: `/System/MaxCellTemperature`, type _float_  
+**Maximum cell temperature (°C)**, dbus path: `/System/MaxCellTemperature`, type _float_  
 **System; maximum cell voltage (V DC)**, dbus path: `/System/MaxCellVoltage`, type _float_  
 **System; ID of module with highest cell temperature**, dbus path: `/System/MaxTemperatureCellId`, type _string_  
 **System; ID of module with lowest cell voltage**, dbus path: `/System/MinVoltageCellId`, type _string_  
-**Minimum cell temperature (Degrees celsius)**, dbus path: `/System/MinCellTemperature`, type _float_  
+**Minimum cell temperature (°C)**, dbus path: `/System/MinCellTemperature`, type _float_  
 **System; minimum cell voltage (V DC)**, dbus path: `/System/MinCellVoltage`, type _float_  
 **System; ID of module with lowest cell temperature**, dbus path: `/System/MinTemperatureCellId`, type _string_  
 **System; number of batteries (count)**, dbus path: `/System/NrOfBatteries`, type _float_  
@@ -544,9 +545,9 @@ This node allows for monitoring the state of BMVs configured in Monitor Mode and
   - 2 - Alarm
 
 
-**Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-**Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
-**Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Battery voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Starter battery voltage (V)**, dbus path: `/Dc/1/Voltage`, type _float_  
 **Total energy consumed (kWh)**, dbus path: `/History/EnergyIn`, type _float_  
 **Relay status**, dbus path: `/Relay/0/State`, type _enum_  
@@ -590,9 +591,9 @@ This node allows for monitoring the state of Battery Monitor Victron devices (BM
   - 2 - Alarm
 
 
-**Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-**Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
-**Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Battery voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Starter battery voltage (V)**, dbus path: `/Dc/1/Voltage`, type _float_  
 **Total energy produced (kWh)**, dbus path: `/History/EnergyOut`, type _float_  
 **Relay status**, dbus path: `/Relay/0/State`, type _enum_  
@@ -643,7 +644,7 @@ DC system input node is a DC measurement for loads in your system.
 
 
 **Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-**Temperature (Degrees celsius)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
 **Battery voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Auxiliary voltage (V DC)**, dbus path: `/Dc/1/Voltage`, type _float_  
 **Total energy consumed (kWh)**, dbus path: `/History/EnergyIn`, type _float_  
@@ -977,7 +978,7 @@ See https://github.com/victronenergy/venus/wiki/dbus#fuelcell for more informati
 
 
 **Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-**Temperature (Degrees celsius)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
 **Battery voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Auxiliary voltage (V DC)**, dbus path: `/Dc/1/Voltage`, type _float_  
 **Total energy produced (kWh)**, dbus path: `/History/EnergyOut`, type _float_  
@@ -1060,12 +1061,12 @@ This node is essentially an energy meter showing volts, amps, power, energy etc.
 **DC output 1 - Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
 **DC output 1 - Power (W)**, dbus path: `/Dc/0/Power`, type _float_  
 **DC output 1 - Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
-**Engine coolant temperature (Degrees celsius)**, dbus path: `/Engine/CoolantTemperature`, type _float_  
-**Engine exhaust temperature (Degrees celsius)**, dbus path: `/Engine/ExaustTemperature`, type _float_  
+**Engine coolant temperature (°C)**, dbus path: `/Engine/CoolantTemperature`, type _float_  
+**Engine exhaust temperature (°C)**, dbus path: `/Engine/ExaustTemperature`, type _float_  
 **Engine load (%)**, dbus path: `/Engine/Load`, type _float_  
 **Engine operating hours (s)**, dbus path: `/Engine/OperatingHours`, type _float_  
 **Engine speed (RPM)**, dbus path: `/Engine/Speed`, type _float_  
-**Engine winding temperature (Degrees celsius)**, dbus path: `/Engine/WindingTemperature`, type _float_  
+**Engine winding temperature (°C)**, dbus path: `/Engine/WindingTemperature`, type _float_  
 **Error**, dbus path: `/ErrorCode`, type _enum_  
   - 0 - No error
   - 1 - AC voltage L1 too low
@@ -1166,7 +1167,7 @@ This node is essentially an energy meter showing volts, amps, power, energy etc.
   - 166 - No connection
 
 
-**Heatsink temperature (C)**, dbus path: `/HeatsinkTemperature`, type _float_  
+**Heatsink temperature (°C)**, dbus path: `/HeatsinkTemperature`, type _float_  
 **Generator model**, dbus path: `/ProductId`, type _float_  
 **Starter voltage (V DC)**, dbus path: `/StarterVoltage`, type _float_  
 **Status**, dbus path: `/StatusCode`, type _enum_  
@@ -1341,8 +1342,8 @@ This node is for reading from an inverter.
 
 **input-meteo** node allows for Solar Irradiance, Temperature and Wind Speed Sensors measuring.More information and supported devices can be found in the manual.
 
-**Sensor cell temperature (C)**, dbus path: `/CellTemperature`, type _float_  
-**External temperature (C)**, dbus path: `/ExternalTemperature`, type _float_  
+**Sensor cell temperature (°C)**, dbus path: `/CellTemperature`, type _float_  
+**External temperature (°C)**, dbus path: `/ExternalTemperature`, type _float_  
 **Solar Irradiance (W/m^2)**, dbus path: `/Irradiance`, type _float_  
 **Wind speed (m/s)**, dbus path: `/WindSpeed`, type _float_  
 
@@ -1351,9 +1352,9 @@ This node is for reading from an inverter.
 
 This is the motordrive input node. See https://bitbucket.org/oceanvolt/dbus_motordrive/src for more information.
 
-**Controller Temperature (Degrees celsius)**, dbus path: `/Controller/Temperature`, type _float_  
+**Controller Temperature (°C)**, dbus path: `/Controller/Temperature`, type _float_  
 **Motor RPM (RPM)**, dbus path: `/Motor/RPM`, type _float_  
-**Motor temperature (Degrees celsius)**, dbus path: `/Motor/Temperature`, type _float_  
+**Motor temperature (°C)**, dbus path: `/Motor/Temperature`, type _float_  
 **Controller DC Current (A DC)**, dbus path: `/Dc/0/Current`, type _float_  
 **Controller DC Power (W)**, dbus path: `/Dc/0/Power`, type _float_  
 **Controller DC Voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
@@ -1461,7 +1462,7 @@ This is the Multi RS input node.
 
 
 **Battery current (A DC)**, dbus path: `/Dc/0/Current`, type _float_  
-**Battery temperature (Degrees celsius)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
 **Battery voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Energy from AC-in-1 to AC-out (kWh)**, dbus path: `/Energy/AcIn1ToAcOut`, type _float_  
 **Energy from AC-in-1 to battery (kWh)**, dbus path: `/Energy/AcIn1ToInverter`, type _float_  
@@ -1753,9 +1754,9 @@ Information from the Solar charger can be read with this node.
   - 1 - Alarm
 
 
-**Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-**Battery temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
-**Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Battery voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Equalization pending**, dbus path: `/Equalization/Pending`, type _enum_  
   - 0 - No
   - 1 - Yes
@@ -1957,7 +1958,7 @@ This input node takes is for retrieving information from the com.victronenergy.s
   - 2 - discharging
 
 
-**Battery temperature (C)**, dbus path: `/Dc/Battery/Temperature`, type _float_  
+**Battery temperature (°C)**, dbus path: `/Dc/Battery/Temperature`, type _float_  
 **Battery Time to Go (s)**, dbus path: `/Dc/Battery/TimeToGo`, type _float_  
 **Battery voltage (V)**, dbus path: `/Dc/Battery/Voltage`, type _float_  
 **AC-Chargers - power (W)**, dbus path: `/Dc/Charger/Power`, type _integer_  
@@ -2027,7 +2028,7 @@ The input-tank node is for retrieving tank level sensor information.Also see the
   - 4 - Unknown
 
 
-**Temperature (C)**, dbus path: `/Temperature`, type _float_  
+**Temperature (°C)**, dbus path: `/Temperature`, type _float_  
 **Sensor type**, dbus path: `/TemperatureType`, type _enum_  
   - 0 - Battery
   - 1 - Fridge
@@ -2035,7 +2036,7 @@ The input-tank node is for retrieving tank level sensor information.Also see the
 
 
 **Sensor battery voltage (V)**, dbus path: `/BatteryVoltage`, type _float_  
-**Temperature (C)**, dbus path: `/Temperature`, type _float_  
+**Temperature (°C)**, dbus path: `/Temperature`, type _float_  
 
 
 ## VE.Bus System
@@ -2231,9 +2232,9 @@ Information from VE.Bus connected devices can be obtained with this node.
   - 1 - Pre-Alarm
 
 
-**Current (A)**, dbus path: `/Dc/0/Current`, type _float_  
-**Temperature (C)**, dbus path: `/Dc/0/Temperature`, type _float_  
-**Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**Battery voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Energy ACIn1 to AcOut (kWh)**, dbus path: `/Energy/AcIn1ToAcOut`, type _float_  
 **Energy AcIn1 to Inverter (kWh)**, dbus path: `/Energy/AcIn1ToInverter`, type _float_  
 **Energy ACIn2 to AcOut (kWh)**, dbus path: `/Energy/AcIn2ToAcOut`, type _float_  
@@ -2849,3 +2850,6 @@ _<p>Note that <tt>/ModeIsAdjustable</tt> needs to be set to 1.</p> _
 
 
 
+# Custom nodes
+The custom nodes also have 2 selectable inputs: the (dbus) service and the (dbus) path.
+This obviously comes with a risk, as not all services and paths are supposed to be written to. So only use the custom output node if you have read the documentation and know what you are doing. Also note that used services and paths might change, so there is no guarantee that a node will remain functional after a Venus firmware update.
