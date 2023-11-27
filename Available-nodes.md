@@ -988,14 +988,30 @@ See https://github.com/victronenergy/venus/wiki/dbus#fuelcell for more informati
 
 Generator input node for relay controlled and Fischer Panda generators.In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the (remote) console first.Also see here for more information.
 
+**Generator not detected at AC input alarm**, dbus path: `/Alarms/NoGeneratorAtAcIn`, type _enum_  
+  - 0 - No alarm
+  - 2 - Alarm
+
+
 **Auto start enabled/disabled**, dbus path: `/AutoStartEnabled`, type _enum_  
   - 0 - Autostart disabled
   - 1 - Autostart enabled
 
 
+**Generator remote error**, dbus path: `/Error`, type _enum_  
+  - 0 - No Error
+  - 1 - Remote disabled
+  - 2 - Remote fault
+
+
 **Manual Start**, dbus path: `/ManualStart`, type _enum_  
   - 0 - Stop generator
   - 1 - Start generator
+
+
+**Quiet hours active**, dbus path: `/QuietHours`, type _enum_  
+  - 0 - Quiet hours inactive
+  - 1 - Quiet hours active
 
 
 **Condition that started the generator**, dbus path: `/RunningByConditionCode`, type _enum_  
@@ -1013,26 +1029,11 @@ Generator input node for relay controlled and Fischer Panda generators.In order 
 
 
 **Runtime in seconds (seconds)**, dbus path: `/Runtime`, type _float_  
-**Quiet hours active**, dbus path: `/QuietHours`, type _enum_  
-  - 0 - Quiet hours inactive
-  - 1 - Quiet hours active
-
-
+**Service countdown counter (seconds until next generator service)**, dbus path: `/ServiceCounter`, type _float_  
 **Generator start/stop state**, dbus path: `/State`, type _enum_  
   - 0 - Stopped
   - 1 - Running
   - 10 - Error
-
-
-**Generator remote error**, dbus path: `/Error`, type _enum_  
-  - 0 - No Error
-  - 1 - Remote disabled
-  - 2 - Remote fault
-
-
-**Generator not detected at AC input alarm**, dbus path: `/Alarms/NoGeneratorAtAcIn`, type _enum_  
-  - 0 - No alarm
-  - 2 - Alarm
 
 
 
@@ -1064,6 +1065,7 @@ This node is essentially an energy meter showing volts, amps, power, energy etc.
 **Engine coolant temperature (°C)**, dbus path: `/Engine/CoolantTemperature`, type _float_  
 **Engine exhaust temperature (°C)**, dbus path: `/Engine/ExaustTemperature`, type _float_  
 **Engine load (%)**, dbus path: `/Engine/Load`, type _float_  
+**Oil pressure (kPa)**, dbus path: `/Engine/OilPressure`, type _float_  
 **Engine operating hours (s)**, dbus path: `/Engine/OperatingHours`, type _float_  
 **Engine speed (RPM)**, dbus path: `/Engine/Speed`, type _float_  
 **Engine winding temperature (°C)**, dbus path: `/Engine/WindingTemperature`, type _float_  
@@ -1315,12 +1317,40 @@ This node is for reading from an inverter.
 
 
 **Inverter model**, dbus path: `/ProductId`, type _float_  
+**MPP operation mode tracker 1**, dbus path: `/Pv/0/MppOperationMode`, type _enum_  
+  - 0 - Off
+  - 1 - Voltage/current limited
+  - 2 - MPPT active
+  - 255 - Not available
+
+
 **PV power for tracker 0 (W)**, dbus path: `/Pv/0/P`, type _float_  
 **PV voltage for tracker 0 (V DC)**, dbus path: `/Pv/0/V`, type _float_  
+**MPP operation mode tracker 2**, dbus path: `/Pv/1/MppOperationMode`, type _enum_  
+  - 0 - Off
+  - 1 - Voltage/current limited
+  - 2 - MPPT active
+  - 255 - Not available
+
+
 **PV power for tracker 1 (W)**, dbus path: `/Pv/1/P`, type _float_  
 **PV voltage for tracker 1 (V DC)**, dbus path: `/Pv/1/V`, type _float_  
+**MPP operation mode tracker 3**, dbus path: `/Pv/2/MppOperationMode`, type _enum_  
+  - 0 - Off
+  - 1 - Voltage/current limited
+  - 2 - MPPT active
+  - 255 - Not available
+
+
 **PV power for tracker 2 (W)**, dbus path: `/Pv/2/P`, type _float_  
 **PV voltage for tracker 2 (V DC)**, dbus path: `/Pv/2/V`, type _float_  
+**MPP operation mode tracker 4**, dbus path: `/Pv/3/MppOperationMode`, type _enum_  
+  - 0 - Off
+  - 1 - Voltage/current limited
+  - 2 - MPPT active
+  - 255 - Not available
+
+
 **PV power for tracker 3 (W)**, dbus path: `/Pv/3/P`, type _float_  
 **PV voltage for tracker 3 (V DC)**, dbus path: `/Pv/3/V`, type _float_  
 **PV voltage (for single tracker units) (V DC)**, dbus path: `/Pv/V`, type _float_  
@@ -1344,6 +1374,7 @@ This node is for reading from an inverter.
 
 **Sensor cell temperature (°C)**, dbus path: `/CellTemperature`, type _float_  
 **External temperature (°C)**, dbus path: `/ExternalTemperature`, type _float_  
+**External temperature – second sensor (Degrees celsius)**, dbus path: `/ExternalTemperature2`, type _float_  
 **Solar Irradiance (W/m^2)**, dbus path: `/Irradiance`, type _float_  
 **Wind speed (m/s)**, dbus path: `/WindSpeed`, type _float_  
 
@@ -1525,12 +1556,40 @@ This is the Multi RS input node.
   - 255 - Not available
 
 
+**MPP operation mode tracker 1**, dbus path: `/Pv/0/MppOperationMode`, type _enum_  
+  - 0 - Off
+  - 1 - Voltage/current limited
+  - 2 - MPPT active
+  - 255 - Not available
+
+
 **PV power for tracker 0 (W)**, dbus path: `/Pv/0/P`, type _float_  
 **PV voltage for tracker 0 (V DC)**, dbus path: `/Pv/0/V`, type _float_  
+**MPP operation mode tracker 2**, dbus path: `/Pv/1/MppOperationMode`, type _enum_  
+  - 0 - Off
+  - 1 - Voltage/current limited
+  - 2 - MPPT active
+  - 255 - Not available
+
+
 **PV power for tracker 1 (W)**, dbus path: `/Pv/1/P`, type _float_  
 **PV voltage for tracker 1 (V DC)**, dbus path: `/Pv/1/V`, type _float_  
+**MPP operation mode tracker 3**, dbus path: `/Pv/2/MppOperationMode`, type _enum_  
+  - 0 - Off
+  - 1 - Voltage/current limited
+  - 2 - MPPT active
+  - 255 - Not available
+
+
 **PV power for tracker 2 (W)**, dbus path: `/Pv/2/P`, type _float_  
 **PV voltage for tracker 2 (V DC)**, dbus path: `/Pv/2/V`, type _float_  
+**MPP operation mode tracker 4**, dbus path: `/Pv/3/MppOperationMode`, type _enum_  
+  - 0 - Off
+  - 1 - Voltage/current limited
+  - 2 - MPPT active
+  - 255 - Not available
+
+
 **PV power for tracker 3 (W)**, dbus path: `/Pv/3/P`, type _float_  
 **PV voltage for tracker 3 (V DC)**, dbus path: `/Pv/3/V`, type _float_  
 **PV voltage (V DC)**, dbus path: `/Pv/V`, type _float_  
@@ -1712,6 +1771,7 @@ With this node several settings can be read. Currently the focus is mainly on th
 **ESS max discharge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxDischargePercentage`, type _float_  
 **Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _integer_  
 _<ul><li>-1: No limit</li><li> &gt;=0: limited system feed-in</li></ul><p>Applies to DC-coupled and AC-coupled feed-in.</p>_
+**ESS BatteryLife SoC limit (read only) (%)**, dbus path: `/Settings/CGwacs/BatteryLife/SocLimit`, type _float_  
 **AC input 1 source (for VE.Bus inverter/chargers)**, dbus path: `/Settings/SystemSetup/AcInput1`, type _enum_  
   - 0 - Unused
   - 1 - Grid
@@ -1877,12 +1937,40 @@ Information from the Solar charger can be read with this node.
   - 255 - Not available
 
 
+**MPP operation mode tracker 1**, dbus path: `/Pv/0/MppOperationMode`, type _enum_  
+  - 0 - Off
+  - 1 - Voltage/current limited
+  - 2 - MPPT active
+  - 255 - Not available
+
+
 **Tracker 1 power**, dbus path: `/Pv/0/P`, type _float_  
 **Tracker 1 voltage**, dbus path: `/Pv/0/V`, type _float_  
+**MPP operation mode tracker 2**, dbus path: `/Pv/1/MppOperationMode`, type _enum_  
+  - 0 - Off
+  - 1 - Voltage/current limited
+  - 2 - MPPT active
+  - 255 - Not available
+
+
 **Tracker 2 power**, dbus path: `/Pv/1/P`, type _float_  
 **Tracker 2 voltage**, dbus path: `/Pv/1/V`, type _float_  
+**MPP operation mode tracker 3**, dbus path: `/Pv/2/MppOperationMode`, type _enum_  
+  - 0 - Off
+  - 1 - Voltage/current limited
+  - 2 - MPPT active
+  - 255 - Not available
+
+
 **Tracker 3 power**, dbus path: `/Pv/2/P`, type _float_  
 **Tracker 3 voltage**, dbus path: `/Pv/2/V`, type _float_  
+**MPP operation mode tracker 4**, dbus path: `/Pv/3/MppOperationMode`, type _enum_  
+  - 0 - Off
+  - 1 - Voltage/current limited
+  - 2 - MPPT active
+  - 255 - Not available
+
+
 **Tracker 4 power**, dbus path: `/Pv/3/P`, type _float_  
 **Tracker 4 voltage**, dbus path: `/Pv/3/V`, type _float_  
 **PV voltage**, dbus path: `/Pv/V`, type _float_  
@@ -2095,6 +2183,16 @@ Information from VE.Bus connected devices can be obtained with this node.
   - 1 - AC input ignored
 
 
+**Remote generator selected**, dbus path: `/Ac/State/RemoteGeneratorSelected`, type _enum_  
+  - 0 - Generator not selected
+  - 1 - Generator selected
+
+
+**Low cell voltage imminent**, dbus path: `/Alarms/BmsPreAlarm`, type _enum_  
+  - 0 - OK
+  - 1 - Warning
+
+
 **Grid lost alarm**, dbus path: `/Alarms/GridLost`, type _enum_  
   - 0 - Ok
   - 2 - Alarm
@@ -2233,6 +2331,11 @@ Information from VE.Bus connected devices can be obtained with this node.
 
 
 **Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Prefer Renewable Energy**, dbus path: `/Dc/0/PreferRenewableEnergy`, type _enum_  
+  - 0 - Renewable energy not preferred
+  - 1 - Renewable energy preferred
+
+
 **Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
 **Battery voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Energy ACIn1 to AcOut (kWh)**, dbus path: `/Energy/AcIn1ToAcOut`, type _float_  
@@ -2613,6 +2716,7 @@ This node can be used for controlling a generator via the relay. In order to use
   - 1 - Start generator
 
 
+**Service countdown reset (1=Reset service counter)**, dbus path: `/ServiceCounterReset`, type _float_  
 
 
 ## Inverter Control
@@ -2741,6 +2845,19 @@ With this node several settings can be adjusted. Currently the focus is mainly o
   - 12 - BL Disabled (Low SOC recharge)
 
 
+**Auto start enabled**, dbus path: `/Settings/Pump0/AutoStartEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Mode**, dbus path: `/Settings/Pump0/Mode`, type _enum_  
+  - 0 - Auto
+  - 1 - On
+  - 2 - Off
+
+
+**Start value (%)**, dbus path: `/Settings/Pump0/StartValue`, type _float_  
+**Stop value (%)**, dbus path: `/Settings/Pump0/StopValue`, type _float_  
 **DVCC system max charge current (A DC)**, dbus path: `/Settings/SystemSetup/MaxChargeCurrent`, type _float_  
 **ESS Mode**, dbus path: `/Settings/CGwacs/Hub4Mode`, type _enum_  
   - 1 - ESS with Phase Compensation
@@ -2796,8 +2913,18 @@ With this node the solar charger can be switched on and off.
 This output node is for writing to VE.Bus connected devices.
 
 **Active input current limit (A)**, dbus path: `/Ac/ActiveIn/CurrentLimit`, type _float_  
+**Select Remote Generator**, dbus path: `/Ac/Control/RemoteGeneratorSelected`, type _enum_  
+  - 0 - Generator not selected
+  - 1 - Generator selected
+
+
 **Input 1 current limit (A)**, dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
 **Input 2 current limit (A)**, dbus path: `/Ac/In/2/CurrentLimit`, type _float_  
+**Prefer Renewable Energy**, dbus path: `/Dc/0/PreferRenewableEnergy`, type _enum_  
+  - 0 - Renewable energy not preferred
+  - 1 - Renewable energy preferred
+
+
 **ESS disable charge flag phase**, dbus path: `/Hub4/DisableCharge`, type _enum_  
   - 0 - Charge allowed
   - 1 - Charge disabled
