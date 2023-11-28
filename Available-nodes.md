@@ -758,6 +758,7 @@ This node gives information on the energy storage system (ESS).
   - 9 - Weekends
 
 
+_<p>A negative value means that the schedule has been de-activated.</p>_
 **Schedule 1: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Duration`, type _integer_  
 **Schedule 1: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Soc`, type _integer_  
 **Schedule 1: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Start`, type _integer_  
@@ -779,6 +780,7 @@ This node gives information on the energy storage system (ESS).
   - 9 - Weekends
 
 
+_<p>A negative value means that the schedule has been de-activated.</p>_
 **Schedule 2: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Duration`, type _integer_  
 **Schedule 2: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Soc`, type _integer_  
 **Schedule 2: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Start`, type _integer_  
@@ -800,6 +802,7 @@ This node gives information on the energy storage system (ESS).
   - 9 - Weekends
 
 
+_<p>A negative value means that the schedule has been de-activated.</p>_
 **Schedule 3: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Duration`, type _integer_  
 **Schedule 3: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Soc`, type _integer_  
 **Schedule 3: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Start`, type _integer_  
@@ -821,6 +824,7 @@ This node gives information on the energy storage system (ESS).
   - 9 - Weekends
 
 
+_<p>A negative value means that the schedule has been de-activated.</p>_
 **Schedule 4: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Duration`, type _integer_  
 **Schedule 4: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Soc`, type _integer_  
 **Schedule 4: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Start`, type _integer_  
@@ -842,6 +846,7 @@ This node gives information on the energy storage system (ESS).
   - 9 - Weekends
 
 
+_Writing a negative value to the path will de-activate the schedule._
 **Schedule 5: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Duration`, type _integer_  
 **Schedule 5: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Soc`, type _integer_  
 **Schedule 5: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Start`, type _integer_  
@@ -2546,6 +2551,7 @@ This node allows for controlling the Energy Storage System (ESS).
   - 9 - Weekends
 
 
+_<p>Writing a negative value to the path will de-activate the schedule.</p>_
 **Schedule 1: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Duration`, type _integer_  
 **Schedule 1: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Soc`, type _integer_  
 **Schedule 1: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/0/Start`, type _integer_  
@@ -2567,6 +2573,7 @@ This node allows for controlling the Energy Storage System (ESS).
   - 9 - Weekends
 
 
+_<p>Writing a negative value to the path will de-activate the schedule.</p>_
 **Schedule 2: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Duration`, type _integer_  
 **Schedule 2: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Soc`, type _integer_  
 **Schedule 2: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/1/Start`, type _integer_  
@@ -2588,6 +2595,7 @@ This node allows for controlling the Energy Storage System (ESS).
   - 9 - Weekends
 
 
+_<p>Writing a negative value to the path will de-activate the schedule.</p>_
 **Schedule 3: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Duration`, type _integer_  
 **Schedule 3: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Soc`, type _integer_  
 **Schedule 3: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/2/Start`, type _integer_  
@@ -2609,6 +2617,7 @@ This node allows for controlling the Energy Storage System (ESS).
   - 9 - Weekends
 
 
+_<p>Writing a negative value to the path will de-activate the schedule.</p>_
 **Schedule 4: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Duration`, type _integer_  
 **Schedule 4: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Soc`, type _integer_  
 **Schedule 4: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/3/Start`, type _integer_  
@@ -2630,6 +2639,7 @@ This node allows for controlling the Energy Storage System (ESS).
   - 9 - Weekends
 
 
+_<p>Writing a negative value to the path will de-activate the schedule.</p>_
 **Schedule 5: Duration (seconds)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Duration`, type _integer_  
 **Schedule 5: State of charge (%)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Soc`, type _integer_  
 **Schedule 5: Start (seconds after midnight)**, dbus path: `/Settings/CGwacs/BatteryLife/Schedule/Charge/4/Start`, type _integer_  
