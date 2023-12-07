@@ -2826,11 +2826,6 @@ The relays of the Venus device can be controled with this node. Make sure to set
   - 1 - Closed
 
 
-**Relay on the charger**, dbus path: `/Relay/0/State`, type _enum_  
-  - 0 - Open
-  - 1 - Closed
-
-
 
 
 ## Settings Control
