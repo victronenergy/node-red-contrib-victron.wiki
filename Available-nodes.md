@@ -3,8 +3,8 @@ For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An E
 
 You can find more background information on the paths and how to use them [here](https://github.com/victronenergy/venus/wiki/dbus).
 
-**Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Digital Input](#digital-input), [Energy Meter](#energy-meter), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi RS](#multi-rs), [Pulsemeter](#pulsemeter), [Pump](#pump), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
-**Ouput nodes:** [AC Charger Control](#ac-charger-control), [Battery Monitor Control](#battery-monitor-control), [Charger Control](#charger-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi RS Control](#multi-rs-control), [Pump Control](#pump-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
+**Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC-DC](#dc-dc), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Digital Input](#digital-input), [Energy Meter](#energy-meter), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi RS](#multi-rs), [Pulsemeter](#pulsemeter), [Pump](#pump), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
+**Ouput nodes:** [AC Charger Control](#ac-charger-control), [Battery Monitor Control](#battery-monitor-control), [Charger Control](#charger-control), [DC-DC Control](#dc-dc-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi RS Control](#multi-rs-control), [Pump Control](#pump-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
 If there are services and paths not covered by the above nodes, there are also 2 [custom nodes](#custom-nodes) that allow you to read from and write to all found dbus services and paths.
 # Input nodes
 
@@ -509,6 +509,50 @@ This node allows for monitoring the state of the battery.
 
 _<p>For monitoring the state of the built-in contactor.</p>_
 **Time to go (s)**, dbus path: `/TimeToGo`, type _float_  
+
+
+## DC-DC
+
+This node allows for monitoring the state of an Orion XS.
+
+**/Dc/0/Current (A DC)**, dbus path: `/Dc/0/Current`, type _float_  
+**/Dc/0/Temperature (Degrees celsius)**, dbus path: `/Dc/0/Temperature`, type _float_  
+**/Dc/0/Voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**/Dc/In/V (V DC)**, dbus path: `/Dc/In/V`, type _float_  
+**/Dc/In/P (W)**, dbus path: `/Dc/In/P`, type _float_  
+**/ErrorCode**, dbus path: `/ErrorCode`, type _enum_  
+  - 0 - No error
+  - 1 - Battery temperature too high
+  - 2 - Battery voltage too high
+  - 3 - Battery temperature sensor miswired (+)
+  - 4 - Battery temperature sensor miswired (-)
+  - 5 - Battery temperature sensor disconnected
+  - 6 - Battery voltage sense miswired (+)
+  - 7 - Battery voltage sense miswired (-)
+  - 8 - Battery voltage sense disconnected
+  - 9 - Battery voltage wire losses too high
+  - 17 - Charger temperature too high
+  - 18 - Charger over-current
+  - 19 - Charger current polarity reversed
+  - 20 - Bulk time limit reached
+  - 22 - Charger temperature sensor miswired
+  - 23 - Charger temperature sensor disconnected
+  - 34 - Input current too high
+
+
+**/FirmwareVersion**, dbus path: `/FirmwareVersion`, type _float_  
+**/History/Cumulative/User/ChargedAh (Ah)**, dbus path: `/History/Cumulative/User/ChargedAh`, type _float_  
+**/ProductId**, dbus path: `/ProductId`, type _float_  
+**/State**, dbus path: `/State`, type _enum_  
+  - 0 - Off
+  - 2 - Fault
+  - 3 - Bulk
+  - 4 - Absorption
+  - 5 - Float
+  - 6 - Storage
+  - 7 - Equalize
+
+
 
 
 ## DC Load
@@ -1228,6 +1272,7 @@ This node gives allows for monitoring the grid. See also energy meters accessoir
 **L3 Reverse energy (sold) (kWh)**, dbus path: `/Ac/L3/Energy/Reverse`, type _float_  
 **L3 Power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
 **L3 Voltage (V)**, dbus path: `/Ac/L3/Voltage`, type _float_  
+**Power (W)**, dbus path: `/Ac/Power`, type _float_  
 **Serial**, dbus path: `/Serial`, type _string_  
 
 
@@ -2155,6 +2200,11 @@ Information from VE.Bus connected devices can be obtained with this node.
 **Input current phase 3 (A)**, dbus path: `/Ac/ActiveIn/L3/I`, type _float_  
 **Input power phase 3 (W)**, dbus path: `/Ac/ActiveIn/L3/P`, type _float_  
 **Input voltage phase 3 (VAC)**, dbus path: `/Ac/ActiveIn/L3/V`, type _float_  
+**Select Remote Generator**, dbus path: `/Ac/Control/RemoteGeneratorSelected`, type _enum_  
+  - 0 - Generator not selected
+  - 1 - Generator selected
+
+
 **Input 1 current limit (A)**, dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
 **Input 1 current limit is adjustable**, dbus path: `/Ac/In/1/CurrentLimitIsAdjustable`, type _enum_  
   - 0 - No
@@ -2502,6 +2552,17 @@ This node allows for controlling a connected charger.
 **Charger on/off**, dbus path: `/Mode`, type _enum_  
   - 0 - Off
   - 1 - On
+
+
+
+
+## DC-DC Control
+
+This node allows for controlling an Orion XS.
+
+**/Mode**, dbus path: `/Mode`, type _enum_  
+  - 1 - On
+  - 4 - Off
 
 
 
