@@ -320,7 +320,7 @@ Based on a question on [community](https://community.victronenergy.com/questions
 Do note that shooting yourself in the foot is generally not the best idea, but there might be some use cases where you want to reboot the Venus device from Node-RED. Using the Custom Control node this can be
 easily achieved. The example flow shows you how to trigger the reboot using an inject node.
 
-<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-custom-control-reboot.png" alt="Custom control reboot" width="479">
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-custom-control-reboot.png" alt="Custom control reboot" width="654">
 
 The json flow:
 ```
