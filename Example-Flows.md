@@ -314,3 +314,15 @@ The flow:
 ```
 
 Based on a question on [community](https://community.victronenergy.com/questions/212088/help-to-create-generator-auto-start-flow.html).
+
+## Venus reboot
+
+Do note that shooting yourself in the foot is generally not the best idea, but there might be some use cases where you want to reboot the Venus device from Node-RED. Using the Custom Control node this can be
+easily achieved. The example flow shows you how to trigger the reboot using an inject node.
+
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-custom-control-reboot.png" alt="Custom control reboot" width="479">
+
+The json flow:
+```
+[{"id":"d3fa8a27dfe6a9c8","type":"inject","z":"d3a3da3be86b754c","name":"Reboot now","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"1","payloadType":"num","x":330,"y":200,"wires":[["e87b20edffc17690"]]},{"id":"e87b20edffc17690","type":"victron-output-custom","z":"d3a3da3be86b754c","service":"com.victronenergy.platform","path":"/Device/Reboot","serviceObj":{"service":"com.victronenergy.platform","name":"com.victronenergy.platform"},"pathObj":{"path":"/Device/Reboot","name":"/Device/Reboot","type":"number"},"name":"","onlyChanges":false,"x":690,"y":200,"wires":[]}]
+```
