@@ -283,7 +283,6 @@ Then use an inject node to inject that stored value at regular intervals.
 
 Further reading/references:
 - [Working with Context](https://nodered.org/docs/user-guide/context)
-![Store SOC]()
 
 ## Run generator at certain time when SOC is below 50%
 
