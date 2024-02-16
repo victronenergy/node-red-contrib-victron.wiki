@@ -4,7 +4,7 @@ For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An E
 You can find more background information on the paths and how to use them [here](https://github.com/victronenergy/venus/wiki/dbus).
 
 **Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC-DC](#dc-dc), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Digital Input](#digital-input), [Energy Meter](#energy-meter), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi RS](#multi-rs), [Pulsemeter](#pulsemeter), [Pump](#pump), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
-**Ouput nodes:** [AC Charger Control](#ac-charger-control), [Battery Monitor Control](#battery-monitor-control), [Charger Control](#charger-control), [DC-DC Control](#dc-dc-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi RS Control](#multi-rs-control), [Pump Control](#pump-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
+**Output nodes:** [AC Charger Control](#ac-charger-control), [Battery Monitor Control](#battery-monitor-control), [Charger Control](#charger-control), [DC-DC Control](#dc-dc-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi RS Control](#multi-rs-control), [Pump Control](#pump-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
 If there are services and paths not covered by the above nodes, there are also 2 [custom nodes](#custom-nodes) that allow you to read from and write to all found dbus services and paths.
 # Input nodes
 
@@ -14,7 +14,7 @@ The input nodes have two selectable inputs: the devices select and measurement s
 - **Measurement select** - lists all available device-specific measurements
 - **Node label input field** - sets a custom label for the node
 
-The measurement unit type is shown in the measurement label in brackets, e.g. Battery voltage (V). In case the data type is enumerated, an approppriate enum legend is shown below the selected option.
+The measurement unit type is shown in the measurement label in brackets, e.g. Battery voltage (V). In case the data type is enumerated, an appropriate enum legend is shown below the selected option.
 
 If the data type is _float_, a dropdown for rounding the output appears.
 
@@ -158,6 +158,8 @@ This node allows for monitoring the state of BMVs configured in Monitor Mode and
 **Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
 **Battery voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Auxiliary voltage (V DC)**, dbus path: `/Dc/1/Voltage`, type _float_  
+**Input voltage (before DC/DC converter) (V DC)**, dbus path: `/Dc/In/V`, type _float_  
+**Input power (W DC)**, dbus path: `/Dc/In/P`, type _float_  
 **Engine speed (RPM)**, dbus path: `/Engine/Speed`, type _float_  
 **Alternator error code**, dbus path: `/ErrorCode`, type _enum_  
   - 12 - High battery temperature
@@ -185,16 +187,24 @@ This node allows for monitoring the state of BMVs configured in Monitor Mode and
 
 
 **Alternator Field Drive %**, dbus path: `/FieldDrive`, type _float_  
+**Cumulative amp-hours charged (Ah)**, dbus path: `/History/Cumulative/User/ChargedAh`, type _float_  
 **Total energy produced (kWh)**, dbus path: `/History/EnergyOut`, type _float_  
+**Mode**, dbus path: `/Mode`, type _enum_  
+  - 1 - On
+  - 4 - Off
+
+
 **Alternator speed (RPM)**, dbus path: `/Speed`, type _float_  
-**Charger State**, dbus path: `/State`, type _enum_  
+**Alternator state**, dbus path: `/State`, type _enum_  
   - 0 - Off
-  - 1 - Bulk
-  - 2 - Absorbtion
+  - 2 - Fault
+  - 3 - Bulk
+  - 4 - Absorption
   - 5 - Float
-  - 7 - Ext. Control
-  - 8 - Disabled
-  - 9 - Fault
+  - 6 - Storage
+  - 7 - Equalize
+  - 11 - Psu
+  - 252 - External control
 
 
 
@@ -1252,7 +1262,7 @@ GPS information can be obtained with this node. For an example usage see the loc
 
 ## Grid Meter
 
-This node gives allows for monitoring the grid. See also energy meters accessoires.
+This node gives allows for monitoring the grid. See also energy meters accessories.
 
 **Frequency (Hz)**, dbus path: `/Ac/Frequency`, type _float_  
 **Total Forward Energy (bought) (kWh)**, dbus path: `/Ac/Energy/Forward`, type _float_  
@@ -1822,6 +1832,11 @@ With this node several settings can be read. Currently the focus is mainly on th
 **Maximum System Grid Feed In (W)**, dbus path: `/Settings/CGwacs/MaxFeedInPower`, type _integer_  
 _<ul><li>-1: No limit</li><li> &gt;=0: limited system feed-in</li></ul><p>Applies to DC-coupled and AC-coupled feed-in.</p>_
 **ESS BatteryLife SoC limit (read only) (%)**, dbus path: `/Settings/CGwacs/BatteryLife/SocLimit`, type _float_  
+**Enable status LEDs**, dbus path: `/Settings/LEDs/Enable`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
 **AC input 1 source (for VE.Bus inverter/chargers)**, dbus path: `/Settings/SystemSetup/AcInput1`, type _enum_  
   - 0 - Unused
   - 1 - Grid
@@ -2348,7 +2363,7 @@ Information from VE.Bus connected devices can be obtained with this node.
   - 1 - Warning
 
 
-**Temperatur sensor alarm**, dbus path: `/Alarms/TemperatureSensor`, type _enum_  
+**Temperature sensor alarm**, dbus path: `/Alarms/TemperatureSensor`, type _enum_  
   - 0 - Ok
   - 1 - Warning
   - 2 - Alarm
@@ -2393,6 +2408,90 @@ Information from VE.Bus connected devices can be obtained with this node.
 
 **Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
 **Battery voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/0/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/0/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/0/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/1/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/1/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/1/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/2/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/2/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/2/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/3/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/3/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/3/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/4/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/4/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/4/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/5/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/5/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/5/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/6/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/6/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/6/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/7/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/7/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/7/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/8/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/8/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/8/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/9/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/9/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/9/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/10/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/10/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/10/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/11/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/11/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/11/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
 **Energy ACIn1 to AcOut (kWh)**, dbus path: `/Energy/AcIn1ToAcOut`, type _float_  
 **Energy AcIn1 to Inverter (kWh)**, dbus path: `/Energy/AcIn1ToInverter`, type _float_  
 **Energy ACIn2 to AcOut (kWh)**, dbus path: `/Energy/AcIn2ToAcOut`, type _float_  
@@ -2845,7 +2944,7 @@ This node is for setting information into the PV inverter.
 
 ## Relay Control
 
-The relays of the Venus device can be controled with this node. Make sure to set the relay(s) to **Manual** via the Venus OS GUI first.
+The relays of the Venus device can be controlled with this node. Make sure to set the relay(s) to **Manual** via the Venus OS GUI first.
 
 **Venus relay 1 state**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
@@ -2946,6 +3045,11 @@ With this node several settings can be adjusted. Currently the focus is mainly o
   - 1 - Don’t feed excess AC-tied PV into the grid
 
 
+**Enable status LEDs**, dbus path: `/Settings/LEDs/Enable`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
 **AC input 1 source (for VE.Bus inverter/chargers)**, dbus path: `/Settings/SystemSetup/AcInput1`, type _enum_  
   - 0 - Unused
   - 1 - Grid
@@ -2989,6 +3093,90 @@ This output node is for writing to VE.Bus connected devices.
 **Prefer Renewable Energy**, dbus path: `/Dc/0/PreferRenewableEnergy`, type _enum_  
   - 0 - Renewable energy not preferred
   - 1 - Renewable energy preferred
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/0/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/0/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/0/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/1/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/1/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/1/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/2/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/2/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/2/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/3/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/3/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/3/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/4/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/4/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/4/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/5/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/5/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/5/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/6/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/6/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/6/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/7/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/7/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/7/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/8/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/8/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/8/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/9/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/9/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/9/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/10/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/10/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/10/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/11/Settings/AssistCurrentBoostFactor`, type _float_  
+**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/11/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled unit 1**, dbus path: `/Devices/11/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
 
 
 **ESS disable charge flag phase**, dbus path: `/Hub4/DisableCharge`, type _enum_  
