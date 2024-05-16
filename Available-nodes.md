@@ -20,6 +20,7 @@ If the data type is _float_, a dropdown for rounding the output appears.
 
 By default the node outputs its value every five seconds. If the only changes is checked, the node will only output on value changes.
 
+In case of an enumerated type, the textual value of the payload is also send out as `msg.textvalue`.
 ![input nodes](https://github.com/victronenergy/node-red-contrib-victron/blob/master/documentation/images/edit-vebus-input.png)
 
 ## AC Charger
@@ -985,13 +986,23 @@ The EV charger input node is for reading from the EV Charging Station.Also see h
   - 5 - Waiting for RFID
   - 6 - Waiting for start
   - 7 - Low SOC
-  - 8 - Ground fault
-  - 9 - Welded contacts
-  - 10 - CP Input shorted
+  - 8 - Ground test error
+  - 9 - Welded contacts test error
+  - 10 - CP input test error (shorted)
   - 11 - Residual current detected
-  - 12 - Under voltage detected
+  - 12 - Undervoltage detected
   - 13 - Overvoltage detected
   - 14 - Overheating detected
+  - 15 - Reserved
+  - 16 - Reserved
+  - 17 - Reserved
+  - 18 - Reserved
+  - 19 - Reserved
+  - 20 - Charging limit
+  - 21 - Start charging
+  - 22 - Switching to 3 phase
+  - 23 - Switching to 1 phase
+  - 24 - Stop charging
 
 
 
@@ -1589,6 +1600,17 @@ This is the Multi RS input node.
   - 34 - Input current too high
 
 
+**ESS power setpoint (W)**, dbus path: `/Ess/AcPowerSetpoint`, type _float_  
+**Disable Feed-in**, dbus path: `/Ess/DisableFeedIn`, type _enum_  
+  - 0 - Feed-in enabled
+  - 1 - Feed-in disabled
+
+
+**Disable charge**, dbus path: `/Ess/DisableCharge`, type _enum_  
+  - 0 - Charge enabled
+  - 1 - Charge disabled
+
+
 **Maximum charge power today (W)**, dbus path: `/History/Daily/0/MaxPower`, type _float_  
 **Maximum charge power today for tracker 0 (W)**, dbus path: `/History/Daily/0/Pv/0/MaxPower`, type _float_  
 **Yield today for tracker 0 (kWh)**, dbus path: `/History/Daily/0/Pv/0/Yield`, type _float_  
@@ -1656,6 +1678,14 @@ This is the Multi RS input node.
 **Relay on the Multi RS**, dbus path: `/Relay/0/State`, type _enum_  
   - 0 - Open
   - 1 - Closed
+
+
+**ESS Minimum SOC Limit (%)**, dbus path: `/Settings/Ess/MinimumSocLimit`, type _float_  
+**ESS mode**, dbus path: `/Settings/Ess/Mode`, type _enum_  
+  - 0 - self-consumption (battery-life)
+  - 1 - self-consumption
+  - 2 - Keep charged
+  - 3 - External control
 
 
 **Battery State of Charge (%)**, dbus path: `/Soc`, type _float_  
@@ -2115,6 +2145,8 @@ This input node takes is for retrieving information from the com.victronenergy.s
 **Battery Time to Go (s)**, dbus path: `/Dc/Battery/TimeToGo`, type _float_  
 **Battery voltage (V)**, dbus path: `/Dc/Battery/Voltage`, type _float_  
 **AC-Chargers - power (W)**, dbus path: `/Dc/Charger/Power`, type _integer_  
+**Inverter/Charger current**, dbus path: `/Dc/InverterCharger/Current`, type _float_  
+**Inverter/Charger power**, dbus path: `/Dc/InverterCharger/Power`, type _float_  
 **MPPTs - current (A)**, dbus path: `/Dc/Pv/Current`, type _float_  
 **MPPTs - power (W)**, dbus path: `/Dc/Pv/Power`, type _float_  
 **DC System (W)**, dbus path: `/Dc/System/Power`, type _float_  
@@ -2415,9 +2447,19 @@ Information from VE.Bus connected devices can be obtained with this node.
   - 1 - Enabled
 
 
+**UPS function L1**, dbus path: `/Devices/0/Settings/UpsFunction`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
 **Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/1/Settings/AssistCurrentBoostFactor`, type _float_  
 **Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/1/Settings/InverterOutputVoltage`, type _float_  
 **PowerAssist enabled unit 1**, dbus path: `/Devices/1/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**UPS function L2**, dbus path: `/Devices/1/Settings/UpsFunction`, type _enum_  
   - 0 - Disabled
   - 1 - Enabled
 
@@ -2907,11 +2949,30 @@ Multi RS output node.
 
 **Ac input 1 current limit (A)**, dbus path: `/Ac/In/1/CurrentLimit`, type _float_  
 **Ac input 2 current limit (A)**, dbus path: `/Ac/In/2/CurrentLimit`, type _float_  
+**ESS power setpoint (W)**, dbus path: `/Ess/AcPowerSetpoint`, type _float_  
+**Disable Feed-in**, dbus path: `/Ess/DisableFeedIn`, type _enum_  
+  - 0 - Feed-in enabled
+  - 1 - Feed-in disabled
+
+
+**Disable charge**, dbus path: `/Ess/DisableCharge`, type _enum_  
+  - 0 - Charge enabled
+  - 1 - Charge disabled
+
+
+**ESS Minimum SOC Limit (%)**, dbus path: `/Settings/Ess/MinimumSocLimit`, type _float_  
 **Switch position**, dbus path: `/Mode`, type _enum_  
   - 1 - Charger Only
   - 2 - Inverter Only
   - 3 - On
   - 4 - Off
+
+
+**ESS mode**, dbus path: `/Settings/Ess/Mode`, type _enum_  
+  - 0 - self-consumption (battery-life)
+  - 1 - self-consumption
+  - 2 - Keep charged
+  - 3 - External control
 
 
 
@@ -3102,6 +3163,11 @@ This output node is for writing to VE.Bus connected devices.
   - 1 - Enabled
 
 
+**UPS function L1**, dbus path: `/Devices/0/Settings/UpsFunction`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
 **Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/1/Settings/AssistCurrentBoostFactor`, type _float_  
 **Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/1/Settings/InverterOutputVoltage`, type _float_  
 **PowerAssist enabled unit 1**, dbus path: `/Devices/1/Settings/PowerAssistEnabled`, type _enum_  
@@ -3109,9 +3175,19 @@ This output node is for writing to VE.Bus connected devices.
   - 1 - Enabled
 
 
+**UPS function L2**, dbus path: `/Devices/1/Settings/UpsFunction`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
 **Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/2/Settings/AssistCurrentBoostFactor`, type _float_  
 **Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/2/Settings/InverterOutputVoltage`, type _float_  
 **PowerAssist enabled unit 1**, dbus path: `/Devices/2/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**UPS function L3**, dbus path: `/Devices/2/Settings/UpsFunction`, type _enum_  
   - 0 - Disabled
   - 1 - Enabled
 
@@ -3221,6 +3297,11 @@ _<p>Note that <tt>/ModeIsAdjustable</tt> needs to be set to 1.</p> _
 **Disable PV inverter**, dbus path: `/PvInverter/Disable`, type _enum_  
   - 0 - No
   - 1 - Yes
+
+
+**Redetect VE.Bus system**, dbus path: `/RedetectSystem`, type _enum_  
+  - 0 - No action
+  - 1 - Redetect system
 
 
 **VE.Bus state of charge (%)**, dbus path: `/Soc`, type _float_  
