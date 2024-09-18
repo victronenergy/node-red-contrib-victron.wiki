@@ -1,10 +1,151 @@
+<style>
+.red-ui-help dl.message-properties>dt {
+    white-space: normal;
+}
+</style>
+
+<script type="text/x-red" data-template-name="victron-client">
+
+  <div class="form-row">
+    <label style="min-width:190px" for="node-config-input-showValues"><i class="fa fa-eye"></i> Show values</label>
+    <input type="checkbox" checked id="node-config-input-showValues" style="max-width:30px">
+    <div class="info-text">
+    Show the last read/written values in the flow instead of "Ok" and "Connected". <br />
+    Note that it will show the last valid received value, even if there is an issue and new data is not being sent.
+  </div>
+  <div class="form-row">
+    <label style="min-width:190px" for="node-config-input-contextStore"><i class="fa fa-database"></i> Context store</label>
+    <input type="checkbox" checked id="node-config-input-contextStore" style="max-width:30px">
+    <div class="info-text">
+    Store the last read value into the (global) context.
+  </div>
+</script>
+
+<script type="text/x-red" data-help-name="victron-client">
+    <p>
+        The Victron Energy Configuration Node is a common
+        node providing access to the system dbus for all
+        other nodes.
+
+        The Configuration Node is always automatically (re-)created.
+    </p>
+
+    <p>
+Like the Venus OS GUI, all of the Node-RED Victron Energy nodes
+read and write from and to the <i>dbus</i>. This means that selectable
+options are <strong>only available</strong> if they also exist on the
+dbus.
+    </p>
+
+    <p>
+As with other Node-RED nodes, Victron Energy nodes consist of input-
+and output nodes, where we consider the input to be fetchable information
+supplied from the dbus system. Output nodes can write to the dbus system
+and thus alter its settings.
+   </p>
+
+   <p>
+The source code of the Victron Energy nodes can be found <a
+href="https://github.com/victronenergy/node-red-contrib-victron">here</a>.
+Please submit issues and feature requests to the issue tracker there.
+   </p>
+
+   <p>
+Questions can also be asked on the Victron Energy community:
+<a href="https://community.victronenergy.com/">https://community.victronenergy.com/</a>
+   </p>
+</script>
+
+<script type="text/javascript">
+    "use strict";
+
+    RED.nodes.registerType('victron-client', {
+        category: 'config',
+        color: '#a6bbcf',
+        defaults: {
+          showValues: { value: false },
+          contextStore: {value: true }
+        },
+        label: function label() {
+            return "Victron Energy Client";
+        },
+        hasUsers: false,
+        onpaletteremove: function onpaletteremove() {
+            RED.nodes.eachConfig(function (n) {
+                if (n.id === 'victron-client') RED.nodes.remove(n.id);
+            });
+            RED.nodes.dirty(true);
+        }
+    });
+</script>
+
+<script type="text/x-red" data-help-name="victron-input-custom">
+  <h3>Details</h3>
+
+  <p>A custom input node looks at the found services and paths on the dbus. This is particularly handy when you need information from
+    a service/path that is not available (yet) in an existing node.<br />
+    Downside of using the custom node is that there is no guarantee
+    that the service and path will remain existent with firmware updates. It also requires more knowledge of the underlying system as
+    the services and paths for the custom nodes don't come with documentation.
+  </p>
+
+  <p>
+    In order to check what type of value is used, the javascript <code>typeof</code> function is used on a cached value of the service/path.
+    If that returns a "number", the value allows for rounding (even if it is an integer).
+  </p>
+
+  <p>Please check the Venus documentation on used dbus services and paths for more information and valid values.
+  </p>
+
+  <h3>References</h3>
+
+  <p>Please use either the issues on the GitHub site or the Node-RED space on our community for questions, troubleshooting and suggestions.</p>
+
+  <ul>
+    <li><a href="https://github.com/victronenergy/venus/wiki/dbus">Documentation</a> - Venus documentation on used dbus services and available paths</li>
+    <li><a href="https://community.victronenergy.com/smart-spaces/71/node-red.html">Community</a> - Node-RED space in the Victron Energy community</li>
+  </ul>
+
+</script>
+
+<script type="text/x-red" data-help-name="victron-output-custom">
+  <h3>Details</h3>
+
+  <p>A custom output node can use the found services and paths on the dbus for writing to. This is particularly handy when you need
+    to write to a service/path that is not available (yet) in an existing node.<br />
+    Downside of using the custom node is that there is no
+    guarantee that the service and path will remain existent with firmware updates. It also requires more knowledge of the underlying
+    system as the services and paths for the custom nodes don't come with documentation. There are services and paths that are not
+    supposed to be written to by third party services.
+  </p>
+
+  <p>Please check the Venus documentation on used dbus services and paths for more information and valid values.
+  </p>
+
+  <h3>Custom fields</h3>
+
+  <p>By setting <code>msg.path</code> to a value as well, you can overrule the path that is being used on the dbus. This allows for
+  less nodes to be needed when creating a flow. When a custom <code>msg.path</code> is being used, the status will show a green
+  ring (where it otherwise shows a green dot).</p>
+
+  <h3>References</h3>
+
+  <p>Please use either the issues on the GitHub site or the Node-RED space on our community for questions, troubleshooting and suggestions.</p>
+
+  <ul>
+    <li><a href="https://github.com/victronenergy/venus/wiki/dbus">Documentation</a> - Venus documentation on used dbus services and available paths</li>
+    <li><a href="https://community.victronenergy.com/smart-spaces/71/node-red.html">Community</a> - Node-RED space in the Victron Energy community</li>
+  </ul>
+</script>
+
+<!-- # The rest of the file has been generated from services.json -->
 On this page you find and overview of _all_ possible services and measurements for the available nodes. The edit panel will only show items available in your system.
 For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An EasySolar-II GX has only one relay and thus will only show one.
 
 You can find more background information on the paths and how to use them [here](https://github.com/victronenergy/venus/wiki/dbus).
 
-**Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC-DC](#dc-dc), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Digital Input](#digital-input), [Energy Meter](#energy-meter), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi RS](#multi-rs), [Pulsemeter](#pulsemeter), [Pump](#pump), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
-**Output nodes:** [AC Charger Control](#ac-charger-control), [Battery Monitor Control](#battery-monitor-control), [Charger Control](#charger-control), [DC-DC Control](#dc-dc-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi RS Control](#multi-rs-control), [Pump Control](#pump-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
+**Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [AC System](#ac-system), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC-DC](#dc-dc), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Dynamic ESS](#dynamic-ess), [Digital Input](#digital-input), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi RS](#multi-rs), [Pulsemeter](#pulsemeter), [Pump](#pump), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
+**Output nodes:** [AC Charger Control](#ac-charger-control), [Battery Monitor Control](#battery-monitor-control), [Charger Control](#charger-control), [DC-DC Control](#dc-dc-control), [Dynamic ESS Control](#dynamic-ess-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi RS Control](#multi-rs-control), [Pump Control](#pump-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
 If there are services and paths not covered by the above nodes, there are also 2 [custom nodes](#custom-nodes) that allow you to read from and write to all found dbus services and paths.
 # Input nodes
 
@@ -114,6 +255,60 @@ This node allows for AC load monitoring. Measuring can be done by using an energ
 **L3 Power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
 **L3 Voltage (V AC)**, dbus path: `/Ac/L3/Voltage`, type _float_  
 **Serial number**, dbus path: `/Serial`, type _string_  
+
+
+## AC System
+
+Managing service for Multi-RS and other future inverter/chargers.
+
+**Input voltage phase 1 (V AC)**, dbus path: `/Ac/In/1/L1/V`, type _float_  
+**Input voltage phase 2 (V AC)**, dbus path: `/Ac/In/1/L2/V`, type _float_  
+**Input voltage phase 3 (V AC)**, dbus path: `/Ac/In/1/L3/V`, type _float_  
+**Input current phase 1 (A AC)**, dbus path: `/Ac/In/1/L1/I`, type _float_  
+**Input current phase 2 (A AC)**, dbus path: `/Ac/In/1/L2/I`, type _float_  
+**Input current phase 3 (A AC)**, dbus path: `/Ac/In/1/L3/I`, type _float_  
+**Input power phase 1 (W)**, dbus path: `/Ac/In/1/L1/P`, type _float_  
+**Input power phase 2 (W)**, dbus path: `/Ac/In/1/L2/P`, type _float_  
+**Input power phase 3 (W)**, dbus path: `/Ac/In/1/L3/P`, type _float_  
+**Input frequency (Hz)**, dbus path: `/Ac/In/1/L1/F`, type _float_  
+**Output voltage phase 1 (V AC)**, dbus path: `/Ac/Out/L1/V`, type _float_  
+**Output voltage phase 2 (V AC)**, dbus path: `/Ac/Out/L2/V`, type _float_  
+**Output voltage phase 3 (V AC)**, dbus path: `/Ac/Out/L3/V`, type _float_  
+**Output current phase 1 (A AC)**, dbus path: `/Ac/Out/L1/I`, type _float_  
+**Output current phase 2 (A AC)**, dbus path: `/Ac/Out/L2/I`, type _float_  
+**Output current phase 3 (A AC)**, dbus path: `/Ac/Out/L3/I`, type _float_  
+**Output power phase 1 (W)**, dbus path: `/Ac/Out/L1/P`, type _float_  
+**Output power phase 2 (W)**, dbus path: `/Ac/Out/L2/P`, type _float_  
+**Output power phase 3 (W)**, dbus path: `/Ac/Out/L3/P`, type _float_  
+**Output frequency (Hz)**, dbus path: `/Ac/Out/L1/F`, type _float_  
+**Grid Lost Alarm**, dbus path: `/Alarms/GridLost`, type _enum_  
+  - 0 - Ok
+  - 1 - Warning
+  - 2 - Alarm
+
+
+**Phase Rotation Alarm**, dbus path: `/Alarms/PhaseRotation`, type _enum_  
+  - 0 - Ok
+  - 1 - Warning
+  - 2 - Alarm
+
+
+**System state**, dbus path: `/State`, type _enum_  
+  - 0 - Off
+  - 1 - Low Power
+  - 2 - Fault
+  - 3 - Bulk
+  - 4 - Absorption
+  - 5 - Float
+  - 6 - Storage
+  - 7 - Equalize
+  - 8 - Passthru
+  - 9 - Inverting
+  - 10 - Power assist
+  - 11 - Power supply
+  - 252 - External control
+
+
 
 
 ## Alternator
@@ -324,6 +519,13 @@ This node allows for monitoring the state of the battery.
 **Balancing**, dbus path: `/Balancing`, type _enum_  
   - 0 - Inactive
   - 1 - Active
+
+
+**Balancer status**, dbus path: `/Balancer/Status`, type _enum_  
+  - 0 - Unknown
+  - 1 - Balanced
+  - 2 - Balancing
+  - 3 - Cell imbalance
 
 
 **Capacity (Ah)**, dbus path: `/Capacity`, type _float_  
@@ -706,6 +908,67 @@ DC system input node is a DC measurement for loads in your system.
 **Total energy produced (kWh)**, dbus path: `/History/EnergyOut`, type _float_  
 
 
+## Dynamic ESS
+
+Dynamic ESS input node.
+
+**Is Dynamic ESS available**, dbus path: `/DynamicEss/Available`, type _enum_  
+  - 0 - System is not capable of doing DynamicEss
+  - 1 - System is capable of doing DynamicEss
+
+
+**Error**, dbus path: `/DynamicEss/ErrorCode`, type _enum_  
+  - 0 - No error
+  - 1 - No ESS
+  - 2 - ESS mode
+  - 3 - No matching schedule
+  - 4 - SOC low
+  - 5 - Battery capacity not configured
+
+
+**Active restrictions**, dbus path: `/DynamicEss/Restrictions`, type _enum_  
+  - 0 - No restrictions between battery and the grid
+  - 1 - Grid to battery energy flow is restricted
+  - 2 - Battery to grid energy flow is restricted
+  - 3 - No energy flow between battery and grid
+
+
+**Used strategy for current time slot**, dbus path: `/DynamicEss/Strategy`, type _enum_  
+  - 0 - Target SOC
+  - 1 - Self-consumption
+
+
+**The set target SOC for this time slot (%)**, dbus path: `/DynamicEss/TargetSoc`, type _float_  
+**Battery capacity (kWh)**, dbus path: `/Settings/DynamicEss/BatteryCapacity`, type _float_  
+**Full battery charge duration (hour)**, dbus path: `/Settings/DynamicEss/FullChargeDuration`, type _float_  
+**Full battery charge interval (day)**, dbus path: `/Settings/DynamicEss/FullChargeInterval`, type _float_  
+**Dynamic ESS mode**, dbus path: `/Settings/DynamicEss/Mode`, type _enum_  
+  - 0 - Off
+  - 1 - Auto
+  - 4 - Node-RED
+
+
+**Allow grid feed-in during this schedule**, dbus path: `/Settings/DynamicEss/Schedule/0/AllowGridFeedIn`, type _enum_  
+  - 0 - Not allowed
+  - 1 - Allowed
+
+
+**Duration for this schedule (Seconds)**, dbus path: `/Settings/DynamicEss/Schedule/0/Duration`, type _float_  
+**Active restrictions for this schedule**, dbus path: `/Settings/DynamicEss/Schedule/0/Restrictions`, type _enum_  
+  - 0 - No restrictions between battery and the grid
+  - 1 - Grid to battery energy flow is restricted
+  - 2 - Battery to grid energy flow is restricted
+  - 3 - No energy flow between battery and grid
+
+
+**Target SOC for this schedule (%)**, dbus path: `/Settings/DynamicEss/Schedule/0/Soc`, type _float_  
+**Used strategy for this schedule**, dbus path: `/Settings/DynamicEss/Schedule/0/Strategy`, type _enum_  
+  - 0 - Target SOC
+  - 1 - Self-consumption
+
+
+
+
 ## Digital Input
 
 With this node it is possible to read the digital inputs from the Venus device. The node only shows the enabled digital inputs, so first make sure to enable the input from the Venus OS GUI (_Settings -> I/O -> digital inputs_) for the desired readout.Depending on the selected type of input, different measurements become available.Also see the section on digital inputs in the Cerbo GX manual.
@@ -1056,7 +1319,7 @@ See https://github.com/victronenergy/venus/wiki/dbus#fuelcell for more informati
 
 ## Generator
 
-Generator input node for relay controlled and Fischer Panda generators.In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the (remote) console first.Also see here for more information.
+Generator input node for relay controlled and Fischer Panda generators.In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the (remote) console first.The Generator start/stop dropdown is for the generic generator. It can activate a relay, but also, in case of Fischer panda, a generator directly via D-Bus.The other option(s) are for generator data like voltages, RPM, oil pressure etcetera.Also see here for more information.
 
 **Generator not detected at AC input alarm**, dbus path: `/Alarms/NoGeneratorAtAcIn`, type _enum_  
   - 0 - No alarm
@@ -1093,7 +1356,7 @@ Generator input node for relay controlled and Fischer Panda generators.In order 
   - 5 - AcLoad
   - 6 - BatteryCurrent
   - 7 - BatteryVoltage
-  - 8 - InverterTemperatur
+  - 8 - InverterTemperature
   - 9 - InverterOverload
   - 10 - StopOnAc1
 
@@ -1103,15 +1366,15 @@ Generator input node for relay controlled and Fischer Panda generators.In order 
 **Generator start/stop state**, dbus path: `/State`, type _enum_  
   - 0 - Stopped
   - 1 - Running
+  - 2 - Warm-up
+  - 3 - Cool-down
+  - 4 - Stopping
   - 10 - Error
 
 
-
-
-## Energy Meter
-
-This node is essentially an energy meter showing volts, amps, power, energy etc. It is comparable with the input-gridmeter.
-
+**Run time since last test run (seconds)**, dbus path: `/TestRunIntervalRuntime`, type _float_  
+**Today's run time (seconds)**, dbus path: `/TodayRunTime`, type _float_  
+**AC Frequency (Hz)**, dbus path: `/Ac/Frequency`, type _float_  
 **Phase 1 current (A AC)**, dbus path: `/Ac/L1/Current`, type _float_  
 **Phase 1 frequency (Hz)**, dbus path: `/Ac/L1/Frequency`, type _float_  
 **Phase 1 power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
@@ -1124,7 +1387,8 @@ This node is essentially an energy meter showing volts, amps, power, energy etc.
 **Phase 3 frequency (Hz)**, dbus path: `/Ac/L3/Frequency`, type _float_  
 **Phase 3 power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
 **Phase 3 voltage (V AC)**, dbus path: `/Ac/L3/Voltage`, type _float_  
-**Auto start**, dbus path: `/AutoStart`, type _enum_  
+**The number of phases (1, 2 or 3)**, dbus path: `/NrOfPhases`, type _float_  
+**Remote start mode**, dbus path: `/RemoteStartModeEnabled`, type _enum_  
   - 0 - Disabled
   - 1 - Enabled
 
@@ -1134,10 +1398,12 @@ This node is essentially an energy meter showing volts, amps, power, energy etc.
 **DC output 1 - Voltage (V)**, dbus path: `/Dc/0/Voltage`, type _float_  
 **Engine coolant temperature (°C)**, dbus path: `/Engine/CoolantTemperature`, type _float_  
 **Engine exhaust temperature (°C)**, dbus path: `/Engine/ExaustTemperature`, type _float_  
+**Oil temperature (°C)**, dbus path: `/Engine/OilTemperature`, type _float_  
 **Engine load (%)**, dbus path: `/Engine/Load`, type _float_  
 **Oil pressure (kPa)**, dbus path: `/Engine/OilPressure`, type _float_  
 **Engine operating hours (s)**, dbus path: `/Engine/OperatingHours`, type _float_  
 **Engine speed (RPM)**, dbus path: `/Engine/Speed`, type _float_  
+**Nr of starts (absolute count)**, dbus path: `/Engine/Starts`, type _float_  
 **Engine winding temperature (°C)**, dbus path: `/Engine/WindingTemperature`, type _float_  
 **Error**, dbus path: `/ErrorCode`, type _enum_  
   - 0 - No error
@@ -1256,6 +1522,18 @@ This node is essentially an energy meter showing volts, amps, power, energy etc.
   - 10 - Error
 
 
+**DC current (DC A)**, dbus path: `/Dc/0/Current`, type _float_  
+**DC current (DC A)**, dbus path: `/Dc/0/Current`, type _float_  
+**Engine coolant temperature (Degrees celsius)**, dbus path: `/Engine/CoolantTemperature`, type _float_  
+**Engine exhaust temperature (Degrees celsius)**, dbus path: `/Engine/ExaustTemperature`, type _float_  
+**Engine load (%)**, dbus path: `/Engine/Load`, type _float_  
+**Oil pressure (kPa)**, dbus path: `/Engine/OilPressure`, type _float_  
+**Engine oil temperature (Degrees celsius)**, dbus path: `/Engine/OilTemperature`, type _float_  
+**Engine oil temperature (Seconds)**, dbus path: `/Engine/OperatingHours`, type _float_  
+**Heatsink temperature (RPM)**, dbus path: `/Engine/Speed`, type _float_  
+**Internal winding temperature (Degrees celsius)**, dbus path: `/Engine/WindingTemperature`, type _float_  
+**Heatsink temperature (Degrees celsius)**, dbus path: `/HeatsinkTemperature`, type _float_  
+**Starter battery voltage (DC V)**, dbus path: `/StarterVoltage`, type _float_  
 
 
 ## GPS
@@ -1563,6 +1841,12 @@ This is the Multi RS input node.
   - 2 - Alarm
 
 
+**Short Circuit Alarm**, dbus path: `/Alarms/ShortCircuit`, type _enum_  
+  - 0 - Ok
+  - 1 - Warning
+  - 2 - Alarm
+
+
 **Battery current (A DC)**, dbus path: `/Dc/0/Current`, type _float_  
 **Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
 **Battery voltage (V DC)**, dbus path: `/Dc/0/Voltage`, type _float_  
@@ -1609,6 +1893,11 @@ This is the Multi RS input node.
 **Disable charge**, dbus path: `/Ess/DisableCharge`, type _enum_  
   - 0 - Charge enabled
   - 1 - Charge disabled
+
+
+**Sustain active**, dbus path: `/Ess/Sustain`, type _enum_  
+  - 0 - Sustain inactive
+  - 1 - Sustain active
 
 
 **Maximum charge power today (W)**, dbus path: `/History/Daily/0/MaxPower`, type _float_  
@@ -1856,6 +2145,13 @@ This node is for obtaining information from the PV inverter.
 ## Settings
 
 With this node several settings can be read. Currently the focus is mainly on the Carlo Gavazzi Wired AC Sensors (cgwacs).
+
+**AC export current limit (A)**, dbus path: `/Settings/CGwacs/AcExportLimit`, type _float_  
+**AC import current limit (A)**, dbus path: `/Settings/CGwacs/AcImportLimit`, type _float_  
+**Mode for peakshaving**, dbus path: `/Settings/CGwacs/AlwaysPeakShave`, type _enum_  
+  - 0 - Above minimum SOC only
+  - 1 - Always
+
 
 **ESS max charge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxChargePercentage`, type _float_  
 **ESS max discharge current (fractional) (%)**, dbus path: `/Settings/CGwacs/MaxDischargePercentage`, type _float_  
@@ -2107,6 +2403,12 @@ This input node takes is for retrieving information from the com.victronenergy.s
 **AC Consumption L1 (W)**, dbus path: `/Ac/Consumption/L1/Power`, type _float_  
 **AC Consumption L2 (W)**, dbus path: `/Ac/Consumption/L2/Power`, type _float_  
 **AC Consumption L3 (W)**, dbus path: `/Ac/Consumption/L3/Power`, type _float_  
+**Power between meter and inverter/charger, L1 (W)**, dbus path: `/Ac/ConsumptionOnInput/L1/Power`, type _float_  
+**Power between meter and inverter/charger, L2 (W)**, dbus path: `/Ac/ConsumptionOnInput/L2/Power`, type _float_  
+**Power between meter and inverter/charger, L3 (W)**, dbus path: `/Ac/ConsumptionOnInput/L3/Power`, type _float_  
+**Power on output of inverter/charger, L1 (W)**, dbus path: `/Ac/ConsumptionOnOutput/L1/Power`, type _float_  
+**Power on output of inverter/charger, L2 (W)**, dbus path: `/Ac/ConsumptionOnOutput/L2/Power`, type _float_  
+**Power on output of inverter/charger, L3 (W)**, dbus path: `/Ac/ConsumptionOnOutput/L3/Power`, type _float_  
 **Genset Device Type**, dbus path: `/Ac/Genset/DeviceType`, type _float_  
 **Genset L1 (W)**, dbus path: `/Ac/Genset/L1/Power`, type _float_  
 **Genset L2 (W)**, dbus path: `/Ac/Genset/L2/Power`, type _float_  
@@ -2185,9 +2487,10 @@ The input-tank node is for retrieving tank level sensor information.Also see the
 **Fluid remaining (m3)**, dbus path: `/Remaining`, type _float_  
 **Tank sensor status**, dbus path: `/Status`, type _enum_  
   - 0 - Ok
-  - 1 - Disconnected
+  - 1 - Open circuit
   - 2 - Short circuited
-  - 3 - Unknown
+  - 3 - Reverse polarity
+  - 4 - Unknown
 
 
 
@@ -2207,7 +2510,7 @@ The input-tank node is for retrieving tank level sensor information.Also see the
 **Temperature scale factor**, dbus path: `/Scale`, type _float_  
 **Sensor status**, dbus path: `/Status`, type _enum_  
   - 0 - Ok
-  - 1 - Disconnected
+  - 1 - Open circuit
   - 2 - Short circuited
   - 3 - Reverse polarity
   - 4 - Unknown
@@ -2447,93 +2750,6 @@ Information from VE.Bus connected devices can be obtained with this node.
   - 1 - Enabled
 
 
-**UPS function L1**, dbus path: `/Devices/0/Settings/UpsFunction`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/1/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/1/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/1/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**UPS function L2**, dbus path: `/Devices/1/Settings/UpsFunction`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/2/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/2/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/2/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/3/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/3/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/3/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/4/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/4/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/4/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/5/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/5/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/5/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/6/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/6/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/6/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/7/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/7/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/7/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/8/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/8/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/8/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/9/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/9/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/9/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/10/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/10/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/10/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/11/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/11/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/11/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
 **Energy ACIn1 to AcOut (kWh)**, dbus path: `/Energy/AcIn1ToAcOut`, type _float_  
 **Energy AcIn1 to Inverter (kWh)**, dbus path: `/Energy/AcIn1ToInverter`, type _float_  
 **Energy ACIn2 to AcOut (kWh)**, dbus path: `/Energy/AcIn2ToAcOut`, type _float_  
@@ -2574,6 +2790,17 @@ Information from VE.Bus connected devices can be obtained with this node.
 **Mode is adjustable**, dbus path: `/ModeIsAdjustable`, type _enum_  
   - 0 - No
   - 1 - Yes
+
+
+**Configured output voltage (V AC)**, dbus path: `/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled**, dbus path: `/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**UPS function enabled**, dbus path: `/Settings/UpsFunction`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
 
 
 **VE.Bus state of charge (%)**, dbus path: `/Soc`, type _float_  
@@ -2674,6 +2901,24 @@ This node is for controlling the AC charger.
 
 
 
+## undefined Control
+
+This node is for controlling the Multi-RS and other future inverter/chargers.
+
+**ESS setpoint (W)**, dbus path: `/Ess/AcPowerSetpoint`, type _float_  
+**Disable Feed-in (into grid)**, dbus path: `/Ess/DisableFeedIn`, type _enum_  
+  - 0 - Feed-in enabled
+  - 1 - Feed-in disabled
+
+
+**ESS mode**, dbus path: `/Settings/Ess/Mode`, type _enum_  
+  - 1 - ESS with Phase Compensation
+  - 2 - ESS without phase compensation
+  - 3 - Disabled/External Control
+
+
+
+
 ## Battery Monitor Control
 
 Battery monitor output node, which can be used for controlling a Lynx Smart BMS.
@@ -2704,6 +2949,40 @@ This node allows for controlling an Orion XS.
 **/Mode**, dbus path: `/Mode`, type _enum_  
   - 1 - On
   - 4 - Off
+
+
+
+
+## Dynamic ESS Control
+
+Dynamic ESS output node.
+
+**Battery capacity (kWh)**, dbus path: `/Settings/DynamicEss/BatteryCapacity`, type _float_  
+**Full battery charge duration (hour)**, dbus path: `/Settings/DynamicEss/FullChargeDuration`, type _float_  
+**Full battery charge interval (day)**, dbus path: `/Settings/DynamicEss/FullChargeInterval`, type _float_  
+**Dynamic ESS mode**, dbus path: `/Settings/DynamicEss/Mode`, type _enum_  
+  - 0 - Off
+  - 1 - Auto
+  - 4 - Node-RED
+
+
+**Allow grid feed-in during this schedule**, dbus path: `/Settings/DynamicEss/Schedule/0/AllowGridFeedIn`, type _enum_  
+  - 0 - Not allowed
+  - 1 - Allowed
+
+
+**Duration for this schedule (Seconds)**, dbus path: `/Settings/DynamicEss/Schedule/0/Duration`, type _float_  
+**Active restrictions for this schedule**, dbus path: `/Settings/DynamicEss/Schedule/0/Restrictions`, type _enum_  
+  - 0 - No restrictions between battery and the grid
+  - 1 - Grid to battery energy flow is restricted
+  - 2 - Battery to grid energy flow is restricted
+  - 3 - No energy flow between battery and grid
+
+
+**Target SOC for this schedule (%)**, dbus path: `/Settings/DynamicEss/Schedule/0/Soc`, type _float_  
+**Used strategy for this schedule**, dbus path: `/Settings/DynamicEss/Schedule/0/Strategy`, type _enum_  
+  - 0 - Target SOC
+  - 1 - Self-consumption
 
 
 
@@ -2928,7 +3207,18 @@ This node can be used for controlling a generator via the relay. In order to use
   - 1 - Start generator
 
 
+**Set it before a manual start to make the generator run for a fixed amount of seconds. Once the generator is started it indicates the seconds left until the generator is stopped**, dbus path: `/ManualStartTimer`, type _float_  
 **Service countdown reset (1=Reset service counter)**, dbus path: `/ServiceCounterReset`, type _float_  
+**Start generator**, dbus path: `/Start`, type _enum_  
+  - 0 - Stop
+  - 1 - Start
+
+
+**Start generator**, dbus path: `/Start`, type _enum_  
+  - 0 - Stop generator
+  - 1 - Start generator
+
+
 
 
 ## Inverter Control
@@ -3053,7 +3343,13 @@ The relays of the Venus device can be controlled with this node. Make sure to se
 
 With this node several settings can be adjusted. Currently the focus is mainly on the Carlo Gavazzi Wired AC Sensors (cgwacs).
 
-**ESS control loop setpoint (W)**, dbus path: `/Settings/CGwacs/AcPowerSetPoint`, type _float_  
+**AC export current limit (A)**, dbus path: `/Settings/CGwacs/AcExportLimit`, type _float_  
+**AC import current limit (A)**, dbus path: `/Settings/CGwacs/AcImportLimit`, type _float_  
+**Mode for peakshaving**, dbus path: `/Settings/CGwacs/AlwaysPeakShave`, type _enum_  
+  - 0 - Above minimum SOC only
+  - 1 - Always
+
+
 **ESS Minimum SoC (unless grid fails) (%)**, dbus path: `/Settings/CGwacs/BatteryLife/MinimumSocLimit`, type _float_  
 **ESS BatteryLife state**, dbus path: `/Settings/CGwacs/BatteryLife/State`, type _enum_  
   - 0 - Unused, BL disabled
@@ -3163,98 +3459,6 @@ This output node is for writing to VE.Bus connected devices.
   - 1 - Enabled
 
 
-**UPS function L1**, dbus path: `/Devices/0/Settings/UpsFunction`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/1/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/1/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/1/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**UPS function L2**, dbus path: `/Devices/1/Settings/UpsFunction`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/2/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/2/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/2/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**UPS function L3**, dbus path: `/Devices/2/Settings/UpsFunction`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/3/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/3/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/3/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/4/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/4/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/4/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/5/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/5/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/5/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/6/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/6/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/6/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/7/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/7/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/7/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/8/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/8/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/8/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/9/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/9/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/9/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/10/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/10/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/10/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
-**Configured boost factor for VE.Bus unit 1**, dbus path: `/Devices/11/Settings/AssistCurrentBoostFactor`, type _float_  
-**Configured output voltage for VE.Bus unit 1 (V AC)**, dbus path: `/Devices/11/Settings/InverterOutputVoltage`, type _float_  
-**PowerAssist enabled unit 1**, dbus path: `/Devices/11/Settings/PowerAssistEnabled`, type _enum_  
-  - 0 - Disabled
-  - 1 - Enabled
-
-
 **ESS disable charge flag phase**, dbus path: `/Hub4/DisableCharge`, type _enum_  
   - 0 - Charge allowed
   - 1 - Charge disabled
@@ -3302,6 +3506,17 @@ _<p>Note that <tt>/ModeIsAdjustable</tt> needs to be set to 1.</p> _
 **Redetect VE.Bus system**, dbus path: `/RedetectSystem`, type _enum_  
   - 0 - No action
   - 1 - Redetect system
+
+
+**Configured output voltage (V AC)**, dbus path: `/Settings/InverterOutputVoltage`, type _float_  
+**PowerAssist enabled**, dbus path: `/Settings/PowerAssistEnabled`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
+
+
+**UPS function enabled**, dbus path: `/Settings/UpsFunction`, type _enum_  
+  - 0 - Disabled
+  - 1 - Enabled
 
 
 **VE.Bus state of charge (%)**, dbus path: `/Soc`, type _float_  
