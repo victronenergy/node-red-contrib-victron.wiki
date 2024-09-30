@@ -1,151 +1,10 @@
-<style>
-.red-ui-help dl.message-properties>dt {
-    white-space: normal;
-}
-</style>
-
-<script type="text/x-red" data-template-name="victron-client">
-
-  <div class="form-row">
-    <label style="min-width:190px" for="node-config-input-showValues"><i class="fa fa-eye"></i> Show values</label>
-    <input type="checkbox" checked id="node-config-input-showValues" style="max-width:30px">
-    <div class="info-text">
-    Show the last read/written values in the flow instead of "Ok" and "Connected". <br />
-    Note that it will show the last valid received value, even if there is an issue and new data is not being sent.
-  </div>
-  <div class="form-row">
-    <label style="min-width:190px" for="node-config-input-contextStore"><i class="fa fa-database"></i> Context store</label>
-    <input type="checkbox" checked id="node-config-input-contextStore" style="max-width:30px">
-    <div class="info-text">
-    Store the last read value into the (global) context.
-  </div>
-</script>
-
-<script type="text/x-red" data-help-name="victron-client">
-    <p>
-        The Victron Energy Configuration Node is a common
-        node providing access to the system dbus for all
-        other nodes.
-
-        The Configuration Node is always automatically (re-)created.
-    </p>
-
-    <p>
-Like the Venus OS GUI, all of the Node-RED Victron Energy nodes
-read and write from and to the <i>dbus</i>. This means that selectable
-options are <strong>only available</strong> if they also exist on the
-dbus.
-    </p>
-
-    <p>
-As with other Node-RED nodes, Victron Energy nodes consist of input-
-and output nodes, where we consider the input to be fetchable information
-supplied from the dbus system. Output nodes can write to the dbus system
-and thus alter its settings.
-   </p>
-
-   <p>
-The source code of the Victron Energy nodes can be found <a
-href="https://github.com/victronenergy/node-red-contrib-victron">here</a>.
-Please submit issues and feature requests to the issue tracker there.
-   </p>
-
-   <p>
-Questions can also be asked on the Victron Energy community:
-<a href="https://community.victronenergy.com/">https://community.victronenergy.com/</a>
-   </p>
-</script>
-
-<script type="text/javascript">
-    "use strict";
-
-    RED.nodes.registerType('victron-client', {
-        category: 'config',
-        color: '#a6bbcf',
-        defaults: {
-          showValues: { value: false },
-          contextStore: {value: true }
-        },
-        label: function label() {
-            return "Victron Energy Client";
-        },
-        hasUsers: false,
-        onpaletteremove: function onpaletteremove() {
-            RED.nodes.eachConfig(function (n) {
-                if (n.id === 'victron-client') RED.nodes.remove(n.id);
-            });
-            RED.nodes.dirty(true);
-        }
-    });
-</script>
-
-<script type="text/x-red" data-help-name="victron-input-custom">
-  <h3>Details</h3>
-
-  <p>A custom input node looks at the found services and paths on the dbus. This is particularly handy when you need information from
-    a service/path that is not available (yet) in an existing node.<br />
-    Downside of using the custom node is that there is no guarantee
-    that the service and path will remain existent with firmware updates. It also requires more knowledge of the underlying system as
-    the services and paths for the custom nodes don't come with documentation.
-  </p>
-
-  <p>
-    In order to check what type of value is used, the javascript <code>typeof</code> function is used on a cached value of the service/path.
-    If that returns a "number", the value allows for rounding (even if it is an integer).
-  </p>
-
-  <p>Please check the Venus documentation on used dbus services and paths for more information and valid values.
-  </p>
-
-  <h3>References</h3>
-
-  <p>Please use either the issues on the GitHub site or the Node-RED space on our community for questions, troubleshooting and suggestions.</p>
-
-  <ul>
-    <li><a href="https://github.com/victronenergy/venus/wiki/dbus">Documentation</a> - Venus documentation on used dbus services and available paths</li>
-    <li><a href="https://community.victronenergy.com/smart-spaces/71/node-red.html">Community</a> - Node-RED space in the Victron Energy community</li>
-  </ul>
-
-</script>
-
-<script type="text/x-red" data-help-name="victron-output-custom">
-  <h3>Details</h3>
-
-  <p>A custom output node can use the found services and paths on the dbus for writing to. This is particularly handy when you need
-    to write to a service/path that is not available (yet) in an existing node.<br />
-    Downside of using the custom node is that there is no
-    guarantee that the service and path will remain existent with firmware updates. It also requires more knowledge of the underlying
-    system as the services and paths for the custom nodes don't come with documentation. There are services and paths that are not
-    supposed to be written to by third party services.
-  </p>
-
-  <p>Please check the Venus documentation on used dbus services and paths for more information and valid values.
-  </p>
-
-  <h3>Custom fields</h3>
-
-  <p>By setting <code>msg.path</code> to a value as well, you can overrule the path that is being used on the dbus. This allows for
-  less nodes to be needed when creating a flow. When a custom <code>msg.path</code> is being used, the status will show a green
-  ring (where it otherwise shows a green dot).</p>
-
-  <h3>References</h3>
-
-  <p>Please use either the issues on the GitHub site or the Node-RED space on our community for questions, troubleshooting and suggestions.</p>
-
-  <ul>
-    <li><a href="https://github.com/victronenergy/venus/wiki/dbus">Documentation</a> - Venus documentation on used dbus services and available paths</li>
-    <li><a href="https://community.victronenergy.com/smart-spaces/71/node-red.html">Community</a> - Node-RED space in the Victron Energy community</li>
-  </ul>
-</script>
-
-<!-- # The rest of the file has been generated from services.json -->
 On this page you find and overview of _all_ possible services and measurements for the available nodes. The edit panel will only show items available in your system.
 For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An EasySolar-II GX has only one relay and thus will only show one.
 
 You can find more background information on the paths and how to use them [here](https://github.com/victronenergy/venus/wiki/dbus).
 
 **Input nodes:** [AC Charger](#ac-charger), [AC Load](#ac-load), [AC System](#ac-system), [Alternator](#alternator), [Battery Monitor](#battery-monitor), [DC-DC](#dc-dc), [DC Load](#dc-load), [DC Source](#dc-source), [DC System](#dc-system), [Dynamic ESS](#dynamic-ess), [Digital Input](#digital-input), [ESS](#ess), [EV Charger](#ev-charger), [Fuel cell](#fuel-cell), [Generator](#generator), [GPS](#gps), [Grid Meter](#grid-meter), [Inverter](#inverter), [Meteo](#meteo), [Motordrive](#motordrive), [Multi RS](#multi-rs), [Pulsemeter](#pulsemeter), [Pump](#pump), [PV Inverter](#pv-inverter), [Relay](#relay), [Settings](#settings), [Solar Charger](#solar-charger), [System](#system), [Tank Sensor](#tank-sensor), [Temperature Sensor](#temperature-sensor), [VE.Bus System](#ve.bus-system)  
-**Output nodes:** [AC Charger Control](#ac-charger-control), [Battery Monitor Control](#battery-monitor-control), [Charger Control](#charger-control), [DC-DC Control](#dc-dc-control), [Dynamic ESS Control](#dynamic-ess-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi RS Control](#multi-rs-control), [Pump Control](#pump-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
+**Output nodes:** [AC Charger Control](#ac-charger-control), [AC System Control](#ac-system-control), [Battery Monitor Control](#battery-monitor-control), [Charger Control](#charger-control), [DC-DC Control](#dc-dc-control), [Dynamic ESS Control](#dynamic-ess-control), [ESS Control](#ess-control), [EV Charger Control](#ev-charger-control), [GX Generator Control](#gx-generator-control), [Inverter Control](#inverter-control), [Multi RS Control](#multi-rs-control), [Pump Control](#pump-control), [PV Inverter Control](#pv-inverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solar Charger Control](#solar-charger-control), [VE.Bus System Control](#ve.bus-system-control)  
 If there are services and paths not covered by the above nodes, there are also 2 [custom nodes](#custom-nodes) that allow you to read from and write to all found dbus services and paths.
 # Input nodes
 
@@ -2901,7 +2760,7 @@ This node is for controlling the AC charger.
 
 
 
-## undefined Control
+## AC System Control
 
 This node is for controlling the Multi-RS and other future inverter/chargers.
 
