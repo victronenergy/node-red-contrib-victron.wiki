@@ -388,6 +388,7 @@ This node allows for monitoring the state of the battery.
 
 
 **Capacity (Ah)**, dbus path: `/Capacity`, type _float_  
+**Connection information**, dbus path: `/ConnectionInformation`, type _string_  
 **Consumed Amphours (Ah)**, dbus path: `/ConsumedAmphours`, type _float_  
 **Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
 **Mid-point voltage of the battery bank (V)**, dbus path: `/Dc/0/MidVoltage`, type _float_  
@@ -482,6 +483,10 @@ This node allows for monitoring the state of the battery.
   - 35 - Pre-charge timeout
 
 
+**SmartLithium error flag: Communication**, dbus path: `/Errors/SmartLithium/Communication`, type _float_  
+**SmartLithium error flag: Invalid configuration**, dbus path: `/Errors/SmartLithium/InvalidConfiguration`, type _float_  
+**SmartLithium error flag: Battery number**, dbus path: `/Errors/SmartLithium/NrOfBatteries`, type _float_  
+**SmartLithium error flag: Voltage**, dbus path: `/Errors/SmartLithium/Voltage`, type _float_  
 **Automatic syncs (count)**, dbus path: `/History/AutomaticSyncs`, type _float_  
 **Average discharge (Ah)**, dbus path: `/History/AverageDischarge`, type _float_  
 **Charge cycles (count)**, dbus path: `/History/ChargeCycles`, type _float_  
@@ -807,21 +812,78 @@ Dynamic ESS input node.
   - 4 - Node-RED
 
 
-**Allow grid feed-in during this schedule**, dbus path: `/Settings/DynamicEss/Schedule/0/AllowGridFeedIn`, type _enum_  
+**Allow grid feed-in during schedule 0**, dbus path: `/Settings/DynamicEss/Schedule/0/AllowGridFeedIn`, type _enum_  
   - 0 - Not allowed
   - 1 - Allowed
 
 
-**Duration for this schedule (Seconds)**, dbus path: `/Settings/DynamicEss/Schedule/0/Duration`, type _float_  
-**Active restrictions for this schedule**, dbus path: `/Settings/DynamicEss/Schedule/0/Restrictions`, type _enum_  
+**Duration for schedule 0 (Seconds)**, dbus path: `/Settings/DynamicEss/Schedule/0/Duration`, type _float_  
+**Active restrictions for schedule 0**, dbus path: `/Settings/DynamicEss/Schedule/0/Restrictions`, type _enum_  
   - 0 - No restrictions between battery and the grid
   - 1 - Grid to battery energy flow is restricted
   - 2 - Battery to grid energy flow is restricted
   - 3 - No energy flow between battery and grid
 
 
-**Target SOC for this schedule (%)**, dbus path: `/Settings/DynamicEss/Schedule/0/Soc`, type _float_  
-**Used strategy for this schedule**, dbus path: `/Settings/DynamicEss/Schedule/0/Strategy`, type _enum_  
+**Target SOC for schedule 0 (%)**, dbus path: `/Settings/DynamicEss/Schedule/0/Soc`, type _float_  
+**Used strategy for schedule 0**, dbus path: `/Settings/DynamicEss/Schedule/0/Strategy`, type _enum_  
+  - 0 - Target SOC
+  - 1 - Self-consumption
+
+
+**Allow grid feed-in during schedule 1**, dbus path: `/Settings/DynamicEss/Schedule/1/AllowGridFeedIn`, type _enum_  
+  - 0 - Not allowed
+  - 1 - Allowed
+
+
+**Duration for schedule 1 (Seconds)**, dbus path: `/Settings/DynamicEss/Schedule/1/Duration`, type _float_  
+**Active restrictions for schedule 1**, dbus path: `/Settings/DynamicEss/Schedule/1/Restrictions`, type _enum_  
+  - 0 - No restrictions between battery and the grid
+  - 1 - Grid to battery energy flow is restricted
+  - 2 - Battery to grid energy flow is restricted
+  - 3 - No energy flow between battery and grid
+
+
+**Target SOC for schedule 1 (%)**, dbus path: `/Settings/DynamicEss/Schedule/1/Soc`, type _float_  
+**Used strategy for schedule 1**, dbus path: `/Settings/DynamicEss/Schedule/1/Strategy`, type _enum_  
+  - 0 - Target SOC
+  - 1 - Self-consumption
+
+
+**Allow grid feed-in during schedule 2**, dbus path: `/Settings/DynamicEss/Schedule/2/AllowGridFeedIn`, type _enum_  
+  - 0 - Not allowed
+  - 1 - Allowed
+
+
+**Duration for schedule 2 (Seconds)**, dbus path: `/Settings/DynamicEss/Schedule/2/Duration`, type _float_  
+**Active restrictions for schedule 2**, dbus path: `/Settings/DynamicEss/Schedule/2/Restrictions`, type _enum_  
+  - 0 - No restrictions between battery and the grid
+  - 1 - Grid to battery energy flow is restricted
+  - 2 - Battery to grid energy flow is restricted
+  - 3 - No energy flow between battery and grid
+
+
+**Target SOC for schedule 2 (%)**, dbus path: `/Settings/DynamicEss/Schedule/2/Soc`, type _float_  
+**Used strategy for schedule 2**, dbus path: `/Settings/DynamicEss/Schedule/2/Strategy`, type _enum_  
+  - 0 - Target SOC
+  - 1 - Self-consumption
+
+
+**Allow grid feed-in during schedule 3**, dbus path: `/Settings/DynamicEss/Schedule/3/AllowGridFeedIn`, type _enum_  
+  - 0 - Not allowed
+  - 1 - Allowed
+
+
+**Duration for schedule 3 (Seconds)**, dbus path: `/Settings/DynamicEss/Schedule/3/Duration`, type _float_  
+**Active restrictions for schedule 3**, dbus path: `/Settings/DynamicEss/Schedule/3/Restrictions`, type _enum_  
+  - 0 - No restrictions between battery and the grid
+  - 1 - Grid to battery energy flow is restricted
+  - 2 - Battery to grid energy flow is restricted
+  - 3 - No energy flow between battery and grid
+
+
+**Target SOC for schedule 3 (%)**, dbus path: `/Settings/DynamicEss/Schedule/3/Soc`, type _float_  
+**Used strategy for schedule 3**, dbus path: `/Settings/DynamicEss/Schedule/3/Strategy`, type _enum_  
   - 0 - Target SOC
   - 1 - Self-consumption
 
@@ -1061,6 +1123,11 @@ _<p>Not used with DVCC.</p>_
   - 1 - Don’t feed excess AC-tied PV into the grid
 
 
+**Grid metering**, dbus path: `/Settings/CGwacs/RunWithoutGridMeter`, type _enum_  
+  - 0 - External meter
+  - 1 - Inverter/Charger
+
+
 **DVCC Charge current limit (A)**, dbus path: `/Settings/SystemSetup/MaxChargeCurrent`, type _float_  
 **DVCC Maximum charge voltage (V)**, dbus path: `/Settings/SystemSetup/MaxChargeVoltage`, type _float_  
 **Active SOC limit (%)**, dbus path: `/Control/ActiveSocLimit`, type _integer_  
@@ -1264,6 +1331,14 @@ Generator input node for relay controlled and Fischer Panda generators.In order 
 **Engine speed (RPM)**, dbus path: `/Engine/Speed`, type _float_  
 **Nr of starts (absolute count)**, dbus path: `/Engine/Starts`, type _float_  
 **Engine winding temperature (°C)**, dbus path: `/Engine/WindingTemperature`, type _float_  
+**Generator specific error code 0**, dbus path: `/Error/0/Id`, type _string_  
+**Generator specific error code 1**, dbus path: `/Error/1/Id`, type _string_  
+**Generator specific error code 2**, dbus path: `/Error/2/Id`, type _string_  
+**Generator specific error code 3**, dbus path: `/Error/3/Id`, type _string_  
+**Generator specific error code 4**, dbus path: `/Error/4/Id`, type _string_  
+**Generator specific error code 5**, dbus path: `/Error/5/Id`, type _string_  
+**Generator specific error code 6**, dbus path: `/Error/6/Id`, type _string_  
+**Generator specific error code 7**, dbus path: `/Error/7/Id`, type _string_  
 **Error**, dbus path: `/ErrorCode`, type _enum_  
   - 0 - No error
   - 1 - AC voltage L1 too low
@@ -1391,6 +1466,14 @@ Generator input node for relay controlled and Fischer Panda generators.In order 
 **Engine oil temperature (Seconds)**, dbus path: `/Engine/OperatingHours`, type _float_  
 **Heatsink temperature (RPM)**, dbus path: `/Engine/Speed`, type _float_  
 **Internal winding temperature (Degrees celsius)**, dbus path: `/Engine/WindingTemperature`, type _float_  
+**Generator specific error code 0**, dbus path: `/Error/0/Id`, type _string_  
+**Generator specific error code 1**, dbus path: `/Error/1/Id`, type _string_  
+**Generator specific error code 2**, dbus path: `/Error/2/Id`, type _string_  
+**Generator specific error code 3**, dbus path: `/Error/3/Id`, type _string_  
+**Generator specific error code 4**, dbus path: `/Error/4/Id`, type _string_  
+**Generator specific error code 5**, dbus path: `/Error/5/Id`, type _string_  
+**Generator specific error code 6**, dbus path: `/Error/6/Id`, type _string_  
+**Generator specific error code 7**, dbus path: `/Error/7/Id`, type _string_  
 **Heatsink temperature (Degrees celsius)**, dbus path: `/HeatsinkTemperature`, type _float_  
 **Starter battery voltage (DC V)**, dbus path: `/StarterVoltage`, type _float_  
 
@@ -2825,21 +2908,78 @@ Dynamic ESS output node.
   - 4 - Node-RED
 
 
-**Allow grid feed-in during this schedule**, dbus path: `/Settings/DynamicEss/Schedule/0/AllowGridFeedIn`, type _enum_  
+**Allow grid feed-in during schedule 0**, dbus path: `/Settings/DynamicEss/Schedule/0/AllowGridFeedIn`, type _enum_  
   - 0 - Not allowed
   - 1 - Allowed
 
 
-**Duration for this schedule (Seconds)**, dbus path: `/Settings/DynamicEss/Schedule/0/Duration`, type _float_  
-**Active restrictions for this schedule**, dbus path: `/Settings/DynamicEss/Schedule/0/Restrictions`, type _enum_  
+**Duration for schedule 0 (Seconds)**, dbus path: `/Settings/DynamicEss/Schedule/0/Duration`, type _float_  
+**Active restrictions for schedule 0**, dbus path: `/Settings/DynamicEss/Schedule/0/Restrictions`, type _enum_  
   - 0 - No restrictions between battery and the grid
   - 1 - Grid to battery energy flow is restricted
   - 2 - Battery to grid energy flow is restricted
   - 3 - No energy flow between battery and grid
 
 
-**Target SOC for this schedule (%)**, dbus path: `/Settings/DynamicEss/Schedule/0/Soc`, type _float_  
-**Used strategy for this schedule**, dbus path: `/Settings/DynamicEss/Schedule/0/Strategy`, type _enum_  
+**Target SOC for schedule 0 (%)**, dbus path: `/Settings/DynamicEss/Schedule/0/Soc`, type _float_  
+**Used strategy for schedule 0**, dbus path: `/Settings/DynamicEss/Schedule/0/Strategy`, type _enum_  
+  - 0 - Target SOC
+  - 1 - Self-consumption
+
+
+**Allow grid feed-in during schedule 1**, dbus path: `/Settings/DynamicEss/Schedule/1/AllowGridFeedIn`, type _enum_  
+  - 0 - Not allowed
+  - 1 - Allowed
+
+
+**Duration for schedule 1 (Seconds)**, dbus path: `/Settings/DynamicEss/Schedule/1/Duration`, type _float_  
+**Active restrictions for schedule 1**, dbus path: `/Settings/DynamicEss/Schedule/1/Restrictions`, type _enum_  
+  - 0 - No restrictions between battery and the grid
+  - 1 - Grid to battery energy flow is restricted
+  - 2 - Battery to grid energy flow is restricted
+  - 3 - No energy flow between battery and grid
+
+
+**Target SOC for schedule 1 (%)**, dbus path: `/Settings/DynamicEss/Schedule/1/Soc`, type _float_  
+**Used strategy for schedule 1**, dbus path: `/Settings/DynamicEss/Schedule/1/Strategy`, type _enum_  
+  - 0 - Target SOC
+  - 1 - Self-consumption
+
+
+**Allow grid feed-in during schedule 2**, dbus path: `/Settings/DynamicEss/Schedule/2/AllowGridFeedIn`, type _enum_  
+  - 0 - Not allowed
+  - 1 - Allowed
+
+
+**Duration for schedule 2 (Seconds)**, dbus path: `/Settings/DynamicEss/Schedule/2/Duration`, type _float_  
+**Active restrictions for schedule 2**, dbus path: `/Settings/DynamicEss/Schedule/2/Restrictions`, type _enum_  
+  - 0 - No restrictions between battery and the grid
+  - 1 - Grid to battery energy flow is restricted
+  - 2 - Battery to grid energy flow is restricted
+  - 3 - No energy flow between battery and grid
+
+
+**Target SOC for schedule 2 (%)**, dbus path: `/Settings/DynamicEss/Schedule/2/Soc`, type _float_  
+**Used strategy for schedule 2**, dbus path: `/Settings/DynamicEss/Schedule/2/Strategy`, type _enum_  
+  - 0 - Target SOC
+  - 1 - Self-consumption
+
+
+**Allow grid feed-in during schedule 3**, dbus path: `/Settings/DynamicEss/Schedule/3/AllowGridFeedIn`, type _enum_  
+  - 0 - Not allowed
+  - 1 - Allowed
+
+
+**Duration for schedule 3 (Seconds)**, dbus path: `/Settings/DynamicEss/Schedule/3/Duration`, type _float_  
+**Active restrictions for schedule 3**, dbus path: `/Settings/DynamicEss/Schedule/3/Restrictions`, type _enum_  
+  - 0 - No restrictions between battery and the grid
+  - 1 - Grid to battery energy flow is restricted
+  - 2 - Battery to grid energy flow is restricted
+  - 3 - No energy flow between battery and grid
+
+
+**Target SOC for schedule 3 (%)**, dbus path: `/Settings/DynamicEss/Schedule/3/Soc`, type _float_  
+**Used strategy for schedule 3**, dbus path: `/Settings/DynamicEss/Schedule/3/Strategy`, type _enum_  
   - 0 - Target SOC
   - 1 - Self-consumption
 
@@ -3017,6 +3157,11 @@ _<ul><li>-1: No limit</li><li> &gt;=0: limited system feed-in</li></ul><p>Applie
 **Don’t feed excess AC-coupled PV into grid**, dbus path: `/Settings/CGwacs/PreventFeedback`, type _enum_  
   - 0 - Feed excess AC-tied PV into grid
   - 1 - Don’t feed excess AC-tied PV into the grid
+
+
+**Grid metering**, dbus path: `/Settings/CGwacs/RunWithoutGridMeter`, type _enum_  
+  - 0 - External meter
+  - 1 - Inverter/Charger
 
 
 **Charge current limit (A)**, dbus path: `/Settings/SystemSetup/MaxChargeCurrent`, type _float_  
@@ -3367,6 +3512,7 @@ _<p>Note that <tt>/ModeIsAdjustable</tt> needs to be set to 1.</p> _
   - 1 - Redetect system
 
 
+**Power Assist boost factor**, dbus path: `/Settings/AssistCurrentBoostFactor`, type _float_  
 **Configured output voltage (V AC)**, dbus path: `/Settings/InverterOutputVoltage`, type _float_  
 **PowerAssist enabled**, dbus path: `/Settings/PowerAssistEnabled`, type _enum_  
   - 0 - Disabled
