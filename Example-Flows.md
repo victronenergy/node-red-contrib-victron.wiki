@@ -1,15 +1,36 @@
+# Victron Energy Node-RED Documentation
+
 All example flows have a json snippet attached to them. The flows can be easily imported in Node-RED by opening the top-right corner menu and clicking _Import > Clipboard._
 
 Do note that you might still need to add extra nodes to the palette (via _alt-shift-p -> Install_). Also note that after importing a flow, you might need to adjust the nodes to point to your hardware. 
 
 Please feel free to add your own Victron Energy (related) node examples here.
 
-## Scheduled control
+## Table of Contents
+1. [Scheduled Control](#scheduled-control)
+   - [Trigger Based Scheduling](#trigger-based-scheduling)
+   - [Event Based Scheduling](#event-based-scheduling)
+2. [Combining Inputs](#combining-inputs)
+   - [Night Time Rate Battery Charging](#charge-batteries-only-using-night-time-rates--unless-the-soc-is-critically-low)
+   - [Brightness-Based Lamp Control](#turn-the-lamp-on-if-its-dark-outside-turn-it-off-after-30-minutes-if-its-not-dark-anymore)
+3. [Temperature Dashboard](#temperature-dashboard)
+4. [Location Based Scheduling](#location-based-scheduling)
+5. [Monitor Disk Usage](#monitor-disk-usage)
+6. [Relay Switching](#relay-switching-from-the-dashboard)
+7. [MQTT Disk Space Monitoring](#using-mqtt-to-monitor-disk-space)
+8. [Solar Forecasting](#solar-forecasting)
+9. [Threshold Control](#threshold-control)
+10. [Load Shedding and MinSOC](#load-shedding-and-minsoc)
+11. [Only Messages at Regular Intervals](#only-messages-at-regular-intervals)
+12. [Run Generator at Certain Time](#run-generator-at-certain-time-when-soc-is-below-50)
+13. [Venus Reboot](#venus-reboot)
+
+## Scheduled Control
 
 ### Trigger based scheduling
 
 This example uses a built-in `inject` node to trigger a message at specified
-times every day.  It turns the inverter/charger on every morning at 6:00 AM
+times every day. It turns the inverter/charger on every morning at 6:00 AM
 (06:00) and switches it back off at 10:00 PM (22:00).
 
 ![Simple interval](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/wiki-simple-interval.png)
@@ -39,7 +60,7 @@ change the updates are send directly (about once a second). Also see issue
 [{"id":"1346a631.1b11da","type":"victron-input-vebus","z":"f00026185b490b05","service":"com.victronenergy.vebus/257","path":"/Mode","serviceObj":{"service":"com.victronenergy.vebus/257","name":"Quattro 24/3000/70-2x50"},"pathObj":{"path":"/Mode","type":"enum","name":"Switch Position","enum":{"1":"Charger Only","2":"Inverter Only","3":"On","4":"Off"}},"initial":"","name":"Quattro | Switch Position","onlyChanges":false,"x":210,"y":140,"wires":[["8d024799.d140a8"]]},{"id":"6163995.147aa68","type":"victron-output-vebus","z":"f00026185b490b05","service":"com.victronenergy.vebus/257","path":"/Mode","serviceObj":{"service":"com.victronenergy.vebus/257","name":"Quattro 24/3000/70-2x50"},"pathObj":{"path":"/Mode","type":"enum","name":"Switch Position","enum":{"1":"Charger Only","2":"Inverter Only","3":"On","4":"Off"},"writable":true},"initial":"","name":"Quattro | Switch Position","onlyChanges":true,"x":970,"y":140,"wires":[]},{"id":"8d024799.d140a8","type":"function","z":"f00026185b490b05","name":"is it night?","func":"// get current hours\nconst hr = new Date().getHours();\n\n// trigger a message if the time is between 12am and 6am or 'night'\nif (hr >= 23 || hr <= 6) {\n    return msg;\n}\n","outputs":1,"noerr":0,"initialize":"","finalize":"","libs":[],"x":430,"y":140,"wires":[["9d6486c9.60dd58"]]},{"id":"f7030089.433bd","type":"change","z":"f00026185b490b05","name":"set to 'off'","rules":[{"t":"set","p":"payload","pt":"msg","to":"4","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":760,"y":140,"wires":[["6163995.147aa68"]]},{"id":"9d6486c9.60dd58","type":"switch","z":"f00026185b490b05","name":"if not 'off'","property":"payload","propertyType":"msg","rules":[{"t":"neq","v":"4","vt":"num"}],"checkall":"true","repair":false,"outputs":1,"x":600,"y":140,"wires":[["f7030089.433bd"]]}]
 ```
 
-The same `inject` node can be used to trigger flows at a specific day of the week (such as "every Sunday at 12pm")  or at specific intervals on scheduled day and time (such as "trigger every 15 minutes, on Mondays and Sundays between 5pm and 7 pm").
+The same `inject` node can be used to trigger flows at a specific day of the week (such as "every Sunday at 12pm") or at specific intervals on scheduled day and time (such as "trigger every 15 minutes, on Mondays and Sundays between 5pm and 7 pm").
 
 For scheduling based on special days, random offsets, based on dusk, dawn or other timing, use the [node-red-big-timer](https://flows.nodered.org/node/node-red-contrib-bigtimer) node. This node can be installed via the menu (_Manage palette -> Install_)
 
@@ -111,8 +132,8 @@ a filter node. We set this to the mode _block unless value changes_.
 The last things we add are the dashboard nodes. In this case we add a text node and
 a chart.
 
-When you create your first dashboard, you need to add a new _ui\_group_, which in its turn
-requires to create a new _ui\_tab_ first. The easiest way to do this is following the
+When you create your first dashboard, you need to add a new _ui_group_, which in its turn
+requires to create a new _ui_tab_ first. The easiest way to do this is following the
 defaults and adjusting them at a later moment.
 
 ```
@@ -144,7 +165,26 @@ The json flow:
 [{"id":"29a12244e2a667cb","type":"tab","label":"Flow 1","disabled":false,"info":"","env":[]},{"id":"4357e7a1375cf691","type":"victron-input-gps","z":"29a12244e2a667cb","service":"com.victronenergy.gps.ve_ttyUSB0","path":"/Position/Longitude","serviceObj":{"service":"com.victronenergy.gps.ve_ttyUSB0","name":"NMEA-0183 GPS (USB0)","paths":[{"path":"/Altitude","type":"float","name":"Altitude (m)"},{"path":"/Course","type":"float","name":"Course (Deg)"},{"path":"/Fix","type":"integer","name":"Fix"},{"path":"/NrOfSatellites","type":"integer","name":"Number of satellites"},{"path":"/Position/Latitude","type":"float","name":"Latitude (LAT)"},{"path":"/Position/Longitude","type":"float","name":"Longitude (LNG)"},{"path":"/Speed","type":"float","name":"Speed (m/s)"}]},"pathObj":{"path":"/Position/Longitude","type":"float","name":"Longitude (LNG)"},"name":"","x":310,"y":160,"wires":[["6e4a74f29bcab40c"]]},{"id":"5a3e501b35b780ce","type":"victron-input-gps","z":"29a12244e2a667cb","service":"com.victronenergy.gps.ve_ttyUSB0","path":"/Position/Latitude","serviceObj":{"service":"com.victronenergy.gps.ve_ttyUSB0","name":"NMEA-0183 GPS (USB0)","paths":[{"path":"/Altitude","type":"float","name":"Altitude (m)"},{"path":"/Course","type":"float","name":"Course (Deg)"},{"path":"/Fix","type":"integer","name":"Fix"},{"path":"/NrOfSatellites","type":"integer","name":"Number of satellites"},{"path":"/Position/Latitude","type":"float","name":"Latitude (LAT)"},{"path":"/Position/Longitude","type":"float","name":"Longitude (LNG)"},{"path":"/Speed","type":"float","name":"Speed (m/s)"}]},"pathObj":{"path":"/Position/Latitude","type":"float","name":"Latitude (LAT)"},"name":"","x":300,"y":240,"wires":[["7adeba7b6989a6d6"]]},{"id":"6e4a74f29bcab40c","type":"change","z":"29a12244e2a667cb","name":"","rules":[{"t":"set","p":"longitude","pt":"flow","to":"payload","tot":"msg"}],"action":"","property":"","from":"","to":"","reg":false,"x":670,"y":160,"wires":[["86b1f6f717479363"]]},{"id":"7adeba7b6989a6d6","type":"change","z":"29a12244e2a667cb","name":"","rules":[{"t":"set","p":"latitude","pt":"flow","to":"","tot":"str"}],"action":"","property":"","from":"","to":"","reg":false,"x":660,"y":240,"wires":[["86b1f6f717479363"]]},{"id":"ce99faf0c4095c4b","type":"function","z":"29a12244e2a667cb","name":"","func":"msg.payload = \"geo_override \"+ \n  ( flow.get('longitude') || 52.35) +\n  \" \"+( flow.get('latitude') || 5.22 )\n\nreturn msg;","outputs":1,"noerr":0,"initialize":"","finalize":"","libs":[],"x":380,"y":320,"wires":[["1eeb46b96d9a0375"]]},{"id":"e6da11dc0b52b44a","type":"rbe","z":"29a12244e2a667cb","name":"","func":"rbe","gap":"","start":"","inout":"out","septopics":true,"property":"payload","topi":"topic","x":250,"y":320,"wires":[["ce99faf0c4095c4b"]]},{"id":"86b1f6f717479363","type":"link out","z":"29a12244e2a667cb","name":"","mode":"link","links":["4150a42bf9331654"],"x":895,"y":220,"wires":[]},{"id":"4150a42bf9331654","type":"link in","z":"29a12244e2a667cb","name":"","links":["86b1f6f717479363"],"x":155,"y":320,"wires":[["e6da11dc0b52b44a"]]},{"id":"1eeb46b96d9a0375","type":"bigtimer","z":"29a12244e2a667cb","outtopic":"","outpayload1":"","outpayload2":"","name":"Big Timer","comment":"","lat":0,"lon":0,"starttime":"5003","endtime":"5004","starttime2":0,"endtime2":0,"startoff":0,"endoff":0,"startoff2":0,"endoff2":0,"offs":0,"outtext1":"","outtext2":"","timeout":1440,"sun":true,"mon":true,"tue":true,"wed":true,"thu":true,"fri":true,"sat":true,"jan":true,"feb":true,"mar":true,"apr":true,"may":true,"jun":true,"jul":true,"aug":true,"sep":true,"oct":true,"nov":true,"dec":true,"day1":0,"month1":0,"day2":0,"month2":0,"day3":0,"month3":0,"day4":0,"month4":0,"day5":0,"month5":0,"day6":0,"month6":0,"day7":0,"month7":0,"day8":0,"month8":0,"day9":0,"month9":0,"day10":0,"month10":0,"day11":0,"month11":0,"day12":0,"month12":0,"d1":0,"w1":0,"d2":0,"w2":0,"d3":0,"w3":0,"d4":0,"w4":0,"d5":0,"w5":0,"d6":0,"w6":0,"xday1":0,"xmonth1":0,"xday2":0,"xmonth2":0,"xday3":0,"xmonth3":0,"xday4":0,"xmonth4":0,"xday5":0,"xmonth5":0,"xday6":0,"xmonth6":0,"xday7":0,"xmonth7":0,"xday8":0,"xmonth8":0,"xday9":0,"xmonth9":0,"xday10":0,"xmonth10":0,"xday11":0,"xmonth11":0,"xday12":0,"xmonth12":0,"xd1":0,"xw1":0,"xd2":0,"xw2":0,"xd3":0,"xw3":0,"xd4":0,"xw4":0,"xd5":0,"xw5":0,"xd6":0,"xw6":0,"suspend":false,"random":false,"randon1":false,"randoff1":false,"randon2":false,"randoff2":false,"repeat":true,"atstart":true,"odd":false,"even":false,"x":540,"y":320,"wires":[["162eafe97f1a64c2"],[],[]]},{"id":"162eafe97f1a64c2","type":"victron-output-relay","z":"29a12244e2a667cb","service":"com.victronenergy.system","path":"/Relay/0/State","serviceObj":{"service":"com.victronenergy.system","name":"Venus device","paths":[{"path":"/Relay/0/State","type":"enum","name":"Venus relay 1 state","enum":{"0":"Open","1":"Closed"},"writable":true},{"path":"/Relay/1/State","type":"enum","name":"Venus relay 2 state","enum":{"0":"Open","1":"Closed"},"writable":true}]},"pathObj":{"path":"/Relay/0/State","type":"enum","name":"Venus relay 1 state","enum":{"0":"Open","1":"Closed"},"writable":true},"initial":"","name":"","x":800,"y":320,"wires":[]}]
 ```
 
+## Monitor disk usage
 
+![Monitor disk usage flow](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-venus-disk-usage.png)
+
+Though not using the Victron nodes for this flow, you might want to keep track of the disk usage of your Venus device. This flow uses the exec node to use the `df` command to query the used capacity of the disk. It pipes the output of df into a quite fancy `awk` command that filters out the _ext4_ filesystems of the system and outputs the information as JSON. The JSON is then converted as input for a chart with double input. The whole flow is triggerd by an inject node that repeats every 5 minutes. 
+
+![Monitor disk usage dashboard](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-ui-venus-disk-usage.png)
+
+Of course this flow can be extended upon. E.g. by adding the _Relay Control_ node to it and switching a light at a certain threshold. Make sure to check the example on [relay switching (from the dashboard)](##relay-switching-from-the-dashboard) too.
+
+Do note that though the root filesystem (`/`) seems to be almost full, this filesystem will not fill up over time (as it is read-only). The main reason for adding it to this flow is to give an example with uses multiple inputs into a single chart.
+
+In order to use the flow as is, the following extra modules need to be installed:
+- `node-red-dashboard`
+- `node-red-contrib-ui-artless-gauge`
+
+The json flow:  
+```
+[{"id":"2572169effe3f2b3","type":"tab","label":"Disk usage","disabled":false,"info":"","env":[]},{"id":"0daeece3186ef220","type":"exec","z":"2572169effe3f2b3","command":"df -PT | awk 'BEGIN { ORS = \"\"; print \"[ \"}; /ext4/ { printf \"%s{\\\"name\\\": \\\"%s\\\", \\\"capacity\\\": %d, \\\"mount_point\\\": \\\"%s\\\"}\", separator, $1, substr($6, 1, length($6)-1), $7; separator = \", \"}; END { print \" ]\" }'","addpay":"","append":"","useSpawn":"false","timer":"","winHide":false,"oldrc":false,"name":"df - awk to json","x":420,"y":100,"wires":[["e9e64388253a46b7"],[],[]]},{"id":"6d206705feba0284","type":"inject","z":"2572169effe3f2b3","name":"every 5 minutes","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"300","crontab":"","once":true,"onceDelay":0.1,"topic":"","payloadType":"date","x":190,"y":100,"wires":[["0daeece3186ef220"]]},{"id":"e9e64388253a46b7","type":"function","z":"2572169effe3f2b3","name":"json to chart","func":"var df = JSON.parse(msg.payload);\n\nreturn [\n    { \"topic\": df[0].mount_point, \"payload\": df[0].capacity },\n    { \"topic\": df[1].mount_point, \"payload\": df[1].capacity },\n      ]","outputs":2,"noerr":0,"initialize":"","finalize":"","libs":[],"x":190,"y":160,"wires":[["6888ba1078a980bd","3e8e481d9b35f247"],["6888ba1078a980bd","63601ce5a6336684"]]},{"id":"6888ba1078a980bd","type":"ui_chart","z":"2572169effe3f2b3","name":"","group":"c1d025375d7da0a8","order":0,"width":"9","height":"4","label":"","chartType":"line","legend":"true","xformat":"HH:mm","interpolate":"linear","nodata":"","dot":false,"ymin":"0","ymax":"100","removeOlder":1,"removeOlderPoints":"","removeOlderUnit":"604800","cutout":0,"useOneColor":false,"useUTC":false,"colors":["#1f77b4","#d65151","#ff7f0e","#2ca02c","#98df8a","#d62728","#ff9896","#9467bd","#c5b0d5"],"outputs":1,"useDifferentColor":false,"className":"","x":410,"y":240,"wires":[[]]},{"id":"63601ce5a6336684","type":"ui_artlessgauge","z":"2572169effe3f2b3","group":"c1d025375d7da0a8","order":1,"width":0,"height":0,"name":"gauge /data","icon":"fa-hdd-o","label":"/data","unit":"%","layout":"radial","decimals":0,"differential":false,"minmax":true,"colorTrack":"#555555","style":"","colorFromTheme":true,"property":"payload","secondary":"secondary","inline":true,"animate":true,"sectors":[{"val":0,"col":"#16c309","t":"min","dot":0},{"val":95,"col":"#dc7118","t":"sec","dot":0},{"val":100,"col":"#dc7118","t":"max","dot":0}],"lineWidth":3,"bgcolorFromTheme":true,"diffCenter":"","x":430,"y":200,"wires":[]},{"id":"3e8e481d9b35f247","type":"ui_artlessgauge","z":"2572169effe3f2b3","group":"c1d025375d7da0a8","order":1,"width":0,"height":0,"name":"gauge /root","icon":"fa-hdd-o","label":"/root","unit":"%","layout":"radial","decimals":0,"differential":false,"minmax":true,"colorTrack":"#555555","style":"","colorFromTheme":true,"property":"payload","secondary":"secondary","inline":true,"animate":true,"sectors":[{"val":0,"col":"#16c309","t":"min","dot":0},{"val":95,"col":"#dc7118","t":"sec","dot":0},{"val":100,"col":"#dc7118","t":"max","dot":0}],"lineWidth":3,"bgcolorFromTheme":true,"diffCenter":"","x":430,"y":160,"wires":[]},{"id":"c1d025375d7da0a8","type":"ui_group","name":"Disk usage","tab":"e911cf6c5b4b89b4","order":1,"disp":true,"width":"12","collapse":true,"className":""},{"id":"e911cf6c5b4b89b4","type":"ui_tab","name":"Home","icon":"fa-disk","disabled":false,"hidden":false}]
+```
 ## Monitor disk usage
 
 ![Monitor disk usage flow](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-venus-disk-usage.png)
@@ -224,8 +264,6 @@ It uses the a few extra modules, which need to be added to the palette first:
 
 ## Load shedding and MinSOC
 
-![Load shedding](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-load-shedding.png)
-
 When the demand for electricity exceeds the available supply, planned supply
 interruptions may have to be carried out. This is called load shedding and is
 common in South Africa (and possibly other places). When a scheduled grid
@@ -239,6 +277,10 @@ longer a load shedding event typically lasts.
 For configuration of the node, you first will need to apply for a free (not
 for businesses) license key on [https://eskomsepush.gumroad.com/l/api](https://eskomsepush.gumroad.com/l/api).
 
+## Load shedding and MinSOC (continued)
+
+![Load shedding](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-load-shedding.png)
+
 The switch node is used for determining the desired MinSOC value. Each stage
 has a different output and the change node is uses for setting the MinSOC in
 the `msg.payload` for the ESS control node.
@@ -246,34 +288,33 @@ the `msg.payload` for the ESS control node.
 In order to use the flow as is, the following extra module need to be installed:  
 - `node-red-contrib-eskomsepush`
 
-The json flow:
 ```
 [{"id":"854cb9223eb1d95f","type":"eskomsepush","z":"7095b9db2dd9e047","name":"","licensekey":"","area":"capetown-3-helderbergvillage","statusselect":"capetown","test":false,"x":250,"y":220,"wires":[["685df7425884177e"],[]]},{"id":"685df7425884177e","type":"switch","z":"7095b9db2dd9e047","name":"Stage","property":"stage","propertyType":"msg","rules":[{"t":"eq","v":"1","vt":"str"},{"t":"eq","v":"2","vt":"str"},{"t":"eq","v":"3","vt":"str"},{"t":"eq","v":"4","vt":"str"},{"t":"eq","v":"5","vt":"str"},{"t":"eq","v":"6","vt":"str"},{"t":"eq","v":"7","vt":"str"},{"t":"eq","v":"8","vt":"str"},{"t":"else"}],"checkall":"true","repair":false,"outputs":9,"x":430,"y":220,"wires":[["d52bbef6b535646e"],["d52bbef6b535646e"],["9a6d3dab537b880f"],["f1c3df4e680f41a6"],["02a4b5afeb44828f"],["a4c5cec636c88ea4"],["a5f3427bd40f7aa1"],["a5f3427bd40f7aa1"],["c80133f055cc326a"]],"inputLabels":["EskomSePush API"],"outputLabels":["stage 1","stage 2","stage 3","stage 4","stage 5","stage 6","stage 7","stage 8","otherwise"]},{"id":"9a6d3dab537b880f","type":"change","z":"7095b9db2dd9e047","name":"60%","rules":[{"t":"set","p":"payload","pt":"msg","to":"60","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":140,"wires":[["c7e0a8b8221196b2"]]},{"id":"02a4b5afeb44828f","type":"change","z":"7095b9db2dd9e047","name":"80%","rules":[{"t":"set","p":"payload","pt":"msg","to":"80","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":220,"wires":[["c7e0a8b8221196b2"]]},{"id":"a5f3427bd40f7aa1","type":"change","z":"7095b9db2dd9e047","name":"100%","rules":[{"t":"set","p":"payload","pt":"msg","to":"100","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":300,"wires":[["c7e0a8b8221196b2"]]},{"id":"d811aee571fa6d6b","type":"victron-output-settings","z":"7095b9db2dd9e047","service":"com.victronenergy.settings","path":"/Settings/CGwacs/BatteryLife/MinimumSocLimit","serviceObj":{"service":"com.victronenergy.settings","name":"Venus settings"},"pathObj":{"path":"/Settings/CGwacs/BatteryLife/MinimumSocLimit","type":"float","name":"ESS Minimum SoC (unless grid fails) (%)","writable":true},"name":"","onlyChanges":false,"x":1030,"y":200,"wires":[]},{"id":"a4c5cec636c88ea4","type":"change","z":"7095b9db2dd9e047","name":"90%","rules":[{"t":"set","p":"payload","pt":"msg","to":"90","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":260,"wires":[["c7e0a8b8221196b2"]]},{"id":"f1c3df4e680f41a6","type":"change","z":"7095b9db2dd9e047","name":"70%","rules":[{"t":"set","p":"payload","pt":"msg","to":"70","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":180,"wires":[["c7e0a8b8221196b2"]]},{"id":"d52bbef6b535646e","type":"change","z":"7095b9db2dd9e047","name":"50%","rules":[{"t":"set","p":"payload","pt":"msg","to":"50","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":100,"wires":[["c7e0a8b8221196b2"]]},{"id":"c80133f055cc326a","type":"change","z":"7095b9db2dd9e047","name":"30%","rules":[{"t":"set","p":"payload","pt":"msg","to":"30","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":610,"y":340,"wires":[["c7e0a8b8221196b2"]]},{"id":"c7e0a8b8221196b2","type":"junction","z":"7095b9db2dd9e047","x":760,"y":200,"wires":[["d811aee571fa6d6b"]]}]
 ```
 
 ## Only messages at regular intervals
 
-<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/messages-at-regular-intervals.png" alt="Messages at regular intervals" width=50% height=50%>
+![Messages at regular intervals](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/messages-at-regular-intervals.png)
 
-The Victron input nodes send out a message on each value change. If the ‘only
-changes’ checkbox is set, this will be the only output of the node. If the “only
-changes” checkbox is not set, the node also sends out the current value each 5
+The Victron input nodes send out a message on each value change. If the 'only
+changes' checkbox is set, this will be the only output of the node. If the "only
+changes" checkbox is not set, the node also sends out the current value each 5
 seconds.
 
 In some cases you want more control and use the latest value on a regular
 interval. This can be quite easily acchieved by using the default Node-RED
 nodes.
 
-<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/change-node-context-store.png" alt="Change node context store" width=50% height=50%>
+![Change node context store](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/change-node-context-store.png)
 
 First part is to store the value to the context by using a change node. In
 the edit panel, store the `msg.payload` to a variable under `flow.` (or
 `global.`). The rest of the naming is up to you, you can use dots to make
 an object of the context.
 
-<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/inject-node-context-read.png" alt="Inject node context read" width=50% height=50%>
+![Inject node context read](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/inject-node-context-read.png)
 
-<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/inject-node-regular-intervals.png" alt="Inject node regular intervals" width=50% height=50%>
+![Inject node regular intervals](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/inject-node-regular-intervals.png)
 
 Then use an inject node to inject that stored value at regular intervals.
 
@@ -289,12 +330,12 @@ Further reading/references:
 The following flow creates a Generator auto start flow that checks daily at 18.00 if
 the SOC is below 50%. If that is the case, the generator will run for 45 minutes. If
 the SOC is above 50%, the second output will trigger, resulting in no action.  
+
 <img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator.png" alt="Flow: generator" width="90%">
 
 To zoom in on some of the aspects. The SOC is stored in a context, using the change
 node, saving the SOC in `flow.SOC`.  
 <img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator-store-soc.png" alt="Change node: Store SOC" width="476">
-
 
 The inject node runs every day at 18.00, injecting a timestamp.  
 <img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator-inject.png" alt="Inject node: run at specific time" width="462">
@@ -307,7 +348,6 @@ The trigger node outputs a `1` first, starting the generator. After 45 minutes, 
 outputs a `0` to stop the generator again.  
 <img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator-trigger.png" alt="Trigger node: run for 45 minutes" width="479">
 
-The flow:
 ```
 [{"id":"cf9d688b7ae528a7","type":"inject","z":"2cbcdd20e4e45c73","name":"Start generator daily at 18.00","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"00 18 * * *","once":false,"onceDelay":0.1,"topic":"Start generator","payload":"","payloadType":"date","x":230,"y":220,"wires":[["3788e2040212ca78"]]},{"id":"6f5910b8ec1ace37","type":"victron-input-battery","z":"2cbcdd20e4e45c73","service":"com.victronenergy.battery/277","path":"/Soc","serviceObj":{"service":"com.victronenergy.battery/277","name":"SmartShunt BlCI v3"},"pathObj":{"path":"/Soc","type":"float","name":"State of charge (%)"},"name":"","onlyChanges":false,"roundValues":"1","x":240,"y":160,"wires":[["3039a8bf46712c06"]]},{"id":"3039a8bf46712c06","type":"change","z":"2cbcdd20e4e45c73","name":"Store SOC","rules":[{"t":"set","p":"SOC","pt":"flow","to":"payload","tot":"msg"}],"action":"","property":"","from":"","to":"","reg":false,"x":510,"y":160,"wires":[[]]},{"id":"3788e2040212ca78","type":"switch","z":"2cbcdd20e4e45c73","name":"Start if SOC is <= 50 %","property":"SOC","propertyType":"flow","rules":[{"t":"lte","v":"50","vt":"num"},{"t":"else"}],"checkall":"true","repair":false,"outputs":2,"x":510,"y":220,"wires":[["38217b011e840726"],[]],"outputLabels":["Start generator","Do not start generator"]},{"id":"f47d5fae60134d8f","type":"victron-output-generator","z":"2cbcdd20e4e45c73","service":"com.victronenergy.generator/0","path":"/ManualStart","serviceObj":{"service":"com.victronenergy.generator/0","name":"Generator start/stop"},"pathObj":{"path":"/ManualStart","type":"enum","name":"Manual Start","enum":{"0":"Stop generator","1":"Start generator"},"writable":true},"initial":"","name":"","onlyChanges":false,"x":1020,"y":200,"wires":[]},{"id":"38217b011e840726","type":"trigger","z":"2cbcdd20e4e45c73","name":"Run for 45 minutes","op1":"1","op2":"0","op1type":"num","op2type":"num","duration":"45","extend":false,"overrideDelay":false,"units":"min","reset":"","bytopic":"all","topic":"topic","outputs":1,"x":750,"y":200,"wires":[["f47d5fae60134d8f"]]}]
 ```
@@ -321,7 +361,6 @@ easily achieved. The example flow shows you how to trigger the reboot using an i
 
 <img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-custom-control-reboot.png" alt="Custom control reboot" width="654">
 
-The json flow:
 ```
 [{"id":"d3fa8a27dfe6a9c8","type":"inject","z":"d3a3da3be86b754c","name":"Reboot now","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"1","payloadType":"num","x":330,"y":200,"wires":[["e87b20edffc17690"]]},{"id":"e87b20edffc17690","type":"victron-output-custom","z":"d3a3da3be86b754c","service":"com.victronenergy.platform","path":"/Device/Reboot","serviceObj":{"service":"com.victronenergy.platform","name":"com.victronenergy.platform"},"pathObj":{"path":"/Device/Reboot","name":"/Device/Reboot","type":"number"},"name":"","onlyChanges":false,"x":690,"y":200,"wires":[]}]
 ```
