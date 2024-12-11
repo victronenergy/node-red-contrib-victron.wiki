@@ -165,6 +165,7 @@ Managing service for Multi-RS and other future inverter/chargers.
   - 9 - Inverting
   - 10 - Power assist
   - 11 - Power supply
+  - 250 - Blocked
   - 252 - External control
 
 
@@ -1602,9 +1603,14 @@ This node is for reading from an inverter.
 **Maximum power for yesterday on tracker 3 (W)**, dbus path: `/History/Daily/1/Pv/3/MaxPower`, type _float_  
 **Yield today for yesterday on tracker 3 (kWh)**, dbus path: `/History/Daily/1/Pv/3/Yield`, type _float_  
 **Mode**, dbus path: `/Mode`, type _enum_  
-  - 2 - Inverter on
+  - 1 - Charger only
+  - 2 - Inverter only
+  - 3 - On
   - 4 - Off
-  - 5 - Low Power/ECO
+  - 5 - Low Power/Eco
+  - 251 - Passthrough
+  - 252 - Standby
+  - 253 - Hibernate
 
 
 **Inverter model**, dbus path: `/ProductId`, type _float_  
@@ -2089,7 +2095,7 @@ This node is for obtaining information from the PV inverter.
 With this node several settings can be read. Currently the focus is mainly on the Carlo Gavazzi Wired AC Sensors (cgwacs).
 
 **AC export current limit (A)**, dbus path: `/Settings/CGwacs/AcExportLimit`, type _float_  
-**AC import current limit (A)**, dbus path: `/Settings/CGwacs/AcImportLimit`, type _float_  
+**AC input current limit (A)**, dbus path: `/Settings/CGwacs/AcInputLimit`, type _float_  
 **Mode for peakshaving**, dbus path: `/Settings/CGwacs/AlwaysPeakShave`, type _enum_  
   - 0 - Above minimum SOC only
   - 1 - Always
@@ -2312,6 +2318,7 @@ Information from the Solar charger can be read with this node.
   - 1 - Closed
 
 
+**The maximum configured (non-volatile) charge current (A). This is the same as set by VictronConnect.**, dbus path: `/Settings/ChargeCurrentLimit`, type _float_  
 **Charge state**, dbus path: `/State`, type _enum_  
   - 0 - Off
   - 2 - Fault
@@ -2463,6 +2470,10 @@ The input-tank node is for retrieving tank level sensor information.Also see the
   - 0 - Battery
   - 1 - Fridge
   - 2 - Generic
+  - 3 - Room;
+  - 4 - Outdoor
+  - 5 - WaterHeater
+  - 6 - Freezer
 
 
 **Sensor battery voltage (V)**, dbus path: `/BatteryVoltage`, type _float_  
@@ -3230,9 +3241,14 @@ This node can be used for controlling a generator via the relay. In order to use
 This node can be used for controlling the inverter.
 
 **Mode**, dbus path: `/Mode`, type _enum_  
-  - 2 - Inverter on
+  - 1 - Charger only
+  - 2 - Inverter only
+  - 3 - On
   - 4 - Off
-  - 5 - Low Power/ECO
+  - 5 - Low Power/Eco
+  - 251 - Passthrough
+  - 252 - Standby
+  - 253 - Hibernate
 
 
 
@@ -3341,6 +3357,11 @@ The relays of the Venus device can be controlled with this node. Make sure to se
   - 1 - Closed
 
 
+**Relay on the MPPT**, dbus path: `/Relay/0/State`, type _enum_  
+  - 0 - Open
+  - 1 - Closed
+
+
 
 
 ## Settings Control
@@ -3437,6 +3458,7 @@ With this node the solar charger can be switched on and off.
   - 4 - Off
 
 
+**The maximum configured (non-volatile) charge current (A). This is the same as set by VictronConnect.**, dbus path: `/Settings/ChargeCurrentLimit`, type _float_  
 
 
 ## VE.Bus System Control
