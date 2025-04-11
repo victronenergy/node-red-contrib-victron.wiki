@@ -3,8 +3,8 @@ For example a Cerbo CX has 2 relays and thus will show 2 relays to control. An E
 
 You can find more background information on the paths and how to use them [here](https://github.com/victronenergy/venus/wiki/dbus).
 
-**Input nodes:** [Accharger](#accharger), [Acload](#acload), [Acsystem](#acsystem), [Alternator](#alternator), [Battery](#battery), [Charger](#charger), [Dcdc](#dcdc), [Dcload](#dcload), [Dcsource](#dcsource), [Dcsystem](#dcsystem), [Dess](#dess), [Digitalinput](#digitalinput), [Ess](#ess), [Evcharger](#evcharger), [Fuelcell](#fuelcell), [Generator](#generator), [Gps](#gps), [Gridmeter](#gridmeter), [Inverter](#inverter), [Io Extender](#io-extender), [Meteo](#meteo), [Motordrive](#motordrive), [Multi](#multi), [Pulsemeter](#pulsemeter), [Pump](#pump), [Pvinverter](#pvinverter), [Relay](#relay), [Settings](#settings), [Solarcharger](#solarcharger), [System](#system), [Tank](#tank), [Temperature](#temperature), [Vebus](#vebus)  
-**Output nodes:** [Accharger Control](#accharger-control), [Acsystem Control](#acsystem-control), [Battery Control](#battery-control), [Charger Control](#charger-control), [Dess Control](#dess-control), [Ess Control](#ess-control), [Evcharger Control](#evcharger-control), [Generator Control](#generator-control), [Inverter Control](#inverter-control), [Io Extender Control](#io-extender-control), [Multi Control](#multi-control), [Pump Control](#pump-control), [Pvinverter Control](#pvinverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solarcharger Control](#solarcharger-control), [Tank Control](#tank-control), [Temperature Control](#temperature-control), [Vebus Control](#vebus-control)  
+**Input nodes:** [Accharger](#accharger), [Acload](#acload), [Acsystem](#acsystem), [Alternator](#alternator), [Battery](#battery), [Charger](#charger), [Dcdc](#dcdc), [Dcload](#dcload), [Dcsource](#dcsource), [Dcsystem](#dcsystem), [Dess](#dess), [Digitalinput](#digitalinput), [Ess](#ess), [Evcharger](#evcharger), [Fuelcell](#fuelcell), [Generator](#generator), [Gps](#gps), [Gridmeter](#gridmeter), [Inverter](#inverter), [Switch](#switch), [Meteo](#meteo), [Motordrive](#motordrive), [Multi](#multi), [Pulsemeter](#pulsemeter), [Pump](#pump), [Pvinverter](#pvinverter), [Relay](#relay), [Settings](#settings), [Solarcharger](#solarcharger), [System](#system), [Tank](#tank), [Temperature](#temperature), [Vebus](#vebus)  
+**Output nodes:** [Accharger Control](#accharger-control), [Acsystem Control](#acsystem-control), [Battery Control](#battery-control), [Charger Control](#charger-control), [Dess Control](#dess-control), [Ess Control](#ess-control), [Evcharger Control](#evcharger-control), [Generator Control](#generator-control), [Inverter Control](#inverter-control), [Switch Control](#switch-control), [Multi Control](#multi-control), [Pump Control](#pump-control), [Pvinverter Control](#pvinverter-control), [Relay Control](#relay-control), [Settings Control](#settings-control), [Solarcharger Control](#solarcharger-control), [Tank Control](#tank-control), [Temperature Control](#temperature-control), [Vebus Control](#vebus-control)  
 If there are services and paths not covered by the above nodes, there are also 2 [custom nodes](#custom-nodes) that allow you to read from and write to all found dbus services and paths.
 
 # Input nodes
@@ -1581,9 +1581,9 @@ This node is for reading from an inverter.
 
 
 
-## Io Extender
+## Switch
 
-**io-extender** node is for the usb-connected I/O extender
+**switch** node can be used for the usb-connected I/O extender.
 
 **Output 1 state**, dbus path: `/SwitchableOutput/output_1/State`, type _enum_ (Mode: _both_)  
   - 0 - Off
@@ -1645,7 +1645,7 @@ This node is for reading from an inverter.
   - 0 - Off
   - 1 - On
 
-**Relay 3 state**, dbus path: `/SwitchableOutput/relay_3/State`, type _enum_ (Mode: _both_)  
+**Solid switch state**, dbus path: `/SwitchableOutput/relay_3/State`, type _enum_ (Mode: _both_)  
   - 0 - Off
   - 1 - On
 
@@ -2113,14 +2113,6 @@ Information from the Solar charger can be read with this node.
 **Alarm**, dbus path: `/Alarms/Alarm`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
-
-**High batt. voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
-  - 0 - No alarm
-  - 1 - Alarm
-
-**Low batt. voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
-  - 0 - No alarm
-  - 1 - Alarm
 
 **Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
 **Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
@@ -3933,9 +3925,9 @@ This node is for reading from an inverter.
 
 
 
-## Io Extender Control
+## Switch Control
 
-**io-extender** node is for the usb-connected I/O extender
+**switch** node can be used for the usb-connected I/O extender.
 
 **Output 1 state**, dbus path: `/SwitchableOutput/output_1/State`, type _enum_ (Mode: _both_)  
   - 0 - Off
@@ -3997,7 +3989,7 @@ This node is for reading from an inverter.
   - 0 - Off
   - 1 - On
 
-**Relay 3 state**, dbus path: `/SwitchableOutput/relay_3/State`, type _enum_ (Mode: _both_)  
+**Solid switch state**, dbus path: `/SwitchableOutput/relay_3/State`, type _enum_ (Mode: _both_)  
   - 0 - Off
   - 1 - On
 
@@ -4429,14 +4421,6 @@ Information from the Solar charger can be read with this node.
 **Alarm**, dbus path: `/Alarms/Alarm`, type _enum_  
   - 0 - No alarm
   - 2 - Alarm
-
-**High batt. voltage alarm**, dbus path: `/Alarms/HighVoltage`, type _enum_  
-  - 0 - No alarm
-  - 1 - Alarm
-
-**Low batt. voltage alarm**, dbus path: `/Alarms/LowVoltage`, type _enum_  
-  - 0 - No alarm
-  - 1 - Alarm
 
 **Battery current (A)**, dbus path: `/Dc/0/Current`, type _float_  
 **Battery temperature (°C)**, dbus path: `/Dc/0/Temperature`, type _float_  
