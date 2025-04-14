@@ -33,7 +33,7 @@ This example uses a built-in `inject` node to trigger a message at specified
 times every day. It turns the inverter/charger on every morning at 6:00 AM
 (06:00) and switches it back off at 10:00 PM (22:00).
 
-![Simple interval](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/wiki-simple-interval.png)
+![Simple interval](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/wiki-simple-interval.png)
 
 ```
 [{"id":"aaa14838.e2a268","type":"inject","z":"c0b678ed1e45492c","name":"Trigger 'ON' at 22:00","repeat":"","crontab":"00 22 * * *","once":false,"onceDelay":0.1,"topic":"","payload":"3","payloadType":"num","x":340,"y":220,"wires":[["87b4cc47.a7886"]]},{"id":"e2730bab.207058","type":"inject","z":"c0b678ed1e45492c","name":"Trigger 'OFF' at 6:00","repeat":"","crontab":"00 06 * * *","once":false,"onceDelay":0.1,"topic":"","payload":"4","payloadType":"num","x":340,"y":260,"wires":[["87b4cc47.a7886"]]},{"id":"87b4cc47.a7886","type":"victron-output-vebus","z":"c0b678ed1e45492c","service":"com.victronenergy.vebus/257","path":"/Mode","serviceObj":{"service":"com.victronenergy.vebus/257","name":"Quattro 24/3000/70-2x50"},"pathObj":{"path":"/Mode","type":"enum","name":"Switch Position","enum":{"1":"Charger Only","2":"Inverter Only","3":"On","4":"Off"},"writable":true},"initial":"","name":"","onlyChanges":true,"x":660,"y":240,"wires":[]}]
@@ -54,7 +54,7 @@ all the input nodes send an update of the measured value every 5 seconds. On
 change the updates are send directly (about once a second). Also see issue
 [#143](https://github.com/victronenergy/node-red-contrib-victron/issues/143).
 
-![Simple interval](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/wiki-trigger-based-logic.png)
+![Simple interval](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/wiki-trigger-based-logic.png)
 
 ```
 [{"id":"1346a631.1b11da","type":"victron-input-vebus","z":"f00026185b490b05","service":"com.victronenergy.vebus/257","path":"/Mode","serviceObj":{"service":"com.victronenergy.vebus/257","name":"Quattro 24/3000/70-2x50"},"pathObj":{"path":"/Mode","type":"enum","name":"Switch Position","enum":{"1":"Charger Only","2":"Inverter Only","3":"On","4":"Off"}},"initial":"","name":"Quattro | Switch Position","onlyChanges":false,"x":210,"y":140,"wires":[["8d024799.d140a8"]]},{"id":"6163995.147aa68","type":"victron-output-vebus","z":"f00026185b490b05","service":"com.victronenergy.vebus/257","path":"/Mode","serviceObj":{"service":"com.victronenergy.vebus/257","name":"Quattro 24/3000/70-2x50"},"pathObj":{"path":"/Mode","type":"enum","name":"Switch Position","enum":{"1":"Charger Only","2":"Inverter Only","3":"On","4":"Off"},"writable":true},"initial":"","name":"Quattro | Switch Position","onlyChanges":true,"x":970,"y":140,"wires":[]},{"id":"8d024799.d140a8","type":"function","z":"f00026185b490b05","name":"is it night?","func":"// get current hours\nconst hr = new Date().getHours();\n\n// trigger a message if the time is between 12am and 6am or 'night'\nif (hr >= 23 || hr <= 6) {\n    return msg;\n}\n","outputs":1,"noerr":0,"initialize":"","finalize":"","libs":[],"x":430,"y":140,"wires":[["9d6486c9.60dd58"]]},{"id":"f7030089.433bd","type":"change","z":"f00026185b490b05","name":"set to 'off'","rules":[{"t":"set","p":"payload","pt":"msg","to":"4","tot":"num"}],"action":"","property":"","from":"","to":"","reg":false,"x":760,"y":140,"wires":[["6163995.147aa68"]]},{"id":"9d6486c9.60dd58","type":"switch","z":"f00026185b490b05","name":"if not 'off'","property":"payload","propertyType":"msg","rules":[{"t":"neq","v":"4","vt":"num"}],"checkall":"true","repair":false,"outputs":1,"x":600,"y":140,"wires":[["f7030089.433bd"]]}]
@@ -76,7 +76,7 @@ The incoming message from the inverter/charger (Quattro) is routed to one of the
 2. If the battery level is between 25% and 50%, charge at night and use battery power (inverter only mode) during the daytime
 3. otherwise (50% - 100% SoC) use battery battery power (inverter only mode)
 
-![Optimising night time rates](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/wiki-night-rates-new.png)
+![Optimising night time rates](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/wiki-night-rates-new.png)
 
 ```
 [{"id":"a7e1312e.5108a","type":"victron-input-battery","z":"6d4dca549d196382","service":"com.victronenergy.battery/0","path":"/Soc","serviceObj":{"service":"com.victronenergy.battery/0","name":"De Lynx Shunt"},"pathObj":{"path":"/Soc","type":"float","name":"State of charge (%)"},"initial":"","name":"","onlyChanges":false,"x":180,"y":260,"wires":[["967c021a.4e981"]]},{"id":"7a66435e.a64fcc","type":"victron-output-vebus","z":"6d4dca549d196382","service":"com.victronenergy.vebus/257","path":"/Mode","serviceObj":{"service":"com.victronenergy.vebus/257","name":"Quattro 24/3000/70-2x50"},"pathObj":{"path":"/Mode","type":"enum","name":"Switch Position","enum":{"1":"Charger Only","2":"Inverter Only","3":"On","4":"Off"},"writable":true},"initial":"","name":"","onlyChanges":true,"x":1160,"y":260,"wires":[]},{"id":"95d75091.0ac12","type":"change","z":"6d4dca549d196382","name":"Charger Only (grid input, charge batteries)","rules":[{"t":"set","p":"payload","pt":"msg","to":"1","tot":"str"}],"action":"","property":"","from":"","to":"","reg":false,"x":720,"y":180,"wires":[["1898bb04.622815"]]},{"id":"f5995c2.c28a4a","type":"change","z":"6d4dca549d196382","name":"Inverter Only (no grid, use batteries)","rules":[{"t":"set","p":"payload","pt":"msg","to":"2","tot":"str"}],"action":"","property":"","from":"","to":"","reg":false,"x":730,"y":340,"wires":[["1898bb04.622815"]]},{"id":"967c021a.4e981","type":"switch","z":"6d4dca549d196382","name":"SoC Switch","property":"payload","propertyType":"msg","rules":[{"t":"lt","v":"25","vt":"str"},{"t":"lt","v":"50","vt":"str"},{"t":"else"}],"checkall":"true","repair":false,"outputs":3,"x":410,"y":260,"wires":[["95d75091.0ac12"],["e174d8df.3ed888"],["f5995c2.c28a4a"]]},{"id":"1898bb04.622815","type":"rbe","z":"6d4dca549d196382","name":"","func":"rbe","gap":"","start":"","inout":"out","septopics":true,"property":"payload","topi":"topic","x":930,"y":260,"wires":[["7a66435e.a64fcc"]]},{"id":"e174d8df.3ed888","type":"function","z":"6d4dca549d196382","name":"night?","func":"// get current hours\nconst hr = new Date().getHours();\n\n// trigger a message if the time is between 12am and 6am or 'night'\nif (hr >= 0 && hr <= 6) {\n    return [msg, null]; // input 1\n} else {\n    return [null, msg]; // input 2\n}\n","outputs":2,"noerr":0,"initialize":"","finalize":"","libs":[],"x":570,"y":260,"wires":[["95d75091.0ac12"],["f5995c2.c28a4a"]]}]
@@ -92,7 +92,7 @@ This example uses built-in `trigger` nodes to ensure that the incoming measureme
 2. The first trigger node waits for incoming messages for 60 seconds. If no 'reset' messages are received, a message with a value 1 (relay on) is sent to the second trigger node.
 3. The second trigger node forwards the `relay on` message and starts a 30 min timeout counter. This will trigger a 'relay off' message on timeout unless new message is received before that.
 
-![Nightlight trigger](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/wiki-trigger-nightlight.png)
+![Nightlight trigger](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/wiki-trigger-nightlight.png)
 
 ```
 [{"id":"593e1f3e.2f6af","type":"victron-input-solarcharger","z":"c8efceb1ae745fd6","service":"com.victronenergy.solarcharger/277","path":"/Pv/V","serviceObj":{"service":"com.victronenergy.solarcharger/277","name":"SmartSolar MPPT 150/70"},"pathObj":{"path":"/Pv/V","type":"float","name":"PV voltage"},"name":"SmartSolar | PV voltage","onlyChanges":false,"x":220,"y":200,"wires":[["f07942df.b91a8"]]},{"id":"c693dbe0.bdbd38","type":"trigger","z":"c8efceb1ae745fd6","name":"consistently (60s) <5V","op1":"","op2":"1","op1type":"nul","op2type":"num","duration":"60","extend":false,"units":"s","reset":"","bytopic":"all","outputs":1,"x":620,"y":220,"wires":[["422bb5e.545154c"]]},{"id":"f07942df.b91a8","type":"switch","z":"c8efceb1ae745fd6","name":"","property":"payload","propertyType":"msg","rules":[{"t":"lte","v":"5","vt":"str"},{"t":"gt","v":"5","vt":"str"}],"checkall":"true","repair":false,"outputs":2,"x":390,"y":200,"wires":[["c693dbe0.bdbd38"],["5af796d8.df31b8"]]},{"id":"5af796d8.df31b8","type":"change","z":"c8efceb1ae745fd6","name":"","rules":[{"t":"set","p":"reset","pt":"msg","to":"true","tot":"bool"}],"action":"","property":"","from":"","to":"","reg":false,"x":320,"y":260,"wires":[["c693dbe0.bdbd38"]]},{"id":"422bb5e.545154c","type":"trigger","z":"c8efceb1ae745fd6","name":"30 min timeout","op1":"","op2":"0","op1type":"pay","op2type":"num","duration":"30","extend":true,"units":"min","reset":"","bytopic":"all","outputs":1,"x":820,"y":220,"wires":[["13bac09b.cbca1f"]]},{"id":"13bac09b.cbca1f","type":"victron-output-relay","z":"c8efceb1ae745fd6","service":"com.victronenergy.system/0","path":"/Relay/1/State","serviceObj":{"service":"com.victronenergy.system/0","name":"Venus device"},"pathObj":{"path":"/Relay/1/State","type":"enum","name":"Venus relay 2 state","enum":{"0":"Open","1":"Closed"},"writable":true},"initial":"","name":"","onlyChanges":true,"x":1060,"y":220,"wires":[]}]
@@ -100,7 +100,7 @@ This example uses built-in `trigger` nodes to ensure that the incoming measureme
 
 ## Temperature dashboard
 
-![Temperature dashboard](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-ui-temperature-dashboard.png)
+![Temperature dashboard](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-ui-temperature-dashboard.png)
 
 This flow consists of a few nodes:
 - Victron Energy: Temperature Sensor
@@ -109,7 +109,7 @@ This flow consists of a few nodes:
 - dashboard: text
 - dashboard: chart
 
-![Temperature flow](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-temperature-dashboard.png)
+![Temperature flow](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-temperature-dashboard.png)
 
 We start with the temperature sensor. From the _Edit Temperature Sensor node_ select
 the temperature sensor and the measurement that you want to monitor. Note that te
@@ -142,7 +142,7 @@ defaults and adjusting them at a later moment.
 
 ## Location based scheduling
 
-![Location based scheduling flow](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-location-based-scheduling.png)
+![Location based scheduling flow](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-location-based-scheduling.png)
 
 When you use the Victron devices while traveling, your physical position changes and you might
 want to adjust your setup based on your current location. This example shows just that using an
@@ -167,11 +167,11 @@ The json flow:
 
 ## Monitor disk usage
 
-![Monitor disk usage flow](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-venus-disk-usage.png)
+![Monitor disk usage flow](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-venus-disk-usage.png)
 
 Though not using the Victron nodes for this flow, you might want to keep track of the disk usage of your Venus device. This flow uses the exec node to use the `df` command to query the used capacity of the disk. It pipes the output of df into a quite fancy `awk` command that filters out the _ext4_ filesystems of the system and outputs the information as JSON. The JSON is then converted as input for a chart with double input. The whole flow is triggerd by an inject node that repeats every 5 minutes. 
 
-![Monitor disk usage dashboard](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-ui-venus-disk-usage.png)
+![Monitor disk usage dashboard](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-ui-venus-disk-usage.png)
 
 Of course this flow can be extended upon. E.g. by adding the _Relay Control_ node to it and switching a light at a certain threshold. Make sure to check the example on [relay switching (from the dashboard)](##relay-switching-from-the-dashboard) too.
 
@@ -187,11 +187,11 @@ The json flow:
 ```
 ## Monitor disk usage
 
-![Monitor disk usage flow](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-venus-disk-usage.png)
+![Monitor disk usage flow](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-venus-disk-usage.png)
 
 Though not using the Victron nodes for this flow, you might want to keep track of the disk usage of your Venus device. This flow uses the exec node to use the `df` command to query the used capacity of the disk. It pipes the output of df into a quite fancy `awk` command that filters out the _ext4_ filesystems of the system and outputs the information as JSON. The JSON is then converted as input for a chart with double input. The whole flow is triggerd by an inject node that repeats every 5 minutes. 
 
-![Monitor disk usage dashboard](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-ui-venus-disk-usage.png)
+![Monitor disk usage dashboard](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-ui-venus-disk-usage.png)
 
 Of course this flow can be extended upon. E.g. by adding the _Relay Control_ node to it and switching a light at a certain threshold. Make sure to check the example on [relay switching (from the dashboard)](##relay-switching-from-the-dashboard) too.
 
@@ -208,7 +208,7 @@ The json flow:
 
 ## Relay switching (from the dashboard)
 
-![Relay switching (from the dashboard)](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-relay-switching.png)
+![Relay switching (from the dashboard)](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-relay-switching.png)
 
 Adding relays to the dashboard in order to switch one of the relays is easy with the _Relay_ node. Do make sure that the relay has been set to _Manual_ mode from the Venus GUI or VictronConnect first.  
 In order to have the switch also follow the state of the relay, you need to connect it on the incoming side of the switch as well. This allows the dashboard to show relay changes that originate from a different place than the dashboard itself (e.g. from the Venus GUI). 
@@ -226,7 +226,7 @@ The json flow:
 Another way of monitoring the free disk space is using MQTT on your Venus device. This example does not even use the `node-red-contrib-victron` nodes, but uses the `mqtt in` and `mqtt out` node to get its information. Background information can be found on the [dbus-mqtt README](https://github.com/victronenergy/dbus-mqtt/blob/master/README.md).  
 It is kept as simple as possible, only outputting the free diskspace to the debug node. In order to get this running, make sure that you enable the _MQTT on LAN (Plaintext)_ service via the Venus GUI.
 
-![Monitor disk usage via MQTT](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/monitor-disk-usage-mqtt.png)
+![Monitor disk usage via MQTT](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/monitor-disk-usage-mqtt.png)
 
 The json flow:  
 ```
@@ -237,7 +237,7 @@ The json flow:
 
 Knowing what solar yield is expected in advance allows you to make decisions on where to get your energy. If the expected yield is low, you might want to charge your batteries from the grid, preferably at a moment where the electricity rate is low. The following example shows you how to get the predicted results, based on the lattitude, longitude, orientation, angle and power of your modules. It uses the API of http://forecast.solar/ to fetch the data. The example is still limited on just getting the data, but should give you a good starting point.
 
-![Location based solar forecasting](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/solar-forecast.png)
+![Location based solar forecasting](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/solar-forecast.png)
 
 It uses [this subflow](https://flows.nodered.org/flow/d83d3224f241ec4abf6f9f119bbee9cc) for creating an extra node, which makes it easy to configure.
 
@@ -279,7 +279,7 @@ for businesses) license key on [https://eskomsepush.gumroad.com/l/api](https://e
 
 ## Load shedding and MinSOC (continued)
 
-![Load shedding](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-load-shedding.png)
+![Load shedding](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-load-shedding.png)
 
 The switch node is used for determining the desired MinSOC value. Each stage
 has a different output and the change node is uses for setting the MinSOC in
@@ -294,7 +294,7 @@ In order to use the flow as is, the following extra module need to be installed:
 
 ## Only messages at regular intervals
 
-![Messages at regular intervals](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/messages-at-regular-intervals.png)
+![Messages at regular intervals](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/messages-at-regular-intervals.png)
 
 The Victron input nodes send out a message on each value change. If the 'only
 changes' checkbox is set, this will be the only output of the node. If the "only
@@ -305,16 +305,16 @@ In some cases you want more control and use the latest value on a regular
 interval. This can be quite easily acchieved by using the default Node-RED
 nodes.
 
-![Change node context store](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/change-node-context-store.png)
+![Change node context store](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/change-node-context-store.png)
 
 First part is to store the value to the context by using a change node. In
 the edit panel, store the `msg.payload` to a variable under `flow.` (or
 `global.`). The rest of the naming is up to you, you can use dots to make
 an object of the context.
 
-![Inject node context read](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/inject-node-context-read.png)
+![Inject node context read](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/inject-node-context-read.png)
 
-![Inject node regular intervals](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/inject-node-regular-intervals.png)
+![Inject node regular intervals](https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/inject-node-regular-intervals.png)
 
 Then use an inject node to inject that stored value at regular intervals.
 
@@ -331,22 +331,22 @@ The following flow creates a Generator auto start flow that checks daily at 18.0
 the SOC is below 50%. If that is the case, the generator will run for 45 minutes. If
 the SOC is above 50%, the second output will trigger, resulting in no action.  
 
-<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator.png" alt="Flow: generator" width="90%">
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-generator.png" alt="Flow: generator" width="90%">
 
 To zoom in on some of the aspects. The SOC is stored in a context, using the change
 node, saving the SOC in `flow.SOC`.  
-<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator-store-soc.png" alt="Change node: Store SOC" width="476">
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-generator-store-soc.png" alt="Change node: Store SOC" width="476">
 
 The inject node runs every day at 18.00, injecting a timestamp.  
-<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator-inject.png" alt="Inject node: run at specific time" width="462">
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-generator-inject.png" alt="Inject node: run at specific time" width="462">
 
 The switch node compares the stored SOC being less than 50%. If so, it outputs to
 output 1.  
-<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator-switch.png" alt="Switch node: check 50%" width="479">
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-generator-switch.png" alt="Switch node: check 50%" width="479">
 
 The trigger node outputs a `1` first, starting the generator. After 45 minutes, it
 outputs a `0` to stop the generator again.  
-<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-generator-trigger.png" alt="Trigger node: run for 45 minutes" width="479">
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-generator-trigger.png" alt="Trigger node: run for 45 minutes" width="479">
 
 ```
 [{"id":"cf9d688b7ae528a7","type":"inject","z":"2cbcdd20e4e45c73","name":"Start generator daily at 18.00","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"00 18 * * *","once":false,"onceDelay":0.1,"topic":"Start generator","payload":"","payloadType":"date","x":230,"y":220,"wires":[["3788e2040212ca78"]]},{"id":"6f5910b8ec1ace37","type":"victron-input-battery","z":"2cbcdd20e4e45c73","service":"com.victronenergy.battery/277","path":"/Soc","serviceObj":{"service":"com.victronenergy.battery/277","name":"SmartShunt BlCI v3"},"pathObj":{"path":"/Soc","type":"float","name":"State of charge (%)"},"name":"","onlyChanges":false,"roundValues":"1","x":240,"y":160,"wires":[["3039a8bf46712c06"]]},{"id":"3039a8bf46712c06","type":"change","z":"2cbcdd20e4e45c73","name":"Store SOC","rules":[{"t":"set","p":"SOC","pt":"flow","to":"payload","tot":"msg"}],"action":"","property":"","from":"","to":"","reg":false,"x":510,"y":160,"wires":[[]]},{"id":"3788e2040212ca78","type":"switch","z":"2cbcdd20e4e45c73","name":"Start if SOC is <= 50 %","property":"SOC","propertyType":"flow","rules":[{"t":"lte","v":"50","vt":"num"},{"t":"else"}],"checkall":"true","repair":false,"outputs":2,"x":510,"y":220,"wires":[["38217b011e840726"],[]],"outputLabels":["Start generator","Do not start generator"]},{"id":"f47d5fae60134d8f","type":"victron-output-generator","z":"2cbcdd20e4e45c73","service":"com.victronenergy.generator/0","path":"/ManualStart","serviceObj":{"service":"com.victronenergy.generator/0","name":"Generator start/stop"},"pathObj":{"path":"/ManualStart","type":"enum","name":"Manual Start","enum":{"0":"Stop generator","1":"Start generator"},"writable":true},"initial":"","name":"","onlyChanges":false,"x":1020,"y":200,"wires":[]},{"id":"38217b011e840726","type":"trigger","z":"2cbcdd20e4e45c73","name":"Run for 45 minutes","op1":"1","op2":"0","op1type":"num","op2type":"num","duration":"45","extend":false,"overrideDelay":false,"units":"min","reset":"","bytopic":"all","topic":"topic","outputs":1,"x":750,"y":200,"wires":[["f47d5fae60134d8f"]]}]
@@ -359,7 +359,7 @@ Based on a question on [community](https://community.victronenergy.com/questions
 Do note that shooting yourself in the foot is generally not the best idea, but there might be some use cases where you want to reboot the Venus device from Node-RED. Using the Custom Control node this can be
 easily achieved. The example flow shows you how to trigger the reboot using an inject node.
 
-<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/documentation/images/example-custom-control-reboot.png" alt="Custom control reboot" width="654">
+<img src="https://raw.githubusercontent.com/victronenergy/node-red-contrib-victron/master/docs/images/example-custom-control-reboot.png" alt="Custom control reboot" width="654">
 
 ```
 [{"id":"d3fa8a27dfe6a9c8","type":"inject","z":"d3a3da3be86b754c","name":"Reboot now","props":[{"p":"payload"},{"p":"topic","vt":"str"}],"repeat":"","crontab":"","once":false,"onceDelay":0.1,"topic":"","payload":"1","payloadType":"num","x":330,"y":200,"wires":[["e87b20edffc17690"]]},{"id":"e87b20edffc17690","type":"victron-output-custom","z":"d3a3da3be86b754c","service":"com.victronenergy.platform","path":"/Device/Reboot","serviceObj":{"service":"com.victronenergy.platform","name":"com.victronenergy.platform"},"pathObj":{"path":"/Device/Reboot","name":"/Device/Reboot","type":"number"},"name":"","onlyChanges":false,"x":690,"y":200,"wires":[]}]
