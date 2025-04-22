@@ -1183,7 +1183,7 @@ See https://github.com/victronenergy/venus/wiki/dbus#fuelcell for more informati
 
 ## Generator
 
-
+Generator input node for relay controlled and Fischer Panda generators.In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the (remote) console first.The Generator start/stop dropdown is for the generic generator. It can activate a relay, but also, in case of Fischer panda, a generator directly via D-Bus.The other option(s) are for generator data like voltages, RPM, oil pressure etcetera.Also see here for more information.
 
 **Generator not detected at AC input alarm**, dbus path: `/Alarms/NoGeneratorAtAcIn`, type _enum_  
   - 0 - No alarm
@@ -3573,7 +3573,7 @@ The EV charger input node is for reading from the EV Charging Station.Also see h
 
 ## Generator Control
 
-
+Generator input node for relay controlled and Fischer Panda generators.In order to use the relay for controlling a generator, make sure to set the relay to _Generator_ via the (remote) console first.The Generator start/stop dropdown is for the generic generator. It can activate a relay, but also, in case of Fischer panda, a generator directly via D-Bus.The other option(s) are for generator data like voltages, RPM, oil pressure etcetera.Also see here for more information.
 
 **Generator not detected at AC input alarm**, dbus path: `/Alarms/NoGeneratorAtAcIn`, type _enum_  
   - 0 - No alarm
