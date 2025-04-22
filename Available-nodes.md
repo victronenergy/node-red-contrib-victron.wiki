@@ -97,17 +97,21 @@ This node is for AC chargers.
 This node allows for AC loadsMeasuring can be done by using an energy meter and assigning it the 'ac load' role.
 
 **AC Frequency (Hz)**, dbus path: `/Ac/Frequency`, type _float_  
+**Power Factor**, dbus path: `/Ac/PowerFactor`, type _float_  
 **L1 Current (A)**, dbus path: `/Ac/L1/Current`, type _float_  
 **L1 Energy (kWh)**, dbus path: `/Ac/L1/Energy/Forward`, type _float_  
 **L1 Power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
+**L1 Power Factor**, dbus path: `/Ac/L1/PowerFactor`, type _float_  
 **L1 Voltage (V AC)**, dbus path: `/Ac/L1/Voltage`, type _float_  
 **L2 Current (A)**, dbus path: `/Ac/L2/Current`, type _float_  
 **L2 Energy (kWh)**, dbus path: `/Ac/L2/Energy/Forward`, type _float_  
 **L2 Power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
+**L2 Power Factor**, dbus path: `/Ac/L2/PowerFactor`, type _float_  
 **L2 Voltage (V AC)**, dbus path: `/Ac/L2/Voltage`, type _float_  
 **L3 Current (A)**, dbus path: `/Ac/L3/Current`, type _float_  
 **L3 Energy (kWh)**, dbus path: `/Ac/L3/Energy/Forward`, type _float_  
 **L3 Power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
+**L3 Power Factor**, dbus path: `/Ac/L3/PowerFactor`, type _float_  
 **L3 Voltage (V AC)**, dbus path: `/Ac/L3/Voltage`, type _float_  
 **Serial number**, dbus path: `/Serial`, type _string_  
 
@@ -1229,17 +1233,21 @@ See https://github.com/victronenergy/venus/wiki/dbus#fuelcell for more informati
 **Run time since last test run (seconds)**, dbus path: `/TestRunIntervalRuntime`, type _float_  
 **Today's run time (seconds)**, dbus path: `/TodayRunTime`, type _float_  
 **AC Frequency (Hz)**, dbus path: `/Ac/Frequency`, type _float_  
+**Power Factor**, dbus path: `/Ac/PowerFactor`, type _float_  
 **Phase 1 current (A AC)**, dbus path: `/Ac/L1/Current`, type _float_  
 **Phase 1 frequency (Hz)**, dbus path: `/Ac/L1/Frequency`, type _float_  
 **Phase 1 power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
+**L1 Power Factor**, dbus path: `/Ac/L1/PowerFactor`, type _float_  
 **Phase 1 voltage (V AC)**, dbus path: `/Ac/L1/Voltage`, type _float_  
 **Phase 2 current (A AC)**, dbus path: `/Ac/L2/Current`, type _float_  
 **Phase 2 frequency (Hz)**, dbus path: `/Ac/L2/Frequency`, type _float_  
 **Phase 2 power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
+**L2 Power Factor**, dbus path: `/Ac/L2/PowerFactor`, type _float_  
 **Phase 2 voltage (V AC)**, dbus path: `/Ac/L2/Voltage`, type _float_  
 **Phase 3 current (A AC)**, dbus path: `/Ac/L3/Current`, type _float_  
 **Phase 3 frequency (Hz)**, dbus path: `/Ac/L3/Frequency`, type _float_  
 **Phase 3 power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
+**L3 Power Factor**, dbus path: `/Ac/L3/PowerFactor`, type _float_  
 **Phase 3 voltage (V AC)**, dbus path: `/Ac/L3/Voltage`, type _float_  
 **The number of phases (1, 2 or 3)**, dbus path: `/NrOfPhases`, type _float_  
 **Remote start mode**, dbus path: `/RemoteStartModeEnabled`, type _enum_  
@@ -1429,22 +1437,26 @@ GPS information can be obtained with this node. For an example usage see the loc
 This node gives allows for monitoring the grid. See also energy meters accessories.
 
 **Frequency (Hz)**, dbus path: `/Ac/Frequency`, type _float_  
+**Power Factor**, dbus path: `/Ac/PowerFactor`, type _float_  
 **Total Forward Energy (bought) (kWh)**, dbus path: `/Ac/Energy/Forward`, type _float_  
 **Total Reverse Energy (sold) (kWh)**, dbus path: `/Ac/Energy/Reverse`, type _float_  
 **L1 Current (A)**, dbus path: `/Ac/L1/Current`, type _float_  
 **L1 Forward energy (bought) (kWh)**, dbus path: `/Ac/L1/Energy/Forward`, type _float_  
 **L1 Reverse energy (sold) (kWh)**, dbus path: `/Ac/L1/Energy/Reverse`, type _float_  
 **L1 Power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
+**L1 Power Factor**, dbus path: `/Ac/L1/PowerFactor`, type _float_  
 **L1 Voltage (V)**, dbus path: `/Ac/L1/Voltage`, type _float_  
 **L2 Current (A)**, dbus path: `/Ac/L2/Current`, type _float_  
 **L2 Forward energy (bought) (kWh)**, dbus path: `/Ac/L2/Energy/Forward`, type _float_  
 **L2 Reverse energy (sold) (kWh)**, dbus path: `/Ac/L2/Energy/Reverse`, type _float_  
 **L2 Power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
+**L2 Power Factor**, dbus path: `/Ac/L2/PowerFactor`, type _float_  
 **L2 Voltage (V)**, dbus path: `/Ac/L2/Voltage`, type _float_  
 **L3 Current (A)**, dbus path: `/Ac/L3/Current`, type _float_  
 **L3 Forward energy (bought) (kWh)**, dbus path: `/Ac/L3/Energy/Forward`, type _float_  
 **L3 Reverse energy (sold) (kWh)**, dbus path: `/Ac/L3/Energy/Reverse`, type _float_  
 **L3 Power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
+**L3 Power Factor**, dbus path: `/Ac/L3/PowerFactor`, type _float_  
 **L3 Voltage (V)**, dbus path: `/Ac/L3/Voltage`, type _float_  
 **Power (W)**, dbus path: `/Ac/Power`, type _float_  
 **Serial**, dbus path: `/Serial`, type _string_  
@@ -3612,17 +3624,21 @@ The EV charger input node is for reading from the EV Charging Station.Also see h
 **Run time since last test run (seconds)**, dbus path: `/TestRunIntervalRuntime`, type _float_  
 **Today's run time (seconds)**, dbus path: `/TodayRunTime`, type _float_  
 **AC Frequency (Hz)**, dbus path: `/Ac/Frequency`, type _float_  
+**Power Factor**, dbus path: `/Ac/PowerFactor`, type _float_  
 **Phase 1 current (A AC)**, dbus path: `/Ac/L1/Current`, type _float_  
 **Phase 1 frequency (Hz)**, dbus path: `/Ac/L1/Frequency`, type _float_  
 **Phase 1 power (W)**, dbus path: `/Ac/L1/Power`, type _float_  
+**L1 Power Factor**, dbus path: `/Ac/L1/PowerFactor`, type _float_  
 **Phase 1 voltage (V AC)**, dbus path: `/Ac/L1/Voltage`, type _float_  
 **Phase 2 current (A AC)**, dbus path: `/Ac/L2/Current`, type _float_  
 **Phase 2 frequency (Hz)**, dbus path: `/Ac/L2/Frequency`, type _float_  
 **Phase 2 power (W)**, dbus path: `/Ac/L2/Power`, type _float_  
+**L2 Power Factor**, dbus path: `/Ac/L2/PowerFactor`, type _float_  
 **Phase 2 voltage (V AC)**, dbus path: `/Ac/L2/Voltage`, type _float_  
 **Phase 3 current (A AC)**, dbus path: `/Ac/L3/Current`, type _float_  
 **Phase 3 frequency (Hz)**, dbus path: `/Ac/L3/Frequency`, type _float_  
 **Phase 3 power (W)**, dbus path: `/Ac/L3/Power`, type _float_  
+**L3 Power Factor**, dbus path: `/Ac/L3/PowerFactor`, type _float_  
 **Phase 3 voltage (V AC)**, dbus path: `/Ac/L3/Voltage`, type _float_  
 **The number of phases (1, 2 or 3)**, dbus path: `/NrOfPhases`, type _float_  
 **Remote start mode**, dbus path: `/RemoteStartModeEnabled`, type _enum_  
