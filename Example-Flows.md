@@ -6,7 +6,7 @@ Our main list of examples is built-in into Node-RED. To access them, open your N
 
 This wiki page lists the same examples, to have them accessible without requiring you to have access to a Node-RED editor.
 
-For full Victron Node-RED documentation, go to [the related manual](https://www.victronenergy.com/live/venus-os:large).
+For full Victron Node-RED documentation, go to [the Victron Venus OS Large manual](https://www.victronenergy.com/live/venus-os:large), and see the Node-RED section.
 
 ## List of examples
 1. [Scheduled Control](#scheduled-control)
