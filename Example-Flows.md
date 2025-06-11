@@ -1,12 +1,12 @@
 # Victron Energy Node-RED Documentation
 
-All example flows have a json snippet attached to them. The flows can be easily imported in Node-RED by opening the top-right corner menu and clicking _Import > Clipboard._
+## Introduction
 
-Do note that you might still need to add extra nodes to the palette (via _alt-shift-p -> Install_). Also note that after importing a flow, you might need to adjust the nodes to point to your hardware. 
+Our main list of examples is built-in into Node-RED. To access them, open your Node-RED editor, then open the menu (menu button on top right), then click import, then go to Examples and lastly click on node-red-contrib-victron.
 
-Please feel free to add your own Victron Energy (related) node examples here.
+This wiki page lists the same examples, to have them accessible without requiring you to have access to a Node-RED editor.
 
-## Table of Contents
+## List of examples
 1. [Scheduled Control](#scheduled-control)
    - [Trigger Based Scheduling](#trigger-based-scheduling)
    - [Event Based Scheduling](#event-based-scheduling)
