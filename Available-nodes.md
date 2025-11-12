@@ -2,7 +2,7 @@
 
 This document lists all available Victron Energy nodes and their measurable values.
 
-**Input nodes:** [Accharger](#accharger-input), [Acload](#acload-input), [Acsystem](#acsystem-input), [Alternator](#alternator-input), [Battery](#battery-input), [Dcdc](#dcdc-input), [Dcload](#dcload-input), [Dcsource](#dcsource-input), [Dcsystem](#dcsystem-input), [Dess](#dess-input), [Digitalinput](#digitalinput-input), [Ess](#ess-input), [Evcharger](#evcharger-input), [Fuelcell](#fuelcell-input), [Generator](#generator-input), [Gps](#gps-input), [Gridmeter](#gridmeter-input), [Inverter](#inverter-input), [Meteo](#meteo-input), [Motordrive](#motordrive-input), [Multi](#multi-input), [Pulsemeter](#pulsemeter-input), [Pump](#pump-input), [Pvinverter](#pvinverter-input), [Relay](#relay-input), [Settings](#settings-input), [Solarcharger](#solarcharger-input), [Switch](#switch-input), [System](#system-input), [Tank](#tank-input), [Temperature](#temperature-input), [Vebus](#vebus-input)
+**Input nodes:** [Accharger](#accharger-input), [Acload](#acload-input), [Acsystem](#acsystem-input), [Alternator](#alternator-input), [Battery](#battery-input), [Dcdc](#dcdc-input), [Dcload](#dcload-input), [Dcsource](#dcsource-input), [Dcsystem](#dcsystem-input), [Dess](#dess-input), [Digitalinput](#digitalinput-input), [Ess](#ess-input), [Evcharger](#evcharger-input), [Fuelcell](#fuelcell-input), [Generator](#generator-input), [Gps](#gps-input), [Gridmeter](#gridmeter-input), [Inverter](#inverter-input), [Meteo](#meteo-input), [E-drive](#motordrive-input), [Multi](#multi-input), [Pulsemeter](#pulsemeter-input), [Pump](#pump-input), [Pvinverter](#pvinverter-input), [Relay](#relay-input), [Settings](#settings-input), [Solarcharger](#solarcharger-input), [Switch](#switch-input), [System](#system-input), [Tank](#tank-input), [Temperature](#temperature-input), [Vebus](#vebus-input)
 
 **Output nodes:** [Accharger Control](#accharger-output), [Acsystem Control](#acsystem-output), [Battery Control](#battery-output), [Dcdc Control](#dcdc-output), [Dess Control](#dess-output), [Ess Control](#ess-output), [Evcharger Control](#evcharger-output), [Generator Control](#generator-output), [Inverter Control](#inverter-output), [Multi Control](#multi-output), [Pump Control](#pump-output), [Pvinverter Control](#pvinverter-output), [Relay Control](#relay-output), [Settings Control](#settings-output), [Solarcharger Control](#solarcharger-output), [Switch Control](#switch-output), [Vebus Control](#vebus-output)
 
@@ -6058,7 +6058,7 @@ The meteo node allows for Solar Irradiance, Temperature and Wind Speed Sensors m
 **Dbus path:** `/WindDirection`
 
 
-## Motordrive (input)
+## E-drive (input)
 
 This is the E-drive node. See https://bitbucket.org/oceanvolt/dbus_motordrive/src for more information.
 
@@ -6092,7 +6092,7 @@ This is the E-drive node. See https://bitbucket.org/oceanvolt/dbus_motordrive/sr
 **Dbus path:** `/Dc/0/Voltage`
 
 
-## Motordrive (output)
+## E-drive (output)
 
 This is the E-drive node. See https://bitbucket.org/oceanvolt/dbus_motordrive/src for more information.
 
