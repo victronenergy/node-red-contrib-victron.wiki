@@ -2,7 +2,7 @@
 
 Output (control) nodes write values to Victron devices. Send a message with `msg.payload` containing the value to set.
 
-**Output nodes:** [Accharger Control](#accharger-output), [Acsystem Control](#acsystem-output), [Battery Control](#battery-output), [Dcdc Control](#dcdc-output), [Dess Control](#dess-output), [Ess Control](#ess-output), [Evcharger Control](#evcharger-output), [Generator Control](#generator-output), [Inverter Control](#inverter-output), [Multi Control](#multi-output), [Pump Control](#pump-output), [Pvinverter Control](#pvinverter-output), [Relay Control](#relay-output), [Settings Control](#settings-output), [Solarcharger Control](#solarcharger-output), [Switch Control](#switch-output), [Vebus Control](#vebus-output)
+**Output nodes:** [Accharger Control](#accharger-output), [Acsystem Control](#acsystem-output), [Alternator Control](#alternator-output), [Battery Control](#battery-output), [Dcdc Control](#dcdc-output), [Dess Control](#dess-output), [Ess Control](#ess-output), [Evcharger Control](#evcharger-output), [Generator Control](#generator-output), [Inverter Control](#inverter-output), [Multi Control](#multi-output), [Pump Control](#pump-output), [Pvinverter Control](#pvinverter-output), [Relay Control](#relay-output), [Settings Control](#settings-output), [Solarcharger Control](#solarcharger-output), [Switch Control](#switch-output), [Vebus Control](#vebus-output)
 
 For reading values from devices, see [Input nodes](Input-nodes).
 For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-devices).
@@ -259,6 +259,172 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
   - 10 - Power assist
   - 11 - Power supply
   - 250 - Blocked
+  - 252 - External control
+
+## Alternator (output)
+
+**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
+
+  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
+  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
+  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
+  - `{day}` - History days (0=today, 1=yesterday)
+  - `{input}` - AC inputs (1, 2)
+  - `{channel}` - DC channels (0, 1)
+  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
+
+### High auxiliary voltage alarm
+**Type:** enum
+**Dbus path:** `/Alarms/HighStarterVoltage`
+
+**Values:**
+  - 0 - Ok
+  - 1 - Warning
+  - 2 - Alarm
+
+### High temperature alarm
+**Type:** enum
+**Dbus path:** `/Alarms/HighTemperature`
+
+**Values:**
+  - 0 - Ok
+  - 1 - Warning
+  - 2 - Alarm
+
+### High voltage alarm
+**Type:** enum
+**Dbus path:** `/Alarms/HighVoltage`
+
+**Values:**
+  - 0 - Ok
+  - 1 - Warning
+  - 2 - Alarm
+
+### Low auxiliary voltage alarm
+**Type:** enum
+**Dbus path:** `/Alarms/LowStarterVoltage`
+
+**Values:**
+  - 0 - Ok
+  - 1 - Warning
+  - 2 - Alarm
+
+### Low temperature alarm
+**Type:** enum
+**Dbus path:** `/Alarms/LowTemperature`
+
+**Values:**
+  - 0 - Ok
+  - 1 - Warning
+  - 2 - Alarm
+
+### Low voltage alarm
+**Type:** enum
+**Dbus path:** `/Alarms/LowVoltage`
+
+**Values:**
+  - 0 - No alarm
+  - 2 - Alarm
+
+### Battery current `{channel}` (A)
+**Type:** float
+**Dbus path:** `/Dc/{channel}/Current`
+
+
+### Battery temperature `{channel}` (°C)
+**Type:** float
+**Dbus path:** `/Dc/{channel}/Temperature`
+
+
+### Battery voltage `{channel}` (V)
+**Type:** float
+**Dbus path:** `/Dc/{channel}/Voltage`
+
+
+### Input voltage (before DC/DC converter) (V DC)
+**Type:** float
+**Dbus path:** `/Dc/In/V`
+
+
+### Input power (W DC)
+**Type:** float
+**Dbus path:** `/Dc/In/P`
+
+
+### Engine speed (RPM)
+**Type:** float
+**Dbus path:** `/Engine/Speed`
+
+
+### Alternator error code
+**Type:** enum
+**Dbus path:** `/ErrorCode`
+
+**Values:**
+  - 12 - High battery temperature
+  - 13 - High battery voltage
+  - 14 - Low battery voltage
+  - 15 - VBat exceeds $CPB
+  - 21 - High alternator temperature
+  - 22 - Alternator overspeed
+  - 24 - Internal error
+  - 41 - High field FET temperature
+  - 42 - Sensor missing
+  - 43 - Low VAlt
+  - 44 - High Voltage offset
+  - 45 - VAlt exceeds $CPB
+  - 53 - Battery instance out of range
+  - 54 - Too many BMSes
+  - 55 - AEBus fault
+  - 56 - Too many Victron devices
+  - 91 - BMS lost
+  - 92 - Forced idle
+  - 201 - DCDC converter fail
+  - 51-52 - Battery disconnect request
+  - 58-61 - Battery requested disconnection
+  - 201-207 - DCDC error
+
+### Alternator Field Drive %
+**Type:** float
+**Dbus path:** `/FieldDrive`
+
+
+### Cumulative amp-hours charged (Ah)
+**Type:** float
+**Dbus path:** `/History/Cumulative/User/ChargedAh`
+
+
+### Total energy produced (kWh)
+**Type:** float
+**Dbus path:** `/History/EnergyOut`
+
+
+### Mode
+**Type:** enum
+**Dbus path:** `/Mode` (Mode: both)
+
+**Values:**
+  - 1 - On
+  - 4 - Off
+
+### Alternator speed (RPM)
+**Type:** float
+**Dbus path:** `/Speed`
+
+
+### Alternator state
+**Type:** enum
+**Dbus path:** `/State`
+
+**Values:**
+  - 0 - Off
+  - 2 - Fault
+  - 3 - Bulk
+  - 4 - Absorption
+  - 5 - Float
+  - 6 - Storage
+  - 7 - Equalize
+  - 11 - Psu
   - 252 - External control
 
 ## Battery (output)
@@ -2895,6 +3061,11 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
   - 1 - Grid
   - 2 - Genset
   - 3 - Shore
+
+### Limit managed battery voltage (V DC)
+**Type:** float
+**Dbus path:** `/Settings/SystemSetup/MaxChargeVoltage` (Mode: both)
+
 
 ### System name
 **Type:** string

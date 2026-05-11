@@ -33,10 +33,13 @@ Set `msg.connected = false` to take the device offline (releases the D-Bus servi
 | Battery | `com.victronenergy.battery` | `/Dc/0/Current`, `/Dc/0/Power`, `/Dc/0/Voltage`, `/Dc/0/Temperature`, `/Info/ChargeRequest` | [Battery input](Input-nodes#battery-input) |
 | DC Load | `com.victronenergy.dcload` | `/Dc/0/Current`, `/Dc/0/Power`, `/Dc/0/Voltage` | [Dcload input](Input-nodes#dcload-input) |
 | E-drive | `com.victronenergy.motordrive` | `/Dc/0/Current`, `/Dc/0/Power`, `/Dc/0/Voltage`, `/Controller/Temperature`, `/Coolant/Temperature` | [E-drive input](Input-nodes#e-drive-input) |
+| Electric Vehicle | `com.victronenergy.ev` | `/Ac/Power`, `/Soc`, `/TargetSoc`, `/ChargingState`, `/BatteryCapacity` | [Ev input](Input-nodes#ev-input) |
+| Energy meter | `com.victronenergy.energymeter` | `/Ac/Energy/Forward`, `/Ac/Energy/Reverse`, `/Ac/Power`, `/Ac/PowerFactor`, `/Connected` | [Energymeter input](Input-nodes#energymeter-input) |
 | Generator | `com.victronenergy.genset` / `com.victronenergy.dcgenset` | `/Start`, `/EnableRemoteStartMode`, `/Engine/CoolantTemperature`, `/Engine/ExhaustTemperature`, `/Engine/OilTemperature` | [Generator input](Input-nodes#generator-input) |
 | GPS | `com.victronenergy.gps` | `/Altitude`, `/Fix`, `/NrOfSatellites`, `/Position/Latitude`, `/Position/Longitude` | [Gps input](Input-nodes#gps-input) |
 | Grid meter | `com.victronenergy.grid` | `/Ac/Energy/Forward`, `/Ac/Energy/Reverse`, `/Ac/Frequency`, `/Ac/N/Current`, `/Ac/Power` | [Gridmeter input](Input-nodes#gridmeter-input) |
-| Meteo | `com.victronenergy.meteo` | `/CellTemperature`, `/ExternalTemperature`, `/Irradiance`, `/WindSpeed`, `/WindDirection` | [Meteo input](Input-nodes#meteo-input) |
+| Meteo | `com.victronenergy.meteo` | `/CellTemperature`, `/ExternalTemperature`, `/Irradiance`, `/InstallationPower`, `/WindSpeed` | [Meteo input](Input-nodes#meteo-input) |
+| Pulse meter | `com.victronenergy.pulsemeter` | `/Count`, `/Aggregate` | [Pulsemeter input](Input-nodes#pulsemeter-input) |
 | PV inverter | `com.victronenergy.pvinverter` | `/Ac/Energy/Forward`, `/Ac/Power`, `/Ac/MaxPower`, `/Ac/PowerLimit`, `/ErrorCode` | [Pvinverter input](Input-nodes#pvinverter-input) |
 | Tank sensor | `com.victronenergy.tank` | `/Capacity`, `/FluidType`, `/Level`, `/RawUnit`, `/RawValue` | [Tank input](Input-nodes#tank-input) |
 | Temperature sensor | `com.victronenergy.temperature` | `/Temperature` | [Temperature input](Input-nodes#temperature-input) |
@@ -124,5 +127,48 @@ msg.notification = {
     type: 1,              // type number used
     title: "Battery Alert",
     message: "Battery voltage is low"
+}
+```
+
+---
+
+## Inject Event
+
+The _Inject Event_ node sends an event to the VRM portal Event logs tab, visible under Diagnostics -> Event logs.
+
+Events are sent to D-Bus at `com.victronenergy.logger /EventLogging/Inject`.
+
+### Configuration
+
+- **Severity:** The event severity: Warning (0), Critical (1), or Info (2).
+- **App:** The name identifying the source of the event (e.g. `node-red`, `my-flow`).
+
+### Usage
+
+Send the event message in `msg.payload`:
+
+```javascript
+msg.payload = "Relay activated by flow logic";
+```
+
+Override the configured severity and app at runtime:
+
+```javascript
+msg.payload = "Battery state of charge critically low";
+msg.severity = 1;        // number: 0 (Warning), 1 (Critical), 2 (Info)
+msg.app = "battery-monitor";
+```
+
+Severity can also be set as a string (`"warning"`, `"critical"`, `"info"`), case-insensitive.
+
+### Output
+
+Passes through the original `msg` with `msg.event` added:
+
+```javascript
+msg.event = {
+    severity: 1,
+    app: "node-red",
+    message: "Battery state of charge critically low"
 }
 ```

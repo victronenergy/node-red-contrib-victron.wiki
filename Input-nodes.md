@@ -2,7 +2,7 @@
 
 Input nodes subscribe to D-Bus values from Victron devices connected to Venus OS. Each node outputs a message whenever the subscribed value changes.
 
-**Input nodes:** [Accharger](#accharger-input), [Acload](#acload-input), [Acsystem](#acsystem-input), [Alternator](#alternator-input), [Battery](#battery-input), [Dcdc](#dcdc-input), [Dcload](#dcload-input), [Dcsource](#dcsource-input), [Dcsystem](#dcsystem-input), [Dess](#dess-input), [Digitalinput](#digitalinput-input), [Ess](#ess-input), [Evcharger](#evcharger-input), [Fuelcell](#fuelcell-input), [Generator](#generator-input), [Gps](#gps-input), [Gridmeter](#gridmeter-input), [Inverter](#inverter-input), [Meteo](#meteo-input), [E-drive](#e-drive-input), [Multi](#multi-input), [Pulsemeter](#pulsemeter-input), [Pump](#pump-input), [Pvinverter](#pvinverter-input), [Relay](#relay-input), [Settings](#settings-input), [Solarcharger](#solarcharger-input), [Switch](#switch-input), [System](#system-input), [Tank](#tank-input), [Temperature](#temperature-input), [Vebus](#vebus-input)
+**Input nodes:** [Accharger](#accharger-input), [Acload](#acload-input), [Acsystem](#acsystem-input), [Alternator](#alternator-input), [Battery](#battery-input), [Dcdc](#dcdc-input), [Dcload](#dcload-input), [Dcsource](#dcsource-input), [Dcsystem](#dcsystem-input), [Dess](#dess-input), [Digitalinput](#digitalinput-input), [Ess](#ess-input), [Ev](#ev-input), [Evcharger](#evcharger-input), [Fuelcell](#fuelcell-input), [Generator](#generator-input), [Gps](#gps-input), [Gridmeter](#gridmeter-input), [Inverter](#inverter-input), [Meteo](#meteo-input), [E-drive](#e-drive-input), [Multi](#multi-input), [Pulsemeter](#pulsemeter-input), [Pump](#pump-input), [Pvinverter](#pvinverter-input), [Relay](#relay-input), [Settings](#settings-input), [Solarcharger](#solarcharger-input), [Switch](#switch-input), [System](#system-input), [Tank](#tank-input), [Temperature](#temperature-input), [Vebus](#vebus-input)
 
 For writing values to control devices, see [Output nodes](Output-nodes).
 For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-devices).
@@ -461,7 +461,7 @@ This node allows for monitoring the state of BMVs configured in Monitor Mode and
 
 ### Mode
 **Type:** enum
-**Dbus path:** `/Mode`
+**Dbus path:** `/Mode` (Mode: both)
 
 **Values:**
   - 1 - On
@@ -1990,6 +1990,108 @@ This node gives information on the energy storage system (ESS).
 **Dbus path:** `/Control/ActiveSocLimit`
 
 
+## Ev (input)
+
+The EV input node reads data from Electric Vehicle devices on D-Bus, including both real EVs (integrated via VRM) and virtual EV devices created in Node-RED.
+
+### AC Power (W)
+**Type:** float
+**Dbus path:** `/Ac/Power`
+
+
+### State of Charge (%)
+**Type:** float
+**Dbus path:** `/Soc`
+
+
+### Target State of Charge (%)
+**Type:** float
+**Dbus path:** `/TargetSoc`
+
+
+### Charging state
+**Type:** enum
+**Dbus path:** `/ChargingState`
+
+**Values:**
+  - 0 - Not charging
+  - 1 - Low power mode
+  - 3 - Charging
+  - 244 - Sustain
+  - 245 - Wake up
+  - 250 - Blocked
+  - 255 - Unavailable
+  - 256 - Discharging
+  - 259 - Scheduled charging
+
+### Battery capacity (kWh)
+**Type:** float
+**Dbus path:** `/BatteryCapacity`
+
+
+### VIN
+**Type:** string
+**Dbus path:** `/VIN`
+
+
+### Odometer (km)
+**Type:** float
+**Dbus path:** `/Odometer`
+
+
+### Range to go (km)
+**Type:** float
+**Dbus path:** `/RangeToGo`
+
+
+### Latitude
+**Type:** float
+**Dbus path:** `/Position/Latitude`
+
+
+### Longitude
+**Type:** float
+**Dbus path:** `/Position/Longitude`
+
+
+### At site
+**Type:** enum
+**Dbus path:** `/AtSite`
+
+**Values:**
+  - 0 - No
+  - 1 - Yes
+
+### Connected
+**Type:** integer
+**Dbus path:** `/Connected`
+
+
+### Last charging state update (Unix timestamp)
+**Type:** integer
+**Dbus path:** `/LastUpdated/ChargingStarted`
+
+
+### Last EV contact (Unix timestamp)
+**Type:** integer
+**Dbus path:** `/LastUpdated/EvContact`
+
+
+### Last position update (Unix timestamp)
+**Type:** integer
+**Dbus path:** `/LastUpdated/Position`
+
+
+### Last provider contact (Unix timestamp)
+**Type:** integer
+**Dbus path:** `/LastUpdated/ProviderContact`
+
+
+### Alarm: starter battery low
+**Type:** integer
+**Dbus path:** `/Alarms/StarterBatteryLow`
+
+
 ## Evcharger (input)
 
 **📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
@@ -3035,7 +3137,7 @@ This node is for reading from an inverter.
 
 The meteo node allows for Solar Irradiance, Temperature and Wind Speed Sensors measuring.More information and supported devices can be found in the manual.
 
-### SBattery voltage (V)
+### Battery voltage (V)
 **Type:** float
 **Dbus path:** `/BatteryVoltage`
 
@@ -3789,6 +3891,11 @@ With this node several settings can be read. Currently the focus is mainly on th
   - 1 - Grid
   - 2 - Genset
   - 3 - Shore
+
+### Limit managed battery voltage (V DC)
+**Type:** float
+**Dbus path:** `/Settings/SystemSetup/MaxChargeVoltage` (Mode: both)
+
 
 ### System name
 **Type:** string
