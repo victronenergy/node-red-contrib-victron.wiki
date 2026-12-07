@@ -146,16 +146,6 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Dbus path:** `/Ac/In/1/{phase}/V`
 
 
-### Input voltage `{phase}` (V AC)
-**Type:** float
-**Dbus path:** `/Ac/In/1/{phase}/V`
-
-
-### Input voltage phase 3 (V AC)
-**Type:** float
-**Dbus path:** `/Ac/In/1/L3/V`
-
-
 ### Input current `{phase}` 1 (A AC)
 **Type:** float
 **Dbus path:** `/Ac/In/1/{phase}/I`
@@ -173,7 +163,7 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 
 ### Output voltage `{phase}` (V AC)
 **Type:** float
-**Dbus path:** `/Ac/Out/{phase}}/V`
+**Dbus path:** `/Ac/Out/{phase}/V`
 
 
 ### Output current `{phase}` (A AC)
@@ -226,6 +216,14 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Type:** float
 **Dbus path:** `/Ess/ActiveSocLimit`
 
+
+### PV enabled
+**Type:** enum
+**Dbus path:** `/Pv/Disable` (Mode: both)
+
+**Values:**
+  - 0 - PV enabled
+  - 1 - PV Disabled
 
 ### Ac current limit at grid meter (A)
 **Type:** float
@@ -351,6 +349,27 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Dbus path:** `/Dc/In/P`
 
 
+### Emergency charge blocked countdown (s)
+**Type:** integer
+**Dbus path:** `/EmergencyCharge/BlockedCountdown`
+
+
+### Emergency charge remaining time (s)
+**Type:** integer
+**Dbus path:** `/EmergencyCharge/ChargingCountdown`
+
+
+### Emergency charge
+**Type:** enum
+**Dbus path:** `/EmergencyCharge/Control` (Mode: both)
+
+**Values:**
+  - 0 - Not possible
+  - 2 - Possible, not started
+  - 3 - Started
+**Note:** <p>Write 3 to start an emergency charge cycle, write 0 or 2 to stop it. The value stays 3 while a new cycle is blocked after a finished one (see Emergency charge blocked countdown).</p>
+
+
 ### Engine speed (RPM)
 **Type:** float
 **Dbus path:** `/Engine/Speed`
@@ -425,6 +444,8 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
   - 6 - Storage
   - 7 - Equalize
   - 11 - Psu
+  - 242 - Reverse charging blocked
+  - 243 - Reverse charging
   - 252 - External control
 
 ## Battery (output)
@@ -448,9 +469,27 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
   - 1 - Alarm active
   - 2 - Alarm
 
+### BMS cable alarm
+**Type:** enum
+**Dbus path:** `/Alarms/BmsCable`
+
+**Values:**
+  - 0 - No alarm
+  - 1 - Warning
+  - 2 - Alarm
+
 ### Cell Imbalance alarm
 **Type:** enum
 **Dbus path:** `/Alarms/CellImbalance`
+
+**Values:**
+  - 0 - No alarm
+  - 1 - Warning
+  - 2 - Alarm
+
+### Contactor alarm
+**Type:** enum
+**Dbus path:** `/Alarms/Contactor`
 
 **Values:**
   - 0 - No alarm
@@ -477,6 +516,15 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 ### High charge temperature alarm
 **Type:** enum
 **Dbus path:** `/Alarms/HighChargeTemperature`
+
+**Values:**
+  - 0 - No alarm
+  - 1 - Warning
+  - 2 - Alarm
+
+### High current alarm
+**Type:** enum
+**Dbus path:** `/Alarms/HighCurrent`
 
 **Values:**
   - 0 - No alarm
@@ -670,7 +718,7 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Dbus path:** `/Dc/0/Voltage`
 
 
-### Starter battery voltage (V)
+### Auxiliary voltage (V)
 **Type:** float
 **Dbus path:** `/Dc/1/Voltage`
 
@@ -1125,6 +1173,27 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Dbus path:** `/Dc/In/P`
 
 
+### Emergency charge blocked countdown (s)
+**Type:** integer
+**Dbus path:** `/EmergencyCharge/BlockedCountdown`
+
+
+### Emergency charge remaining time (s)
+**Type:** integer
+**Dbus path:** `/EmergencyCharge/ChargingCountdown`
+
+
+### Emergency charge
+**Type:** enum
+**Dbus path:** `/EmergencyCharge/Control` (Mode: both)
+
+**Values:**
+  - 0 - Not possible
+  - 2 - Possible, not started
+  - 3 - Started
+**Note:** <p>Write 3 to start an emergency charge cycle, write 0 or 2 to stop it. The value stays 3 while a new cycle is blocked after a finished one (see Emergency charge blocked countdown).</p>
+
+
 ### /ErrorCode
 **Type:** enum
 **Dbus path:** `/ErrorCode`
@@ -1183,8 +1252,36 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
   - 5 - Float
   - 6 - Storage
   - 7 - Equalize
+  - 242 - Reverse charging blocked
+  - 243 - Reverse charging
 
 ## Dess (output)
+
+**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
+
+  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
+  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
+  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
+  - `{day}` - History days (0=today, 1=yesterday)
+  - `{input}` - AC inputs (1, 2)
+  - `{channel}` - DC channels (0, 1)
+  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
+
+### Dynamic ESS active
+**Type:** enum
+**Dbus path:** `/DynamicEss/Active`
+
+**Values:**
+  - 0 - Off
+  - 1 - Active
+
+### Grid feed-in allowed
+**Type:** enum
+**Dbus path:** `/DynamicEss/AllowGridFeedIn`
+
+**Values:**
+  - 0 - Not allowed
+  - 1 - Allowed
 
 ### Is Dynamic ESS available
 **Type:** enum
@@ -1193,6 +1290,11 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Values:**
   - 0 - System is not capable of doing DynamicEss
   - 1 - System is capable of doing DynamicEss
+
+### Battery charge rate (kW)
+**Type:** float
+**Dbus path:** `/DynamicEss/ChargeRate`
+
 
 ### Error
 **Type:** enum
@@ -1230,18 +1332,6 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Type:** float
 **Dbus path:** `/DynamicEss/TargetSoc`
 
-
-## Dess (output)
-
-**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
-
-  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
-  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
-  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
-  - `{day}` - History days (0=today, 1=yesterday)
-  - `{input}` - AC inputs (1, 2)
-  - `{channel}` - DC channels (0, 1)
-  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
 
 ### Battery capacity (kWh)
 **Type:** float
@@ -1334,6 +1424,16 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 
 ## Ess (output)
 
+**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
+
+  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
+  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
+  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
+  - `{day}` - History days (0=today, 1=yesterday)
+  - `{input}` - AC inputs (1, 2)
+  - `{channel}` - DC channels (0, 1)
+  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
+
 ### Maximum battery cell temperature
 **Type:** integer
 **Dbus path:** `/System/MaxCellTemperature`
@@ -1373,18 +1473,6 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Type:** integer
 **Dbus path:** `/System/NrOfModulesOnline`
 
-
-## Ess (output)
-
-**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
-
-  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
-  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
-  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
-  - `{day}` - History days (0=today, 1=yesterday)
-  - `{input}` - AC inputs (1, 2)
-  - `{channel}` - DC channels (0, 1)
-  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
 
 ### Disable charge
 **Type:** enum
@@ -1435,18 +1523,6 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Values:**
   - 0 - No
   - 1 - Yes
-
-## Ess (output)
-
-**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
-
-  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
-  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
-  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
-  - `{day}` - History days (0=today, 1=yesterday)
-  - `{input}` - AC inputs (1, 2)
-  - `{channel}` - DC channels (0, 1)
-  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
 
 ### Grid set-point (W)
 **Type:** integer
@@ -1581,8 +1657,6 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Type:** float
 **Dbus path:** `/Settings/SystemSetup/MaxChargeVoltage` (Mode: both)
 
-
-## Ess (output)
 
 ### Active SOC limit (%)
 **Type:** integer
@@ -1743,6 +1817,16 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 
 ## Generator (output)
 
+**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
+
+  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
+  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
+  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
+  - `{day}` - History days (0=today, 1=yesterday)
+  - `{input}` - AC inputs (1, 2)
+  - `{channel}` - DC channels (0, 1)
+  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
+
 ### Generator not detected at AC input alarm
 **Type:** enum
 **Dbus path:** `/Alarms/NoGeneratorAtAcIn`
@@ -1842,18 +1926,6 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Type:** float
 **Dbus path:** `/TodayRunTime`
 
-
-## Generator (output)
-
-**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
-
-  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
-  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
-  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
-  - `{day}` - History days (0=today, 1=yesterday)
-  - `{input}` - AC inputs (1, 2)
-  - `{channel}` - DC channels (0, 1)
-  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
 
 ### AC Frequency (Hz)
 **Type:** float
@@ -2110,86 +2182,6 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
   - 8 - Running
   - 9 - Stopping
   - 10 - Error
-
-## Generator (output)
-
-**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
-
-  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
-  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
-  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
-  - `{day}` - History days (0=today, 1=yesterday)
-  - `{input}` - AC inputs (1, 2)
-  - `{channel}` - DC channels (0, 1)
-  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
-
-### DC current (DC A)
-**Type:** float
-**Dbus path:** `/Dc/0/Current`
-
-
-### Engine coolant temperature (Degrees celsius)
-**Type:** float
-**Dbus path:** `/Engine/CoolantTemperature`
-
-
-### Engine exhaust temperature (Degrees celsius)
-**Type:** float
-**Dbus path:** `/Engine/ExaustTemperature`
-
-
-### Engine load (%)
-**Type:** float
-**Dbus path:** `/Engine/Load`
-
-
-### Oil pressure (kPa)
-**Type:** float
-**Dbus path:** `/Engine/OilPressure`
-
-
-### Engine oil temperature (Degrees celsius)
-**Type:** float
-**Dbus path:** `/Engine/OilTemperature`
-
-
-### Engine oil temperature (Seconds)
-**Type:** float
-**Dbus path:** `/Engine/OperatingHours`
-
-
-### Heatsink temperature (RPM)
-**Type:** float
-**Dbus path:** `/Engine/Speed`
-
-
-### Internal winding temperature (Degrees celsius)
-**Type:** float
-**Dbus path:** `/Engine/WindingTemperature`
-
-
-### Generator specific error code `{index}`
-**Type:** string
-**Dbus path:** `/Error/{index}/Id`
-
-
-### Heatsink temperature (Degrees celsius)
-**Type:** float
-**Dbus path:** `/HeatsinkTemperature`
-
-
-### Start generator
-**Type:** enum
-**Dbus path:** `/Start` (Mode: both)
-
-**Values:**
-  - 0 - Stop generator
-  - 1 - Start generator
-
-### Starter battery voltage (DC V)
-**Type:** float
-**Dbus path:** `/StarterVoltage`
-
 
 ### Total energy produced (kWh)
 **Type:** float
@@ -2739,8 +2731,6 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
   - 0 - Stopped
   - 1 - Running
 
-## Pump (output)
-
 ### Auto start enabled
 **Type:** enum
 **Dbus path:** `/Settings/Pump0/AutoStartEnabled` (Mode: both)
@@ -2885,66 +2875,6 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
   - 0 - Open
   - 1 - Closed
 
-## Relay (output)
-
-### Relay on the charger
-**Type:** enum
-**Dbus path:** `/Relay/0/State` (Mode: both)
-
-**Values:**
-  - 0 - Open
-  - 1 - Closed
-
-## Relay (output)
-
-### Relay status
-**Type:** enum
-**Dbus path:** `/Relay/0/State` (Mode: both)
-
-**Values:**
-  - 0 - Open
-  - 1 - Closed
-
-## Relay (output)
-
-### Relay on the charger
-**Type:** enum
-**Dbus path:** `/Relay/0/State` (Mode: both)
-
-**Values:**
-  - 0 - Open
-  - 1 - Closed
-
-## Relay (output)
-
-### Relay state
-**Type:** enum
-**Dbus path:** `/Relay/0/State` (Mode: both)
-
-**Values:**
-  - 0 - Open
-  - 1 - Closed
-
-## Relay (output)
-
-### Relay on the Multi RS
-**Type:** enum
-**Dbus path:** `/Relay/0/State` (Mode: both)
-
-**Values:**
-  - 0 - Open
-  - 1 - Closed
-
-## Relay (output)
-
-### Relay on the charger
-**Type:** enum
-**Dbus path:** `/Relay/0/State` (Mode: both)
-
-**Values:**
-  - 0 - Open
-  - 1 - Closed
-
 ## Settings (output)
 
 **📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
@@ -3071,8 +3001,6 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Type:** string
 **Dbus path:** `/Settings/SystemSetup/SystemName` (Mode: both)
 
-
-## Settings (output)
 
 ### Grid limiting status
 **Type:** enum
@@ -3258,9 +3186,9 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
   - 2 - MPPT Tracker active
   - 255 - Not available
 
-### MPP operation mode tracker 1
+### MPP operation mode tracker `{tracker}`
 **Type:** enum
-**Dbus path:** `/Pv/0/MppOperationMode`
+**Dbus path:** `/Pv/{tracker}/MppOperationMode`
 
 **Values:**
   - 0 - Off
@@ -3284,6 +3212,11 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 ### Tracker `{tracker}` voltage
 **Type:** float
 **Dbus path:** `/Pv/{tracker}/V`
+
+
+### PV current (A)
+**Type:** float
+**Dbus path:** `/Pv/I`
 
 
 ### PV voltage
@@ -3360,18 +3293,6 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Dbus path:** `/SwitchableOutput/{type}/Dimming` (Mode: both)
 
 
-## Switch (output)
-
-**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
-
-  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
-  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
-  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
-  - `{day}` - History days (0=today, 1=yesterday)
-  - `{input}` - AC inputs (1, 2)
-  - `{channel}` - DC channels (0, 1)
-  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
-
 ### `{type}` auto mode
 **Type:** enum
 **Dbus path:** `/SwitchableOutput/{type}/Auto` (Mode: both)
@@ -3379,19 +3300,6 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
 **Values:**
   - 0 - Manual
   - 1 - Auto
-
-### `{type}` state
-**Type:** enum
-**Dbus path:** `/SwitchableOutput/{type}/State` (Mode: both)
-
-**Values:**
-  - 0 - Off
-  - 1 - On
-
-### `{type}` dimming
-**Type:** integer
-**Dbus path:** `/SwitchableOutput/{type}/Dimming` (Mode: both)
-
 
 ## Vebus (output)
 
@@ -3413,6 +3321,11 @@ For creating virtual Victron devices on D-Bus, see [Virtual devices](Virtual-dev
   - 0 - AC Input 1
   - 1 - AC Input 2
   - 240 - Disconnected
+
+### Active input current limit (A)
+**Type:** float
+**Dbus path:** `/Ac/ActiveIn/CurrentLimit` (Mode: both)
+
 
 ### Input frequency phase `{index}` (Hz)
 **Type:** float

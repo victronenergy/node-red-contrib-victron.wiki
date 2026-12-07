@@ -175,6 +175,28 @@ Measuring can be done by using an energy meter and assigning it the 'ac load' ro
 **Dbus path:** `/Ac/{line}/Voltage`
 
 
+### Is generic energy meter
+**Type:** integer
+**Dbus path:** `/IsGenericEnergyMeter`
+
+
+### Phase
+**Type:** enum
+**Dbus path:** `/PhaseSetting`
+
+**Values:**
+  - 1 - L1
+  - 2 - L2
+  - 3 - L3
+
+### Position
+**Type:** enum
+**Dbus path:** `/Position`
+
+**Values:**
+  - 0 - AC output
+  - 1 - AC input
+
 ### Serial number
 **Type:** string
 **Dbus path:** `/Serial`
@@ -204,16 +226,6 @@ Managing service for Multi-RS and other future inverter/chargers.
 **Dbus path:** `/Ac/In/1/{phase}/V`
 
 
-### Input voltage `{phase}` (V AC)
-**Type:** float
-**Dbus path:** `/Ac/In/1/{phase}/V`
-
-
-### Input voltage phase 3 (V AC)
-**Type:** float
-**Dbus path:** `/Ac/In/1/L3/V`
-
-
 ### Input current `{phase}` 1 (A AC)
 **Type:** float
 **Dbus path:** `/Ac/In/1/{phase}/I`
@@ -231,7 +243,7 @@ Managing service for Multi-RS and other future inverter/chargers.
 
 ### Output voltage `{phase}` (V AC)
 **Type:** float
-**Dbus path:** `/Ac/Out/{phase}}/V`
+**Dbus path:** `/Ac/Out/{phase}/V`
 
 
 ### Output current `{phase}` (A AC)
@@ -284,6 +296,14 @@ Managing service for Multi-RS and other future inverter/chargers.
 **Type:** float
 **Dbus path:** `/Ess/ActiveSocLimit`
 
+
+### PV enabled
+**Type:** enum
+**Dbus path:** `/Pv/Disable` (Mode: both)
+
+**Values:**
+  - 0 - PV enabled
+  - 1 - PV Disabled
 
 ### Ac current limit at grid meter (A)
 **Type:** float
@@ -411,6 +431,27 @@ This node allows for monitoring the state of BMVs configured in Monitor Mode and
 **Dbus path:** `/Dc/In/P`
 
 
+### Emergency charge blocked countdown (s)
+**Type:** integer
+**Dbus path:** `/EmergencyCharge/BlockedCountdown`
+
+
+### Emergency charge remaining time (s)
+**Type:** integer
+**Dbus path:** `/EmergencyCharge/ChargingCountdown`
+
+
+### Emergency charge
+**Type:** enum
+**Dbus path:** `/EmergencyCharge/Control` (Mode: both)
+
+**Values:**
+  - 0 - Not possible
+  - 2 - Possible, not started
+  - 3 - Started
+**Note:** <p>Write 3 to start an emergency charge cycle, write 0 or 2 to stop it. The value stays 3 while a new cycle is blocked after a finished one (see Emergency charge blocked countdown).</p>
+
+
 ### Engine speed (RPM)
 **Type:** float
 **Dbus path:** `/Engine/Speed`
@@ -485,6 +526,8 @@ This node allows for monitoring the state of BMVs configured in Monitor Mode and
   - 6 - Storage
   - 7 - Equalize
   - 11 - Psu
+  - 242 - Reverse charging blocked
+  - 243 - Reverse charging
   - 252 - External control
 
 ## Battery (input)
@@ -510,9 +553,27 @@ This node allows for monitoring the state of the battery.
   - 1 - Alarm active
   - 2 - Alarm
 
+### BMS cable alarm
+**Type:** enum
+**Dbus path:** `/Alarms/BmsCable`
+
+**Values:**
+  - 0 - No alarm
+  - 1 - Warning
+  - 2 - Alarm
+
 ### Cell Imbalance alarm
 **Type:** enum
 **Dbus path:** `/Alarms/CellImbalance`
+
+**Values:**
+  - 0 - No alarm
+  - 1 - Warning
+  - 2 - Alarm
+
+### Contactor alarm
+**Type:** enum
+**Dbus path:** `/Alarms/Contactor`
 
 **Values:**
   - 0 - No alarm
@@ -539,6 +600,15 @@ This node allows for monitoring the state of the battery.
 ### High charge temperature alarm
 **Type:** enum
 **Dbus path:** `/Alarms/HighChargeTemperature`
+
+**Values:**
+  - 0 - No alarm
+  - 1 - Warning
+  - 2 - Alarm
+
+### High current alarm
+**Type:** enum
+**Dbus path:** `/Alarms/HighCurrent`
 
 **Values:**
   - 0 - No alarm
@@ -732,7 +802,7 @@ This node allows for monitoring the state of the battery.
 **Dbus path:** `/Dc/0/Voltage`
 
 
-### Starter battery voltage (V)
+### Auxiliary voltage (V)
 **Type:** float
 **Dbus path:** `/Dc/1/Voltage`
 
@@ -1189,6 +1259,27 @@ This node allows for monitoring the state of an Orion XS.
 **Dbus path:** `/Dc/In/P`
 
 
+### Emergency charge blocked countdown (s)
+**Type:** integer
+**Dbus path:** `/EmergencyCharge/BlockedCountdown`
+
+
+### Emergency charge remaining time (s)
+**Type:** integer
+**Dbus path:** `/EmergencyCharge/ChargingCountdown`
+
+
+### Emergency charge
+**Type:** enum
+**Dbus path:** `/EmergencyCharge/Control` (Mode: both)
+
+**Values:**
+  - 0 - Not possible
+  - 2 - Possible, not started
+  - 3 - Started
+**Note:** <p>Write 3 to start an emergency charge cycle, write 0 or 2 to stop it. The value stays 3 while a new cycle is blocked after a finished one (see Emergency charge blocked countdown).</p>
+
+
 ### /ErrorCode
 **Type:** enum
 **Dbus path:** `/ErrorCode`
@@ -1247,6 +1338,8 @@ This node allows for monitoring the state of an Orion XS.
   - 5 - Float
   - 6 - Storage
   - 7 - Equalize
+  - 242 - Reverse charging blocked
+  - 243 - Reverse charging
 
 ## Dcload (input)
 
@@ -1315,7 +1408,7 @@ This node allows for monitoring the state of BMVs configured in Monitor Mode and
 **Dbus path:** `/Dc/0/Voltage`
 
 
-### Starter battery voltage (V)
+### Auxiliary voltage (V)
 **Type:** float
 **Dbus path:** `/Dc/1/Voltage`
 
@@ -1400,7 +1493,7 @@ This node allows for monitoring the state of Battery Monitor Victron devices (BM
 **Dbus path:** `/Dc/0/Voltage`
 
 
-### Starter battery voltage (V)
+### Auxiliary voltage (V)
 **Type:** float
 **Dbus path:** `/Dc/1/Voltage`
 
@@ -1508,7 +1601,33 @@ DC system input node is a DC measurement for loads in your system.
 
 ## Dess (input)
 
+**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
+
+  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
+  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
+  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
+  - `{day}` - History days (0=today, 1=yesterday)
+  - `{input}` - AC inputs (1, 2)
+  - `{channel}` - DC channels (0, 1)
+  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
+
 Dynamic ESS input node.
+
+### Dynamic ESS active
+**Type:** enum
+**Dbus path:** `/DynamicEss/Active`
+
+**Values:**
+  - 0 - Off
+  - 1 - Active
+
+### Grid feed-in allowed
+**Type:** enum
+**Dbus path:** `/DynamicEss/AllowGridFeedIn`
+
+**Values:**
+  - 0 - Not allowed
+  - 1 - Allowed
 
 ### Is Dynamic ESS available
 **Type:** enum
@@ -1517,6 +1636,11 @@ Dynamic ESS input node.
 **Values:**
   - 0 - System is not capable of doing DynamicEss
   - 1 - System is capable of doing DynamicEss
+
+### Battery charge rate (kW)
+**Type:** float
+**Dbus path:** `/DynamicEss/ChargeRate`
+
 
 ### Error
 **Type:** enum
@@ -1554,20 +1678,6 @@ Dynamic ESS input node.
 **Type:** float
 **Dbus path:** `/DynamicEss/TargetSoc`
 
-
-## Dess (input)
-
-**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
-
-  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
-  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
-  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
-  - `{day}` - History days (0=today, 1=yesterday)
-  - `{input}` - AC inputs (1, 2)
-  - `{channel}` - DC channels (0, 1)
-  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
-
-Dynamic ESS input node.
 
 ### Battery capacity (kWh)
 **Type:** float
@@ -1672,10 +1782,6 @@ With this node it is possible to read the digital inputs from the Venus device. 
 **Dbus path:** `/Count`
 
 
-## Digitalinput (input)
-
-With this node it is possible to read the digital inputs from the Venus device. The node only shows the enabled digital inputs, so first make sure to enable the input from the Venus OS GUI (Settings -> I/O -> digital inputs) for the desired readout.Depending on the selected type of input, different measurements become available.Also see the section on digital inputs in the Cerbo GX manual.
-
 ### Digital input alarm
 **Type:** enum
 **Dbus path:** `/Alarm`
@@ -1684,11 +1790,6 @@ With this node it is possible to read the digital inputs from the Venus device. 
   - 0 - No alarm
   - 1 - Warning
   - 2 - Alarm
-
-### Digital input count
-**Type:** float
-**Dbus path:** `/Count`
-
 
 ### Digital input state
 **Type:** enum
@@ -1726,6 +1827,16 @@ With this node it is possible to read the digital inputs from the Venus device. 
   - 10 - Generic input
 
 ## Ess (input)
+
+**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
+
+  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
+  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
+  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
+  - `{day}` - History days (0=today, 1=yesterday)
+  - `{input}` - AC inputs (1, 2)
+  - `{channel}` - DC channels (0, 1)
+  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
 
 This node gives information on the energy storage system (ESS).
 
@@ -1768,20 +1879,6 @@ This node gives information on the energy storage system (ESS).
 **Type:** integer
 **Dbus path:** `/System/NrOfModulesOnline`
 
-
-## Ess (input)
-
-**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
-
-  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
-  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
-  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
-  - `{day}` - History days (0=today, 1=yesterday)
-  - `{input}` - AC inputs (1, 2)
-  - `{channel}` - DC channels (0, 1)
-  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
-
-This node gives information on the energy storage system (ESS).
 
 ### Disable charge
 **Type:** enum
@@ -1832,20 +1929,6 @@ This node gives information on the energy storage system (ESS).
 **Values:**
   - 0 - No
   - 1 - Yes
-
-## Ess (input)
-
-**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
-
-  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
-  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
-  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
-  - `{day}` - History days (0=today, 1=yesterday)
-  - `{input}` - AC inputs (1, 2)
-  - `{channel}` - DC channels (0, 1)
-  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
-
-This node gives information on the energy storage system (ESS).
 
 ### Grid set-point (W)
 **Type:** integer
@@ -1981,10 +2064,6 @@ This node gives information on the energy storage system (ESS).
 **Dbus path:** `/Settings/SystemSetup/MaxChargeVoltage` (Mode: both)
 
 
-## Ess (input)
-
-This node gives information on the energy storage system (ESS).
-
 ### Active SOC limit (%)
 **Type:** integer
 **Dbus path:** `/Control/ActiveSocLimit`
@@ -2032,6 +2111,11 @@ The EV input node reads data from Electric Vehicle devices on D-Bus, including b
 ### VIN
 **Type:** string
 **Dbus path:** `/VIN`
+
+
+### Brand
+**Type:** string
+**Dbus path:** `/Brand`
 
 
 ### Odometer (km)
@@ -2331,6 +2415,16 @@ See https://github.com/victronenergy/venus/wiki/dbus#fuelcell for more informati
 
 ## Generator (input)
 
+**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
+
+  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
+  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
+  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
+  - `{day}` - History days (0=today, 1=yesterday)
+  - `{input}` - AC inputs (1, 2)
+  - `{channel}` - DC channels (0, 1)
+  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
+
 Generator input node for relay controlled and Fischer Panda generators.In order to use the relay for controlling a generator, make sure to set the relay to Generator via the (remote) console first.The Generator start/stop dropdown is for the generic generator. It can activate a relay, but also, in case of Fischer panda, a generator directly via D-Bus.The other option(s) are for generator data like voltages, RPM, oil pressure etcetera.Also see here for more information.
 
 ### Generator not detected at AC input alarm
@@ -2427,20 +2521,6 @@ Generator input node for relay controlled and Fischer Panda generators.In order 
 **Type:** float
 **Dbus path:** `/TodayRunTime`
 
-
-## Generator (input)
-
-**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
-
-  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
-  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
-  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
-  - `{day}` - History days (0=today, 1=yesterday)
-  - `{input}` - AC inputs (1, 2)
-  - `{channel}` - DC channels (0, 1)
-  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
-
-Generator input node for relay controlled and Fischer Panda generators.In order to use the relay for controlling a generator, make sure to set the relay to Generator via the (remote) console first.The Generator start/stop dropdown is for the generic generator. It can activate a relay, but also, in case of Fischer panda, a generator directly via D-Bus.The other option(s) are for generator data like voltages, RPM, oil pressure etcetera.Also see here for more information.
 
 ### AC Frequency (Hz)
 **Type:** float
@@ -2698,88 +2778,6 @@ Generator input node for relay controlled and Fischer Panda generators.In order 
   - 9 - Stopping
   - 10 - Error
 
-## Generator (input)
-
-**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
-
-  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
-  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
-  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
-  - `{day}` - History days (0=today, 1=yesterday)
-  - `{input}` - AC inputs (1, 2)
-  - `{channel}` - DC channels (0, 1)
-  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
-
-Generator input node for relay controlled and Fischer Panda generators.In order to use the relay for controlling a generator, make sure to set the relay to Generator via the (remote) console first.The Generator start/stop dropdown is for the generic generator. It can activate a relay, but also, in case of Fischer panda, a generator directly via D-Bus.The other option(s) are for generator data like voltages, RPM, oil pressure etcetera.Also see here for more information.
-
-### DC current (DC A)
-**Type:** float
-**Dbus path:** `/Dc/0/Current`
-
-
-### Engine coolant temperature (Degrees celsius)
-**Type:** float
-**Dbus path:** `/Engine/CoolantTemperature`
-
-
-### Engine exhaust temperature (Degrees celsius)
-**Type:** float
-**Dbus path:** `/Engine/ExaustTemperature`
-
-
-### Engine load (%)
-**Type:** float
-**Dbus path:** `/Engine/Load`
-
-
-### Oil pressure (kPa)
-**Type:** float
-**Dbus path:** `/Engine/OilPressure`
-
-
-### Engine oil temperature (Degrees celsius)
-**Type:** float
-**Dbus path:** `/Engine/OilTemperature`
-
-
-### Engine oil temperature (Seconds)
-**Type:** float
-**Dbus path:** `/Engine/OperatingHours`
-
-
-### Heatsink temperature (RPM)
-**Type:** float
-**Dbus path:** `/Engine/Speed`
-
-
-### Internal winding temperature (Degrees celsius)
-**Type:** float
-**Dbus path:** `/Engine/WindingTemperature`
-
-
-### Generator specific error code `{index}`
-**Type:** string
-**Dbus path:** `/Error/{index}/Id`
-
-
-### Heatsink temperature (Degrees celsius)
-**Type:** float
-**Dbus path:** `/HeatsinkTemperature`
-
-
-### Start generator
-**Type:** enum
-**Dbus path:** `/Start` (Mode: both)
-
-**Values:**
-  - 0 - Stop generator
-  - 1 - Start generator
-
-### Starter battery voltage (DC V)
-**Type:** float
-**Dbus path:** `/StarterVoltage`
-
-
 ### Total energy produced (kWh)
 **Type:** float
 **Dbus path:** `/History/EnergyOut`
@@ -2824,6 +2822,11 @@ GPS information can be obtained with this node. For an example usage see the loc
 **Dbus path:** `/Speed`
 
 
+### UTC Time (ms since midnight)
+**Type:** integer
+**Dbus path:** `/UtcTime`
+
+
 ## Gridmeter (input)
 
 **📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
@@ -2836,7 +2839,7 @@ GPS information can be obtained with this node. For an example usage see the loc
   - `{channel}` - DC channels (0, 1)
   - `{index}` - Index numbers (0, 1, 2, 3, etc.)
 
-This node gives allows for monitoring the grid. See also energy meters accessories.
+This node allows for monitoring the grid. See also energy meters accessories.
 
 ### Frequency (Hz)
 **Type:** float
@@ -3549,10 +3552,6 @@ Node for getting pump information.
   - 0 - Stopped
   - 1 - Running
 
-## Pump (input)
-
-Node for getting pump information.
-
 ### Auto start enabled
 **Type:** enum
 **Dbus path:** `/Settings/Pump0/AutoStartEnabled` (Mode: both)
@@ -3701,78 +3700,6 @@ The relay node reads the state of the relay(s) of the Venus device.
   - 0 - Open
   - 1 - Closed
 
-## Relay (input)
-
-The relay node reads the state of the relay(s) of the Venus device.
-
-### Relay on the charger
-**Type:** enum
-**Dbus path:** `/Relay/0/State` (Mode: both)
-
-**Values:**
-  - 0 - Open
-  - 1 - Closed
-
-## Relay (input)
-
-The relay node reads the state of the relay(s) of the Venus device.
-
-### Relay status
-**Type:** enum
-**Dbus path:** `/Relay/0/State` (Mode: both)
-
-**Values:**
-  - 0 - Open
-  - 1 - Closed
-
-## Relay (input)
-
-The relay node reads the state of the relay(s) of the Venus device.
-
-### Relay on the charger
-**Type:** enum
-**Dbus path:** `/Relay/0/State` (Mode: both)
-
-**Values:**
-  - 0 - Open
-  - 1 - Closed
-
-## Relay (input)
-
-The relay node reads the state of the relay(s) of the Venus device.
-
-### Relay state
-**Type:** enum
-**Dbus path:** `/Relay/0/State` (Mode: both)
-
-**Values:**
-  - 0 - Open
-  - 1 - Closed
-
-## Relay (input)
-
-The relay node reads the state of the relay(s) of the Venus device.
-
-### Relay on the Multi RS
-**Type:** enum
-**Dbus path:** `/Relay/0/State` (Mode: both)
-
-**Values:**
-  - 0 - Open
-  - 1 - Closed
-
-## Relay (input)
-
-The relay node reads the state of the relay(s) of the Venus device.
-
-### Relay on the charger
-**Type:** enum
-**Dbus path:** `/Relay/0/State` (Mode: both)
-
-**Values:**
-  - 0 - Open
-  - 1 - Closed
-
 ## Settings (input)
 
 **📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
@@ -3901,10 +3828,6 @@ With this node several settings can be read. Currently the focus is mainly on th
 **Type:** string
 **Dbus path:** `/Settings/SystemSetup/SystemName` (Mode: both)
 
-
-## Settings (input)
-
-With this node several settings can be read. Currently the focus is mainly on the Carlo Gavazzi Wired AC Sensors (cgwacs).
 
 ### Grid limiting status
 **Type:** enum
@@ -4092,9 +4015,9 @@ Information from the Solar charger can be read with this node.
   - 2 - MPPT Tracker active
   - 255 - Not available
 
-### MPP operation mode tracker 1
+### MPP operation mode tracker `{tracker}`
 **Type:** enum
-**Dbus path:** `/Pv/0/MppOperationMode`
+**Dbus path:** `/Pv/{tracker}/MppOperationMode`
 
 **Values:**
   - 0 - Off
@@ -4118,6 +4041,11 @@ Information from the Solar charger can be read with this node.
 ### Tracker `{tracker}` voltage
 **Type:** float
 **Dbus path:** `/Pv/{tracker}/V`
+
+
+### PV current (A)
+**Type:** float
+**Dbus path:** `/Pv/I`
 
 
 ### PV voltage
@@ -4196,20 +4124,6 @@ The switch node can be used for the usb-connected I/O extender.
 **Dbus path:** `/SwitchableOutput/{type}/Dimming` (Mode: both)
 
 
-## Switch (input)
-
-**📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
-
-  - `{type}` - Switch types (output_1, output_2, pwm_1, relay_1, etc.)
-  - `{tracker}` - PV tracker numbers (0, 1, 2, 3)
-  - `{phase}` - AC phases (1, 2, 3 for L1, L2, L3)
-  - `{day}` - History days (0=today, 1=yesterday)
-  - `{input}` - AC inputs (1, 2)
-  - `{channel}` - DC channels (0, 1)
-  - `{index}` - Index numbers (0, 1, 2, 3, etc.)
-
-The switch node can be used for the usb-connected I/O extender.
-
 ### `{type}` auto mode
 **Type:** enum
 **Dbus path:** `/SwitchableOutput/{type}/Auto` (Mode: both)
@@ -4217,19 +4131,6 @@ The switch node can be used for the usb-connected I/O extender.
 **Values:**
   - 0 - Manual
   - 1 - Auto
-
-### `{type}` state
-**Type:** enum
-**Dbus path:** `/SwitchableOutput/{type}/State` (Mode: both)
-
-**Values:**
-  - 0 - Off
-  - 1 - On
-
-### `{type}` dimming
-**Type:** integer
-**Dbus path:** `/SwitchableOutput/{type}/Dimming` (Mode: both)
-
 
 ## System (input)
 
@@ -4435,6 +4336,85 @@ This input node takes is for retrieving information from the com.victronenergy.s
 **Dbus path:** `/Serial`
 
 
+### ESS battery status: BatteryLife active
+**Type:** enum
+**Dbus path:** `/SystemState/BatteryLife`
+
+**Values:**
+  - 0 - Inactive
+  - 1 - Active
+
+### ESS battery status: BMS disabled charging
+**Type:** enum
+**Dbus path:** `/SystemState/ChargeDisabled`
+
+**Values:**
+  - 0 - No
+  - 1 - Yes
+
+### ESS battery status: BMS disabled discharge
+**Type:** enum
+**Dbus path:** `/SystemState/DischargeDisabled`
+
+**Values:**
+  - 0 - No
+  - 1 - Yes
+
+### ESS battery status: SOC is low
+**Type:** enum
+**Dbus path:** `/SystemState/LowSoc`
+
+**Values:**
+  - 0 - No
+  - 1 - Yes
+
+### ESS battery status: Slow charge in progress
+**Type:** enum
+**Dbus path:** `/SystemState/SlowCharge`
+
+**Values:**
+  - 0 - No
+  - 1 - Yes
+
+### System state
+**Type:** enum
+**Dbus path:** `/SystemState/State`
+
+**Values:**
+  - 0 - Off
+  - 1 - Low power
+  - 2 - VE.Bus fault
+  - 3 - Bulk charging
+  - 4 - Absorption
+  - 5 - Float
+  - 6 - Storage
+  - 7 - Equalisation
+  - 8 - Passthru
+  - 9 - Inverting
+  - 10 - Assisting
+  - 244 - Battery sustain
+  - 252 - External control
+  - 256 - Discharging
+  - 257 - Sustain
+  - 258 - Recharge
+  - 259 - Scheduled recharge
+
+### ESS battery status: User charge limit zero
+**Type:** enum
+**Dbus path:** `/SystemState/UserChargeLimited`
+
+**Values:**
+  - 0 - No
+  - 1 - Yes
+
+### ESS battery status: User discharge limit zero
+**Type:** enum
+**Dbus path:** `/SystemState/UserDischargeLimited`
+
+**Values:**
+  - 0 - No
+  - 1 - Yes
+
 ### System type
 **Type:** string
 **Dbus path:** `/SystemType`
@@ -4547,6 +4527,11 @@ Like the other nodes, the temperature node reads the temperate information from 
 **Dbus path:** `/Humidity`
 
 
+### Indoor air quality score
+**Type:** float
+**Dbus path:** `/IAQS`
+
+
 ### Luminosity (lux)
 **Type:** float
 **Dbus path:** `/Luminosity`
@@ -4567,7 +4552,7 @@ Like the other nodes, the temperature node reads the temperate information from 
 **Dbus path:** `/PM25`
 
 
-### Pressure (kPa)
+### Pressure (hPa)
 **Type:** float
 **Dbus path:** `/Pressure`
 
@@ -4616,20 +4601,6 @@ Like the other nodes, the temperature node reads the temperate information from 
 **Dbus path:** `/VOC`
 
 
-## Temperature (input)
-
-Like the other nodes, the temperature node reads the temperate information from the dbus. This means that source of the temperature sensor can obtain its information from different sources (e.g. directly connected probe or Bluetooth connected Ruuvi tag).See the manual for information on connecting a temperature sensor.Tank sensors also expose temperature, so they can appear under the dropdown too.
-
-### Sensor battery voltage (V)
-**Type:** float
-**Dbus path:** `/BatteryVoltage`
-
-
-### Temperature (°C)
-**Type:** float
-**Dbus path:** `/Temperature`
-
-
 ## Vebus (input)
 
 **📝 Wildcard Paths:** Paths containing placeholders like `{type}`, `{tracker}`, `{phase}` will be automatically expanded to show available options based on your connected devices.
@@ -4652,6 +4623,11 @@ Information from VE.Bus connected devices can be obtained with this node.
   - 0 - AC Input 1
   - 1 - AC Input 2
   - 240 - Disconnected
+
+### Active input current limit (A)
+**Type:** float
+**Dbus path:** `/Ac/ActiveIn/CurrentLimit` (Mode: both)
+
 
 ### Input frequency phase `{index}` (Hz)
 **Type:** float

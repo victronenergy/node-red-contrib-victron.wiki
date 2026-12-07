@@ -29,15 +29,17 @@ Set `msg.connected = false` to take the device offline (releases the D-Bus servi
 
 | Type | D-Bus service | Key paths | Read node |
 | --- | --- | --- | --- |
-| AC Load | `com.victronenergy.acload` | `/Ac/Energy/Forward`, `/Ac/Energy/Reverse`, `/Ac/L1/Current`, `/Ac/L1/Energy/Forward`, `/Ac/L1/Energy/Reverse` | [Acload input](Input-nodes#acload-input) |
+| AC Load | `com.victronenergy.acload` | `/Ac/Energy/Forward`, `/Ac/Energy/Reverse`, `/Ac/Frequency`, `/Ac/Power`, `/Ac/PowerFactor` | [Acload input](Input-nodes#acload-input) |
 | Battery | `com.victronenergy.battery` | `/Dc/0/Current`, `/Dc/0/Power`, `/Dc/0/Voltage`, `/Dc/0/Temperature`, `/Info/ChargeRequest` | [Battery input](Input-nodes#battery-input) |
 | DC Load | `com.victronenergy.dcload` | `/Dc/0/Current`, `/Dc/0/Power`, `/Dc/0/Voltage` | [Dcload input](Input-nodes#dcload-input) |
 | E-drive | `com.victronenergy.motordrive` | `/Dc/0/Current`, `/Dc/0/Power`, `/Dc/0/Voltage`, `/Controller/Temperature`, `/Coolant/Temperature` | [E-drive input](Input-nodes#e-drive-input) |
 | Electric Vehicle | `com.victronenergy.ev` | `/Ac/Power`, `/Soc`, `/TargetSoc`, `/ChargingState`, `/BatteryCapacity` | [Ev input](Input-nodes#ev-input) |
 | Energy meter | `com.victronenergy.energymeter` | `/Ac/Energy/Forward`, `/Ac/Energy/Reverse`, `/Ac/Power`, `/Ac/PowerFactor`, `/Connected` | [Energymeter input](Input-nodes#energymeter-input) |
-| Generator | `com.victronenergy.genset` / `com.victronenergy.dcgenset` | `/Start`, `/EnableRemoteStartMode`, `/Engine/CoolantTemperature`, `/Engine/ExhaustTemperature`, `/Engine/OilTemperature` | [Generator input](Input-nodes#generator-input) |
+| EV charger | `com.victronenergy.evcs` | `/Ac/Energy/Forward`, `/Ac/Energy/Reverse`, `/Ac/Frequency`, `/Ac/Power`, `/Ac/PowerFactor` | [Evcs input](Input-nodes#evcs-input) |
+| Generator | `com.victronenergy.genset` / `com.victronenergy.dcgenset` | `/AutoStart`, `/Start`, `/RemoteStartModeEnabled`, `/EnableRemoteStartMode`, `/Engine/CoolantTemperature` | [Generator input](Input-nodes#generator-input) |
 | GPS | `com.victronenergy.gps` | `/Altitude`, `/Fix`, `/NrOfSatellites`, `/Position/Latitude`, `/Position/Longitude` | [Gps input](Input-nodes#gps-input) |
 | Grid meter | `com.victronenergy.grid` | `/Ac/Energy/Forward`, `/Ac/Energy/Reverse`, `/Ac/Frequency`, `/Ac/N/Current`, `/Ac/Power` | [Gridmeter input](Input-nodes#gridmeter-input) |
+| Heat pump | `com.victronenergy.heatpump` | `/Ac/Energy/Forward`, `/Ac/Energy/Reverse`, `/Ac/Frequency`, `/Ac/Power`, `/Ac/PowerFactor` | [Heatpump input](Input-nodes#heatpump-input) |
 | Meteo | `com.victronenergy.meteo` | `/CellTemperature`, `/ExternalTemperature`, `/Irradiance`, `/InstallationPower`, `/WindSpeed` | [Meteo input](Input-nodes#meteo-input) |
 | Pulse meter | `com.victronenergy.pulsemeter` | `/Count`, `/Aggregate` | [Pulsemeter input](Input-nodes#pulsemeter-input) |
 | PV inverter | `com.victronenergy.pvinverter` | `/Ac/Energy/Forward`, `/Ac/Power`, `/Ac/MaxPower`, `/Ac/PowerLimit`, `/ErrorCode` | [Pvinverter input](Input-nodes#pvinverter-input) |
